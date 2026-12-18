@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- A saved document stays read-only until it has loaded and saving has started (about half a second, longer when a
+  collaboration relay is set but cannot be reached), then becomes editable. Text typed in that moment used to show
+  but was never saved (jaggle-ai-e2e#78). Someone who clicked into it while it loaded gets the cursor there once it
+  is ready.
 - The comment composer takes two optional props:
   - `onMentionedUsersChange(userIds)` reports the people currently @mentioned in the draft (de-duplicated, only when
     the set changes, `[]` once the draft is cleared or sent).

@@ -109,6 +109,7 @@ import {
   useUnreadComments,
 } from "./comment-threads";
 import { DocumentLoading } from "./document-loading";
+import { EditableWhenReadyPlugin } from "./editable-when-ready";
 import { DocumentHandlePlugin } from "./handle-plugin";
 import { DOCUMENT_LAYOUT } from "./layout";
 import {
@@ -498,6 +499,7 @@ function DocumentWorkspace({
                 setTimeout(() => setReady(true), 500);
               }}
             />
+            <EditableWhenReadyPlugin ready={ready} />
             <DocumentPersistencePlugin
               source={source}
               doc={runtime.doc}
