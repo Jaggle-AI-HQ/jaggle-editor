@@ -22,7 +22,7 @@ export function BulletedListPickerPlugin() {
       {
         value: "bulleted-list",
         label: t.bulletedListBlock,
-        icon: <List className="text-muted-foreground" />,
+        icon: <List className="text-(--ed-ink-2)" />,
         keywords: ["bulleted list", "unordered list", "ul"],
         onSelect: () => {
           editor.update(() => {

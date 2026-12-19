@@ -21,7 +21,7 @@ export function CardPickerPlugin() {
       {
         value: "card",
         label: t.insertCard,
-        icon: <LayoutPanelTop className="text-muted-foreground" />,
+        icon: <LayoutPanelTop className="text-(--ed-ink-2)" />,
         keywords: ["card", "panel", "container", "box"],
         onSelect: () => {
           editor.update(() => {

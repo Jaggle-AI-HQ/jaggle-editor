@@ -32,7 +32,7 @@ import { getTableClipRect, isRectVisibleInClip } from "./floating-utils";
 type ActionsPosition = { x: number; y: number; canDelete: boolean };
 
 const BUTTON_CLASSNAME =
-  "flex size-5 cursor-pointer items-center justify-center rounded-sm border bg-background text-muted-foreground shadow-sm hover:bg-accent hover:text-accent-foreground";
+  "flex size-5 cursor-pointer items-center justify-center rounded-[4px] border bg-(--ed-ground) text-(--ed-ink-2) shadow-sm hover:bg-(--ed-fill-strong) hover:text-(--ed-ink)";
 
 function getCellSelector(theme: EditorThemeClasses | null | undefined): string {
   const cellClassName = theme?.tableCell?.split(/\s+/)[0];
@@ -268,7 +268,7 @@ export function TableHoverActionsPlugin() {
               type="button"
               aria-label={t.deleteTableColumn}
               title={t.deleteTableColumn}
-              className={cn(BUTTON_CLASSNAME, "hover:text-destructive")}
+              className={cn(BUTTON_CLASSNAME, "hover:text-(--ed-danger)")}
               onMouseDown={(event) => event.preventDefault()}
               onClick={() =>
                 withCell(columnCellRef, $deleteTableColumnAtSelection)
@@ -300,7 +300,7 @@ export function TableHoverActionsPlugin() {
               type="button"
               aria-label={t.deleteTableRow}
               title={t.deleteTableRow}
-              className={cn(BUTTON_CLASSNAME, "hover:text-destructive")}
+              className={cn(BUTTON_CLASSNAME, "hover:text-(--ed-danger)")}
               onMouseDown={(event) => event.preventDefault()}
               onClick={() => withCell(rowCellRef, $deleteTableRowAtSelection)}
             >

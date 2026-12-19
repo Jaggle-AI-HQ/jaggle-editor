@@ -91,7 +91,7 @@ export class DateTimeNode extends DecoratorTextNode {
     );
     // Same chip look as the picker trigger, for read-only views.
     element.className =
-      "rounded-md bg-secondary px-1.5 py-0.5 text-secondary-foreground";
+      "rounded-[6px] bg-(--ed-fill-strong) px-1.5 py-0.5 text-(--ed-ink)";
     element.appendChild(applyFormatToDom(this, textDom, tagToFormat));
     return { element };
   }

@@ -53,7 +53,7 @@ function DropdownMenuContent({
         data-slot="dropdown-menu-content"
         sideOffset={sideOffset}
         className={cn(
-          "pointer-events-auto bg-popover text-popover-foreground z-[70] min-w-32 overflow-hidden rounded-xl border p-1.5 shadow-lg",
+          "pointer-events-auto bg-(--ed-float) text-(--ed-ink) rounded-[12px] shadow-(--ed-float-shadow) z-[70] min-w-40 overflow-hidden p-1",
           "max-h-(--radix-dropdown-menu-content-available-height) origin-(--radix-dropdown-menu-content-transform-origin) overflow-x-hidden overflow-y-auto",
           "data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2",
           className,
@@ -96,10 +96,10 @@ function DropdownMenuItem({
       data-inset={inset}
       data-variant={variant}
       className={cn(
-        "relative flex cursor-default items-center gap-2 rounded-lg px-2.5 py-2 outline-hidden select-none transition-colors",
-        "focus:bg-accent focus:text-accent-foreground",
-        "[&_svg:not([class*='text-'])]:text-muted-foreground/70",
-        "data-[variant=destructive]:text-destructive data-[variant=destructive]:focus:bg-destructive/10 dark:data-[variant=destructive]:focus:bg-destructive/20 data-[variant=destructive]:focus:text-destructive data-[variant=destructive]:*:[svg]:text-destructive!",
+        "relative flex min-h-8 cursor-default items-center gap-2 rounded-[8px] px-2 py-1.5 text-[13px] leading-[18px] outline-hidden select-none",
+        "focus:bg-(--ed-fill-strong) focus:text-(--ed-ink)",
+        "[&_svg:not([class*='text-'])]:text-(--ed-ink-2)",
+        "data-[variant=destructive]:text-(--ed-danger) data-[variant=destructive]:focus:bg-(--ed-danger)/10 dark:data-[variant=destructive]:focus:bg-(--ed-danger)/20 data-[variant=destructive]:focus:text-(--ed-danger) data-[variant=destructive]:*:[svg]:text-(--ed-danger)!",
         "data-disabled:pointer-events-none data-disabled:opacity-50",
         "data-inset:pl-8",
         "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
@@ -120,8 +120,8 @@ function DropdownMenuCheckboxItem({
     <DropdownMenuPrimitive.CheckboxItem
       data-slot="dropdown-menu-checkbox-item"
       className={cn(
-        "relative flex cursor-default items-center gap-2 rounded-lg py-2 pr-2.5 pl-8 outline-hidden select-none transition-colors",
-        "focus:bg-accent focus:text-accent-foreground",
+        "relative flex min-h-8 cursor-default items-center gap-2 rounded-[8px] py-1.5 pr-2 pl-8 text-[13px] leading-[18px] outline-hidden select-none",
+        "focus:bg-(--ed-fill-strong) focus:text-(--ed-ink)",
         "data-disabled:pointer-events-none data-disabled:opacity-50",
         "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className,
@@ -131,7 +131,7 @@ function DropdownMenuCheckboxItem({
     >
       <span className="pointer-events-none absolute left-2.5 flex size-4 items-center justify-center">
         <DropdownMenuPrimitive.ItemIndicator>
-          <HugeiconsIcon icon={Tick02Icon} aria-hidden="true" className="size-4 text-primary" />
+          <HugeiconsIcon icon={Tick02Icon} aria-hidden="true" className="size-4 text-(--ed-ink)" />
         </DropdownMenuPrimitive.ItemIndicator>
       </span>
       {children}
@@ -159,8 +159,8 @@ function DropdownMenuRadioItem({
     <DropdownMenuPrimitive.RadioItem
       data-slot="dropdown-menu-radio-item"
       className={cn(
-        "relative flex cursor-default items-center gap-2 rounded-lg py-2 pr-2.5 pl-8 outline-hidden select-none transition-colors",
-        "focus:bg-accent focus:text-accent-foreground",
+        "relative flex min-h-8 cursor-default items-center gap-2 rounded-[8px] py-1.5 pr-2 pl-8 text-[13px] leading-[18px] outline-hidden select-none",
+        "focus:bg-(--ed-fill-strong) focus:text-(--ed-ink)",
         "data-disabled:pointer-events-none data-disabled:opacity-50",
         "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className,
@@ -169,7 +169,7 @@ function DropdownMenuRadioItem({
     >
       <span className="pointer-events-none absolute left-2.5 flex size-4 items-center justify-center">
         <DropdownMenuPrimitive.ItemIndicator>
-          <span aria-hidden="true" className="block size-2 rounded-full bg-primary" />
+          <span aria-hidden="true" className="block size-2 rounded-full bg-(--ed-ink)" />
         </DropdownMenuPrimitive.ItemIndicator>
       </span>
       {children}
@@ -189,7 +189,7 @@ function DropdownMenuLabel({
       data-slot="dropdown-menu-label"
       data-inset={inset}
       className={cn(
-        "px-2.5 py-1.5 text-base font-medium text-muted-foreground data-inset:pl-8",
+        "px-2 pt-2 pb-1 text-[12px] leading-4 font-semibold text-(--ed-ink-2) data-inset:pl-8",
         className,
       )}
       {...props}
@@ -204,7 +204,7 @@ function DropdownMenuSeparator({
   return (
     <DropdownMenuPrimitive.Separator
       data-slot="dropdown-menu-separator"
-      className={cn("bg-border -mx-1.5 my-1.5 h-px", className)}
+      className={cn("bg-(--ed-line) -mx-1 my-1 h-px", className)}
       {...props}
     />
   );
@@ -218,7 +218,7 @@ function DropdownMenuShortcut({
     <span
       data-slot="dropdown-menu-shortcut"
       className={cn(
-        "ml-auto text-xs tracking-widest text-muted-foreground/70",
+        "ml-auto ps-4 text-[12px] text-(--ed-ink-3)",
         className,
       )}
       {...props}
@@ -245,18 +245,18 @@ function DropdownMenuSubTrigger({
       data-slot="dropdown-menu-sub-trigger"
       data-inset={inset}
       className={cn(
-        "flex cursor-default items-center gap-2 rounded-lg px-2.5 py-2 outline-hidden select-none transition-colors",
-        "focus:bg-accent focus:text-accent-foreground",
-        "data-[state=open]:bg-accent data-[state=open]:text-accent-foreground",
+        "flex min-h-8 cursor-default items-center gap-2 rounded-[8px] px-2 py-1.5 text-[13px] leading-[18px] outline-hidden select-none",
+        "focus:bg-(--ed-fill-strong) focus:text-(--ed-ink)",
+        "data-[state=open]:bg-(--ed-fill-strong) data-[state=open]:text-(--ed-ink)",
         "data-inset:pl-8",
-        "[&_svg:not([class*='text-'])]:text-muted-foreground/70",
+        "[&_svg:not([class*='text-'])]:text-(--ed-ink-2)",
         "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className,
       )}
       {...props}
     >
       {children}
-      <HugeiconsIcon icon={ArrowRight01Icon} aria-hidden="true" className="ml-auto size-4 text-muted-foreground/70" />
+      <HugeiconsIcon icon={ArrowRight01Icon} aria-hidden="true" className="ml-auto size-4 text-(--ed-ink-3)" />
     </DropdownMenuPrimitive.SubTrigger>
   );
 }
@@ -273,7 +273,7 @@ function DropdownMenuSubContent({
     <DropdownMenuPrimitive.SubContent
       data-slot="dropdown-menu-sub-content"
       className={cn(
-        "pointer-events-auto bg-popover text-popover-foreground z-[70] min-w-32 overflow-hidden rounded-xl border p-1.5 shadow-lg",
+        "pointer-events-auto bg-(--ed-float) text-(--ed-ink) rounded-[12px] shadow-(--ed-float-shadow) z-[70] min-w-40 overflow-hidden p-1",
         "origin-(--radix-dropdown-menu-content-transform-origin)",
         "data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2",
         className,

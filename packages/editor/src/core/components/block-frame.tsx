@@ -75,7 +75,7 @@ function ToolbarButton({
           aria-label={label}
           aria-pressed={pressed}
           disabled={disabled}
-          className={cn("size-7", pressed && "bg-accent text-accent-foreground")}
+          className={cn("size-7", pressed && "bg-(--ed-fill-strong) text-(--ed-ink)")}
           onClick={onClick}
         >
           <HugeiconsIcon icon={icon} size={16} aria-hidden="true" />
@@ -260,10 +260,10 @@ export function BlockFrame({
         "opacity-0 transition-opacity group-hover/block:opacity-100 focus-visible:opacity-100 [@media(hover:none)]:opacity-100",
         side === "start" ? "start-1" : "end-1",
         chromeVisible && "opacity-100",
-        "focus-visible:[&>span]:ring-2 focus-visible:[&>span]:ring-primary/50",
+        "focus-visible:[&>span]:ring-2 focus-visible:[&>span]:ring-(--ed-primary)/50",
       )}
     >
-      <span className="block h-full w-1.5 rounded-full border border-background/80 bg-foreground/55 shadow-sm" />
+      <span className="block h-full w-1.5 rounded-full border border-(--ed-ground)/80 bg-(--ed-ink)/55 shadow-sm" />
     </span>
   );
 
@@ -287,7 +287,7 @@ export function BlockFrame({
               onClick={() => onAlign(value)}
             />
           ))}
-          <span aria-hidden="true" className="mx-0.5 h-5 w-px bg-border" />
+          <span aria-hidden="true" className="mx-0.5 h-5 w-px bg-(--ed-line)" />
         </>
       ) : null}
       {resizable && onResize ? (
@@ -329,9 +329,9 @@ export function BlockFrame({
         ref={boxRef}
         className={cn(
           "relative inline-block max-w-full text-start align-top",
-          isEditable && "rounded-md outline-1 outline-offset-4 outline-transparent transition-[outline-color]",
-          isEditable && "group-hover/block:outline-border",
-          isSelected && isEditable && "outline-2 outline-primary group-hover/block:outline-primary",
+          isEditable && "rounded-[6px] outline-1 outline-offset-4 outline-transparent transition-[outline-color]",
+          isEditable && "group-hover/block:outline-(--ed-line)",
+          isSelected && isEditable && "outline-2 outline-(--ed-primary) group-hover/block:outline-(--ed-primary)",
         )}
         style={boxStyle}
       >
@@ -350,7 +350,7 @@ export function BlockFrame({
             </>
           ) : null}
           {livePercent !== null ? (
-            <span className="pointer-events-none absolute top-2 left-1/2 z-20 -translate-x-1/2 rounded-md bg-foreground/80 px-1.5 py-0.5 text-xs font-medium text-background tabular-nums">
+            <span className="pointer-events-none absolute top-2 left-1/2 z-20 -translate-x-1/2 rounded-[6px] bg-(--ed-ink)/80 px-1.5 py-0.5 text-[12px] font-medium text-(--ed-ground) tabular-nums">
               {Math.round(livePercent)}%
             </span>
           ) : null}
@@ -362,7 +362,7 @@ export function BlockFrame({
             onPointerDown={(event) => event.stopPropagation()}
             onClick={(event) => event.stopPropagation()}
             className={cn(
-              "absolute top-2 end-2 z-20 flex items-center gap-0.5 rounded-lg border bg-background/95 p-0.5 shadow-sm backdrop-blur-sm",
+              "absolute top-2 end-2 z-20 flex items-center gap-0.5 rounded-[8px] border bg-(--ed-ground)/95 p-0.5 shadow-sm backdrop-blur-sm",
               "opacity-0 transition-opacity group-hover/block:opacity-100 focus-within:opacity-100 [@media(hover:none)]:opacity-100",
               chromeVisible && "opacity-100",
             )}
@@ -377,7 +377,7 @@ export function BlockFrame({
                       variant="ghost"
                       size="icon"
                       aria-label={t.moreActions}
-                      className="size-7 data-[state=open]:bg-accent"
+                      className="size-7 data-[state=open]:bg-(--ed-fill-strong)"
                     >
                       <HugeiconsIcon icon={MoreHorizontalIcon} size={16} aria-hidden="true" />
                     </Button>

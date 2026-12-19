@@ -60,7 +60,7 @@ function Avatar({
       data-slot="avatar"
       data-size={size}
       className={cn(
-        "group/avatar relative inline-flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-full align-middle ring-1 ring-border/40 select-none data-[size=lg]:size-10 data-[size=sm]:size-6",
+        "group/avatar relative inline-flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-full align-middle ring-1 ring-(--ed-line) select-none data-[size=lg]:size-10 data-[size=sm]:size-6",
         className,
       )}
       {...props}
@@ -128,7 +128,7 @@ function AvatarBadge({ className, ...props }: React.ComponentProps<"span">) {
     <span
       data-slot="avatar-badge"
       className={cn(
-        "bg-primary text-primary-foreground ring-background absolute right-0 bottom-0 z-10 inline-flex items-center justify-center rounded-full ring-2 select-none",
+        "bg-(--ed-primary) text-(--ed-on-primary) ring-(--ed-ground) absolute right-0 bottom-0 z-10 inline-flex items-center justify-center rounded-full ring-2 select-none",
         "group-data-[size=sm]/avatar:size-2 group-data-[size=sm]/avatar:[&>svg]:hidden",
         "group-data-[size=default]/avatar:size-2.5 group-data-[size=default]/avatar:[&>svg]:size-2",
         "group-data-[size=lg]/avatar:size-3 group-data-[size=lg]/avatar:[&>svg]:size-2",
@@ -144,7 +144,7 @@ function AvatarGroup({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="avatar-group"
       className={cn(
-        "*:data-[slot=avatar]:ring-background group/avatar-group flex items-center -space-x-2 *:data-[slot=avatar]:ring-2",
+        "*:data-[slot=avatar]:ring-(--ed-ground) group/avatar-group flex items-center -space-x-2 *:data-[slot=avatar]:ring-2",
         className,
       )}
       {...props}
@@ -160,7 +160,7 @@ function AvatarGroupCount({
     <div
       data-slot="avatar-group-count"
       className={cn(
-        "bg-muted text-muted-foreground ring-background relative flex size-8 shrink-0 items-center justify-center rounded-full p-0.5 text-center text-[0.857rem]/[1.4] font-semibold leading-none tracking-tight ring-2 group-has-data-[size=lg]/avatar-group:size-10 group-has-data-[size=sm]/avatar-group:size-6 [&>svg]:size-4 group-has-data-[size=lg]/avatar-group:[&>svg]:size-5 group-has-data-[size=sm]/avatar-group:[&>svg]:size-3",
+        "bg-(--ed-fill) text-(--ed-ink-2) ring-(--ed-ground) relative flex size-8 shrink-0 items-center justify-center rounded-full p-0.5 text-center text-[0.857rem]/[1.4] font-semibold leading-none tracking-tight ring-2 group-has-data-[size=lg]/avatar-group:size-10 group-has-data-[size=sm]/avatar-group:size-6 [&>svg]:size-4 group-has-data-[size=lg]/avatar-group:[&>svg]:size-5 group-has-data-[size=sm]/avatar-group:[&>svg]:size-3",
         className,
       )}
       {...props}

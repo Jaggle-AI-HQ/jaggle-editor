@@ -3,51 +3,97 @@
 /* What an app adds for the editor: its styles, and its classes for Tailwind. */
 @import "@jaggle-ai/editor/styles.css";
 @source "../../../node_modules/@jaggle-ai/editor/dist";
+/* The playground also reads the package's source, so a class added there shows without a restart. */
+@source "../../../packages/editor/src";
 
 @custom-variant dark (&:is(.dark *));
 
-/* The standard shadcn/ui theme variables, with jaggle-app-fe's values. */
+/*
+ * The Jaggle Portal palette (Doop canvas "Jaggle Redesign"), as Jaggle AI names it in src/styles/tokens.css.
+ * The editor reads these directly where shadcn has no name for them (ink-3, fill-strong, the primary tints…).
+ */
 :root {
-  --background: oklch(0.994 0 0);
-  --foreground: oklch(0 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0 0 0);
-  --popover: oklch(0.99 0 0);
-  --popover-foreground: oklch(0 0 0);
-  --primary: oklch(0.521 0.228 289);
-  --primary-foreground: oklch(1 0 0);
-  --secondary: oklch(0.94 0 0);
-  --secondary-foreground: oklch(0 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.44 0 0);
-  --accent: oklch(0.94 0 0);
-  --accent-foreground: oklch(0 0 0);
-  --destructive: oklch(0.57 0.2 25);
-  --border: oklch(92% 0.0036 261.8);
-  --input: oklch(0.94 0 0);
-  --ring: var(--primary);
-  --radius: 0.5rem;
+  --color-jg-ground: #ffffff;
+  --color-jg-sidebar: #f7f7fa;
+  --color-jg-elevated: #ffffff;
+  --color-jg-float: #ffffff;
+  --color-jg-raised: #ffffff;
+  --color-jg-fill: rgba(23, 21, 32, 0.045);
+  --color-jg-fill-strong: rgba(23, 21, 32, 0.08);
+  --color-jg-ink: #171520;
+  --color-jg-ink-2: #65636f;
+  --color-jg-ink-3: #8c8b95;
+  --color-jg-line: #e6e5eb;
+  --color-jg-line-strong: #d2d1d9;
+  --color-jg-primary: #7f22fe;
+  --color-jg-primary-hover: #6722cf;
+  --color-jg-primary-tint: #eeebfe;
+  --color-jg-primary-tint-strong: #ddd6fe;
+  --color-jg-on-primary: #ffffff;
+  --color-jg-danger: #c4161c;
+  --color-jg-shadow: rgba(0, 0, 0, 0.08);
+  --color-jg-shadow-strong: rgba(0, 0, 0, 0.16);
+  --color-jg-tooltip: #171520;
+  --color-jg-on-tooltip: #ffffff;
+  --color-jg-task-gray: #7f7f86;
+  --color-jg-task-red: #bd615b;
+  --color-jg-task-orange: #b26d3a;
+  --color-jg-task-yellow: #9f8237;
+  --color-jg-task-green: #519160;
+  --color-jg-task-teal: #349090;
+  --color-jg-task-blue: #4c83c0;
+  --color-jg-task-pink: #b16389;
+  --font-sans: -apple-system, system-ui, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+  --font-display: -apple-system, system-ui, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
 }
 
 .dark {
-  --background: oklch(0.1811 0.0143 284.8656);
-  --foreground: oklch(0.9551 0 0);
-  --card: oklch(0.1586 0.0169 284.2972);
-  --card-foreground: oklch(0.9551 0 0);
-  --popover: oklch(0.2568 0.0076 274.6528);
-  --popover-foreground: oklch(0.9551 0 0);
-  --primary: oklch(0.728 0.152 290.7);
-  --primary-foreground: oklch(0.194 0.055 290.2);
-  --secondary: oklch(0.294 0.013 272.9312);
-  --secondary-foreground: oklch(0.9551 0 0);
-  --muted: oklch(0.294 0.013 272.9312);
-  --muted-foreground: oklch(0.7058 0 0);
-  --accent: oklch(0.2795 0.03 286);
-  --accent-foreground: oklch(0.9551 0 0);
-  --destructive: oklch(0.7106 0.1661 22.2162);
-  --border: oklch(0.2417 0.0266 284.2226);
-  --input: oklch(0.3289 0.0092 268.3843);
-  --ring: var(--primary);
+  color-scheme: dark;
+  --color-jg-ground: #141317;
+  --color-jg-sidebar: #19191d;
+  --color-jg-elevated: #202025;
+  --color-jg-float: #27262d;
+  --color-jg-raised: #3a3941;
+  --color-jg-fill: rgba(242, 241, 246, 0.07);
+  --color-jg-fill-strong: rgba(242, 241, 246, 0.12);
+  --color-jg-ink: #f2f1f6;
+  --color-jg-ink-2: #b1b0b9;
+  --color-jg-ink-3: #807f89;
+  --color-jg-line: #302f36;
+  --color-jg-line-strong: #403e47;
+  --color-jg-primary: #8746ff;
+  --color-jg-primary-hover: #7f22fe;
+  --color-jg-primary-tint: #2f264d;
+  --color-jg-primary-tint-strong: #765fbb;
+  --color-jg-danger: #ff7a6e;
+  --color-jg-shadow: rgba(0, 0, 0, 0.4);
+  --color-jg-shadow-strong: rgba(0, 0, 0, 0.6);
+  --color-jg-tooltip: #3a3941;
+  --color-jg-on-tooltip: #f2f1f6;
+}
+
+/* The shadcn names the editor reads, pointed at the palette (as Jaggle AI's app.css does). */
+:root {
+  --background: var(--color-jg-ground);
+  --foreground: var(--color-jg-ink);
+  --card: var(--color-jg-elevated);
+  --card-foreground: var(--color-jg-ink);
+  --popover: var(--color-jg-float);
+  --popover-foreground: var(--color-jg-ink);
+  --primary: var(--color-jg-primary);
+  --primary-foreground: var(--color-jg-on-primary);
+  --secondary: var(--color-jg-fill);
+  --secondary-foreground: var(--color-jg-ink);
+  --muted: var(--color-jg-fill);
+  --muted-foreground: var(--color-jg-ink-2);
+  --accent: var(--color-jg-fill-strong);
+  --accent-foreground: var(--color-jg-ink);
+  --destructive: var(--color-jg-danger);
+  --border: var(--color-jg-line);
+  --input: var(--color-jg-line-strong);
+  --ring: var(--color-jg-primary);
+  --radius: 8px;
 }
 
 @theme inline {
@@ -81,7 +127,7 @@
   }
   body {
     @apply bg-background text-foreground;
-    font-family: system-ui, sans-serif;
-    font-size: 14px;
+    font-family: var(--font-sans);
+    font-size: 13px;
   }
 }

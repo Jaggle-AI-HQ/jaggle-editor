@@ -159,7 +159,7 @@ function TweetComponent({
     return (
       <div
         contentEditable={false}
-        className="my-3 flex flex-col gap-2 rounded-md border border-border p-3"
+        className="my-3 flex flex-col gap-2 rounded-[6px] border border-(--ed-line) p-3"
         onKeyDown={(event) => event.stopPropagation()}
       >
         <Input

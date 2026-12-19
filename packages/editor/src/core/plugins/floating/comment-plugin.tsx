@@ -253,11 +253,11 @@ function CommentInputBox({
         role="form"
         aria-label={t.comment}
         dir={dir}
-        className="rounded-xl border border-primary/60 bg-card p-3 shadow-md ring-3 ring-primary/10"
+        className="rounded-[12px] border border-(--ed-ink-2) bg-(--ed-primary-tint) p-3"
       >
         {quote ? (
-          <p className="line-clamp-2 rounded-md bg-amber-400/30 px-2 py-1 text-xs" title={quote}>
-            {quote}
+          <p className="line-clamp-2 text-[12px] leading-4 text-(--ed-ink-2)" title={quote}>
+            “{quote}”
           </p>
         ) : null}
         <CommentBodyEditor
@@ -270,7 +270,7 @@ function CommentInputBox({
           onEmptyChange={setIsEmpty}
         />
         <div className="mt-1 flex items-center gap-2 border-t pt-2">
-          <p className="min-w-0 flex-1 truncate text-[11px] text-muted-foreground">
+          <p className="min-w-0 flex-1 truncate text-[11px] text-(--ed-ink-2)">
             {t.commentComposerHint}
           </p>
           <Button variant="ghost" size="sm" onClick={cancel}>
@@ -319,7 +319,7 @@ function CommentInputBox({
           />
         </div>
         <div className="flex items-center gap-2 border-t px-3 py-2">
-          <p className="min-w-0 flex-1 truncate text-xs text-muted-foreground">
+          <p className="min-w-0 flex-1 truncate text-[12px] text-(--ed-ink-2)">
             {t.commentComposerHint}
           </p>
           <Button variant="ghost" size="sm" onClick={cancel}>
@@ -422,7 +422,7 @@ function IconAction({
           type="button"
           aria-label={label}
           className={cn(
-            "flex size-7 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50 [&_svg]:size-4",
+            "flex size-7 shrink-0 items-center justify-center rounded-full text-(--ed-ink-2) transition-colors outline-none hover:bg-(--ed-fill) hover:text-(--ed-ink) focus-visible:ring-2 focus-visible:ring-(--ed-primary)/40 [&_svg]:size-4",
             className,
           )}
           onClick={(event) => {
@@ -462,7 +462,7 @@ function ReactionPicker({
               type="button"
               aria-label={t.commentAddReaction}
               className={cn(
-                "flex h-6 items-center justify-center rounded-full px-1.5 text-muted-foreground transition-[opacity,color,background-color] hover:bg-muted hover:text-foreground focus-visible:opacity-100",
+                "flex h-6 items-center justify-center rounded-full px-1.5 text-(--ed-ink-2) transition-[opacity,color,background-color] hover:bg-(--ed-fill) hover:text-(--ed-ink) focus-visible:opacity-100",
                 quiet && !open && "opacity-0 group-hover/comment:opacity-100",
               )}
               onClick={stopPropagation}
@@ -484,7 +484,7 @@ function ReactionPicker({
             key={emoji}
             type="button"
             aria-label={emoji}
-            className="flex size-8 items-center justify-center rounded-md text-lg transition-transform hover:scale-110 hover:bg-muted"
+            className="flex size-8 items-center justify-center rounded-[6px] text-lg transition-transform hover:scale-110 hover:bg-(--ed-fill)"
             onClick={() => {
               actions.toggleReaction(thread.id, comment.id, emoji);
               setOpen(false);
@@ -513,11 +513,11 @@ function Reactions({ thread, comment }: { thread: Thread; comment: Comment }) {
                 aria-pressed={mine}
                 onClick={() => actions.toggleReaction(thread.id, comment.id, reaction.emoji)}
                 className={cn(
-                  "flex h-6 items-center gap-1 rounded-full border px-2 text-xs tabular-nums transition-colors hover:border-foreground/20",
-                  mine && "border-primary/50 bg-primary/10 text-primary hover:border-primary/50",
+                  "flex h-6 items-center gap-1 rounded-full border px-2 text-[12px] tabular-nums transition-colors hover:border-(--ed-line-strong)",
+                  mine && "border-(--ed-primary)/50 bg-(--ed-primary-tint) text-(--ed-ink) hover:border-(--ed-primary)/50",
                 )}
               >
-                <span aria-hidden="true" className="text-sm">{reaction.emoji}</span>
+                <span aria-hidden="true" className="text-[13px]">{reaction.emoji}</span>
                 {reaction.userIds.length}
               </button>
             </TooltipTrigger>
@@ -599,7 +599,7 @@ function CommentRow({
             {mine ? t.you : comment.author}
           </span>
           <span
-            className="shrink-0 text-[11px] text-muted-foreground"
+            className="shrink-0 text-[11px] text-(--ed-ink-2)"
             title={new Date(comment.timeStamp).toLocaleString()}
           >
             {when}
@@ -613,7 +613,7 @@ function CommentRow({
               <button
                 type="button"
                 aria-label="Comment actions"
-                className="flex size-7 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50"
+                className="flex size-7 shrink-0 items-center justify-center rounded-full text-(--ed-ink-2) transition-colors outline-none hover:bg-(--ed-fill) hover:text-(--ed-ink) focus-visible:ring-2 focus-visible:ring-(--ed-primary)/40"
                 onClick={stopPropagation}
               >
                 <Ellipsis className="size-4" />
@@ -641,10 +641,10 @@ function CommentRow({
         onDelete={onDelete}
       />
       {comment.deleted || body === null ? (
-        <p className="mt-1 ps-8 text-[13px] text-muted-foreground italic">{t.deletedComment}</p>
+        <p className="mt-1 ps-8 text-[13px] text-(--ed-ink-2) italic">{t.deletedComment}</p>
       ) : editing ? (
         <div
-          className="mt-2 ms-8 rounded-lg border border-input bg-background text-[13px] focus-within:border-primary focus-within:ring-3 focus-within:ring-primary/10"
+          className="mt-2 ms-8 rounded-[8px] border border-(--ed-line-strong) bg-(--ed-ground) text-[13px] focus-within:border-(--ed-primary) focus-within:ring-3 focus-within:ring-(--ed-primary)/10"
           onClick={stopPropagation}
         >
           <CommentBodyEditor
@@ -694,7 +694,7 @@ function ReplyComposer({
 
   return (
     <div
-      className="mt-3 flex items-end gap-1 rounded-lg border border-input bg-background text-[13px] transition-[border-color,box-shadow] focus-within:border-primary focus-within:ring-3 focus-within:ring-primary/10"
+      className="mt-3 flex items-end gap-1 rounded-[8px] border border-(--ed-line-strong) bg-(--ed-ground) text-[13px] transition-[border-color,box-shadow] focus-within:border-(--ed-primary) focus-within:ring-3 focus-within:ring-(--ed-primary)/10"
       onClick={stopPropagation}
     >
       <div className="min-w-0 flex-1">
@@ -875,27 +875,24 @@ function ThreadCard({
       onMouseEnter={() => hoverMarks(true)}
       onMouseLeave={() => hoverMarks(false)}
       className={cn(
-        "group/thread relative scroll-my-3 rounded-xl border bg-card text-start transition-[box-shadow,opacity,border-color] duration-200",
+        "group/thread relative scroll-my-3 rounded-[12px] border text-start transition-[background-color,opacity,border-color] duration-200",
+        // The open thread takes the selection tint, as its mark does in the text.
         active
-          ? "border-primary/60 shadow-md ring-3 ring-primary/10"
-          : "hover:border-foreground/20 hover:shadow-sm",
+          ? "border-(--ed-ink-2) bg-(--ed-primary-tint)"
+          : "border-(--ed-line) bg-(--ed-ground) hover:border-(--ed-line-strong)",
         clickable && !active && "cursor-pointer",
-        thread.resolved && !active && "bg-card/70",
+        thread.resolved && !active && "bg-(--ed-fill)",
         dimmed && "opacity-60 hover:opacity-100",
       )}
     >
       <div className="flex items-start gap-1.5 px-3 pt-3">
-        {/* Coloured like the highlight in the document, so the two read as a pair. */}
+        {/* The quoted words, in grey: the mark in the text is what ties the two together. */}
         <button
           type="button"
           title={thread.quote}
           className={cn(
-            "min-w-0 flex-1 rounded-md px-2 py-1 text-start text-xs leading-snug transition-colors",
-            thread.resolved
-              ? "bg-muted text-muted-foreground line-through decoration-muted-foreground/40"
-              : active
-                ? "bg-amber-400/30 text-foreground"
-                : "bg-amber-400/15 text-muted-foreground hover:text-foreground",
+            "min-w-0 flex-1 rounded-[4px] text-start text-[12px] leading-4 text-(--ed-ink-2) transition-colors hover:text-(--ed-ink)",
+            thread.resolved && "line-through decoration-(--ed-ink-3)",
           )}
           onClick={(event) => {
             event.stopPropagation();
@@ -905,7 +902,7 @@ function ThreadCard({
           <span className="line-clamp-2">{quote}</span>
         </button>
         {thread.resolved ? (
-          <span className="mt-0.5 flex h-6 shrink-0 items-center gap-1 rounded-full bg-emerald-500/10 px-2 text-[11px] font-medium text-emerald-700 dark:text-emerald-400">
+          <span className="mt-0.5 flex h-6 shrink-0 items-center gap-1 rounded-full bg-(--ed-fill-strong) px-2 text-[11px] font-medium text-(--ed-ink-2)">
             <Check className="size-3" aria-hidden="true" />
             Resolved
           </span>
@@ -925,14 +922,14 @@ function ThreadCard({
           }}
         >
           {root ? <CommentAvatar comment={root} /> : null}
-          <span className="min-w-0 flex-1 truncate text-xs text-muted-foreground">
-            <span className="font-medium text-foreground">
+          <span className="min-w-0 flex-1 truncate text-[12px] text-(--ed-ink-2)">
+            <span className="font-medium text-(--ed-ink)">
               {root?.authorId === actions.me.id ? t.you : root?.author}
             </span>{" "}
             {root?.body?.text ?? ""}
           </span>
           {replies.length ? (
-            <span className="shrink-0 text-[11px] text-muted-foreground">
+            <span className="shrink-0 text-[11px] text-(--ed-ink-2)">
               {replies.length} {replies.length === 1 ? "reply" : "replies"}
             </span>
           ) : null}
@@ -950,8 +947,8 @@ function ThreadCard({
                 label={thread.resolved ? t.reopen : t.resolve}
                 className={
                   thread.resolved
-                    ? "text-primary"
-                    : "text-emerald-600 hover:bg-emerald-500/10 hover:text-emerald-600 dark:text-emerald-400"
+                    ? "text-(--ed-ink)"
+                    : "text-(--ed-ink-2) hover:text-(--ed-ink)"
                 }
                 onClick={() => actions.setResolved(thread.id, !thread.resolved)}
               >
@@ -960,11 +957,11 @@ function ThreadCard({
             }
           />
           {replies.length ? (
-            <div className="mt-3 flex flex-col gap-3 border-t pt-3">
+            <div className="mt-3 flex flex-col gap-3 border-t border-(--ed-line) pt-3">
               {hidden > 0 ? (
                 <button
                   type="button"
-                  className="self-start rounded-sm ps-8 text-xs font-medium text-primary hover:underline focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none"
+                  className="self-start rounded-[4px] ps-8 text-[12px] font-medium text-(--ed-ink) hover:underline focus-visible:ring-2 focus-visible:ring-(--ed-primary)/40 focus-visible:outline-none"
                   onClick={(event) => {
                     event.stopPropagation();
                     setExpanded(true);
@@ -992,7 +989,7 @@ function ThreadCard({
             ) : (
               <button
                 type="button"
-                className="mt-3 flex items-center gap-1.5 text-xs font-medium text-muted-foreground transition-colors hover:text-primary"
+                className="mt-3 flex items-center gap-1.5 text-[12px] font-medium text-(--ed-ink-2) transition-colors hover:text-(--ed-ink)"
                 onClick={(event) => {
                   event.stopPropagation();
                   setReplying(true);
@@ -1101,15 +1098,14 @@ function CommentsEmpty({
   return (
     <div className="flex flex-col items-center px-4 py-10 text-center">
       <span className="relative mb-3 flex size-12 items-center justify-center">
-        <span className="absolute inset-0 rotate-6 rounded-2xl bg-primary/10" />
-        <span className="relative flex size-12 items-center justify-center rounded-2xl border bg-card text-primary shadow-sm">
+        <span className="relative flex size-10 items-center justify-center rounded-full bg-(--ed-fill) text-(--ed-ink-2)">
           <MessageSquareText className="size-5" />
         </span>
       </span>
-      <p className="text-sm font-semibold">{title}</p>
-      <p className="mt-1 max-w-56 text-xs leading-relaxed text-muted-foreground">{description}</p>
+      <p className="text-[13px] font-semibold">{title}</p>
+      <p className="mt-1 max-w-56 text-[12px] leading-relaxed text-(--ed-ink-2)">{description}</p>
       {action ? (
-        <Button type="button" size="sm" variant="outline" className="mt-3 h-7 text-xs" onClick={action.onClick}>
+        <Button type="button" size="sm" variant="outline" className="mt-3 h-7 text-[12px]" onClick={action.onClick}>
           {action.label}
         </Button>
       ) : null}
@@ -1250,12 +1246,12 @@ export function CommentsPanel({ onClose }: { onClose: () => void }) {
   const statusLabel = status === "open" ? "Open" : status === "resolved" ? "Resolved" : "All";
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col bg-muted/40">
+    <div className="flex min-h-0 flex-1 flex-col bg-(--ed-ground)">
       <div className="flex shrink-0 flex-col gap-3 px-3 pt-3 pb-2">
         <div className="flex items-center gap-2 ps-1">
-          <h2 className="text-sm font-semibold">{t.comments}</h2>
+          <h2 className="text-[15px] leading-5 font-semibold">{t.comments}</h2>
           {openCount ? (
-            <span className="rounded-full bg-primary/10 px-1.5 py-px text-[11px] font-semibold text-primary tabular-nums">
+            <span className="text-[13px] text-(--ed-ink-2) tabular-nums">
               {openCount}
             </span>
           ) : null}
@@ -1272,12 +1268,12 @@ export function CommentsPanel({ onClose }: { onClose: () => void }) {
         </div>
 
         {searching ? (
-          <div className="flex h-8 items-center gap-2 rounded-md border border-input bg-card px-2.5 focus-within:border-primary focus-within:ring-3 focus-within:ring-primary/10">
-            <HugeiconsIcon icon={Search01Icon} strokeWidth={2} className="size-3.5 shrink-0 text-muted-foreground" />
+          <div className="flex h-8 items-center gap-2 rounded-[6px] border border-(--ed-line-strong) bg-(--ed-ground) px-2.5 focus-within:border-(--ed-primary) focus-within:ring-3 focus-within:ring-(--ed-primary)/10">
+            <HugeiconsIcon icon={Search01Icon} strokeWidth={2} className="size-3.5 shrink-0 text-(--ed-ink-2)" />
             <input
               aria-label={t.searchComments}
               autoFocus
-              className="h-full min-w-0 flex-1 bg-transparent text-[13px] outline-none placeholder:text-muted-foreground"
+              className="h-full min-w-0 flex-1 bg-transparent text-[13px] outline-none placeholder:text-(--ed-ink-3)"
               placeholder="Search comments and people"
               value={search}
               onChange={(event) => setSearch(event.target.value)}
@@ -1298,21 +1294,21 @@ export function CommentsPanel({ onClose }: { onClose: () => void }) {
             // Keeps the editor's selection, which the new comment is on.
             onMouseDown={(event) => event.preventDefault()}
             onClick={() => editor.dispatchCommand(INSERT_INLINE_COMMAND, undefined)}
-            className="group flex items-center gap-2.5 rounded-lg border border-dashed border-foreground/20 bg-card px-3 py-2.5 text-start transition-colors enabled:hover:border-primary enabled:hover:bg-primary/5 disabled:cursor-not-allowed"
+            className="group flex items-center gap-2.5 rounded-[8px] border border-dashed border-(--ed-line-strong) bg-(--ed-ground) px-3 py-2.5 text-start transition-colors enabled:hover:border-(--ed-primary) enabled:hover:bg-(--ed-primary-tint) disabled:cursor-not-allowed"
           >
             <span
               className={cn(
                 "flex size-7 shrink-0 items-center justify-center rounded-full",
-                hasSelection ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground",
+                hasSelection ? "bg-(--ed-primary) text-(--ed-on-primary)" : "bg-(--ed-fill) text-(--ed-ink-2)",
               )}
             >
               <MessageSquarePlus className="size-3.5" />
             </span>
             <span className="flex min-w-0 flex-1 flex-col">
-              <span className={cn("text-[13px] font-medium", !hasSelection && "text-muted-foreground")}>
+              <span className={cn("text-[13px] font-medium", !hasSelection && "text-(--ed-ink-2)")}>
                 {hasSelection ? "Add a comment" : "New comment"}
               </span>
-              <span className="truncate text-[11px] text-muted-foreground">
+              <span className="truncate text-[11px] text-(--ed-ink-2)">
                 {hasSelection ? "On your selection" : "Select text in the document to comment on it"}
               </span>
             </span>
@@ -1320,7 +1316,7 @@ export function CommentsPanel({ onClose }: { onClose: () => void }) {
         ) : null}
 
         <div className="flex items-center gap-2">
-          <div aria-label="Comment view" role="tablist" className="flex h-8 flex-1 gap-0.5 rounded-md bg-muted p-[2px]">
+          <div aria-label="Comment view" role="tablist" className="flex h-8 flex-1 gap-0.5 rounded-[6px] bg-(--ed-fill) p-[2px]">
             {(
               [
                 ["all", "All", allCount],
@@ -1333,15 +1329,15 @@ export function CommentsPanel({ onClose }: { onClose: () => void }) {
                 role="tab"
                 aria-selected={view === value}
                 className={cn(
-                  "flex flex-1 items-center justify-center gap-1.5 rounded-sm text-xs transition-colors",
+                  "flex flex-1 items-center justify-center gap-1.5 rounded-[4px] text-[12px] transition-colors",
                   view === value
-                    ? "bg-card font-semibold text-foreground shadow-sm"
-                    : "font-medium text-muted-foreground hover:text-foreground",
+                    ? "bg-(--ed-ground) font-semibold text-(--ed-ink) shadow-sm"
+                    : "font-medium text-(--ed-ink-2) hover:text-(--ed-ink)",
                 )}
                 onClick={() => setView(value)}
               >
                 {label}
-                {count ? <span className="text-[11px] font-normal text-muted-foreground tabular-nums">{count}</span> : null}
+                {count ? <span className="text-[11px] font-normal text-(--ed-ink-2) tabular-nums">{count}</span> : null}
               </button>
             ))}
           </div>
@@ -1350,10 +1346,10 @@ export function CommentsPanel({ onClose }: { onClose: () => void }) {
               <button
                 type="button"
                 aria-label="Comment status"
-                className="flex h-8 items-center gap-1 rounded-md border border-input bg-card px-2.5 text-xs font-medium hover:border-foreground/20"
+                className="flex h-8 items-center gap-1 rounded-[6px] border border-(--ed-line-strong) bg-(--ed-ground) px-2.5 text-[12px] font-medium hover:border-(--ed-line-strong)"
               >
                 {statusLabel}
-                <ChevronDown className="size-3.5 text-muted-foreground" />
+                <ChevronDown className="size-3.5 text-(--ed-ink-2)" />
               </button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-48">
@@ -1366,12 +1362,12 @@ export function CommentsPanel({ onClose }: { onClose: () => void }) {
               ).map(([value, label, count]) => (
                 <DropdownMenuItem key={value} onSelect={() => setStatus(value)}>
                   <span className="flex-1">{label}</span>
-                  <span className="text-xs text-muted-foreground tabular-nums">{count}</span>
-                  {status === value ? <Check className="text-primary" /> : <span className="size-4" />}
+                  <span className="text-[12px] text-(--ed-ink-2) tabular-nums">{count}</span>
+                  {status === value ? <Check className="text-(--ed-ink)" /> : <span className="size-4" />}
                 </DropdownMenuItem>
               ))}
               <DropdownMenuSeparator />
-              <DropdownMenuLabel className="text-xs font-medium text-muted-foreground">Order</DropdownMenuLabel>
+              <DropdownMenuLabel className="text-[12px] font-medium text-(--ed-ink-2)">Order</DropdownMenuLabel>
               <DropdownMenuRadioGroup value={sort} onValueChange={(value) => setSort(value as CommentSort)}>
                 <DropdownMenuRadioItem value="position">Position in document</DropdownMenuRadioItem>
                 <DropdownMenuRadioItem value="recent-activity">Recent activity</DropdownMenuRadioItem>
@@ -1414,7 +1410,7 @@ export function CommentsPanel({ onClose }: { onClose: () => void }) {
         {status === "open" && resolvedCount && visible.length ? (
           <button
             type="button"
-            className="mt-1 flex items-center justify-center gap-1.5 rounded-lg py-2 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+            className="mt-1 flex items-center justify-center gap-1.5 rounded-[8px] py-2 text-[12px] font-medium text-(--ed-ink-2) transition-colors hover:bg-(--ed-fill) hover:text-(--ed-ink)"
             onClick={() => setStatus("resolved")}
           >
             <Check className="size-3.5" />

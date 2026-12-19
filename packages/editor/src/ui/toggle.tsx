@@ -8,18 +8,18 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../lib/utils";
 
 const toggleVariants = cva(
-  "inline-flex items-center justify-center gap-2 rounded-md   font-medium hover:bg-muted hover:text-muted-foreground disabled:pointer-events-none disabled:opacity-50 data-[state=on]:bg-accent data-[state=on]:text-accent-foreground [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 [&_svg]:shrink-0 focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] outline-none transition-[color,box-shadow] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive whitespace-nowrap",
+  "inline-flex items-center justify-center gap-2 rounded-[6px] text-[13px] font-medium text-(--ed-ink-2) hover:bg-(--ed-fill) hover:text-(--ed-ink) disabled:pointer-events-none disabled:opacity-45 data-[state=on]:bg-(--ed-fill-strong) data-[state=on]:text-(--ed-ink) [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 [&_svg]:shrink-0 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--ed-primary) outline-none aria-invalid:ring-(--ed-danger)/20 dark:aria-invalid:ring-(--ed-danger)/40 aria-invalid:border-(--ed-danger) whitespace-nowrap",
   {
     variants: {
       variant: {
         default: "bg-transparent",
         outline:
-          "border border-muted-foreground/20 bg-transparent shadow-none hover:bg-accent hover:text-accent-foreground",
+          "border border-(--ed-line-strong) bg-transparent shadow-none hover:bg-(--ed-fill)",
       },
       size: {
-        default: "h-9 px-2 min-w-9",
-        sm: "h-8 px-1.5 min-w-8",
-        lg: "h-10 px-2.5 min-w-10",
+        default: "h-8 px-1.5 min-w-8",
+        sm: "h-7 px-1 min-w-7",
+        lg: "h-9 px-2 min-w-9",
       },
     },
     defaultVariants: {

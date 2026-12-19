@@ -20,7 +20,7 @@ export function ImagePickerPlugin() {
       {
         value: "image",
         label: t.insertImage,
-        icon: <ImageIcon className="text-muted-foreground" />,
+        icon: <ImageIcon className="text-(--ed-ink-2)" />,
         keywords: ["image", "photo", "picture", "file", "img"],
         onSelect: () =>
           editor.dispatchCommand(INSERT_IMAGE_COMMAND, {

@@ -28,7 +28,8 @@ import {
 
 import { $getSelectedNode } from "../../extensions/format-state";
 import { useTranslation } from "../../lib/locale";
-import { AlignmentMenu } from "../toolbar/element-format-toolbar-plugin";
+import { ToolbarSeparator } from "../../components/toolbar-button";
+import { BlockTypeMenu } from "../toolbar/block-type-menu";
 import {
   MoreTextFormatMenu,
   TextFormatToolbarPlugin,
@@ -284,7 +285,7 @@ function FloatingToolbar({
         onPointerLeave={onPointerLeave}
         onFocusCapture={onFocusCapture}
         onBlurCapture={onBlurCapture}
-        className="flex w-max max-w-(--radix-popover-content-available-width) min-w-0 flex-wrap items-center gap-1.5 p-1"
+        className="flex w-max max-w-(--radix-popover-content-available-width) min-w-0 flex-wrap items-center gap-0.5 p-1"
       >
         {children}
       </PopoverContent>
@@ -355,9 +356,13 @@ function useIsTextSelected(editor: LexicalEditor): boolean {
 export function FloatingToolbarPlugin({
   formats = "all",
   children,
+  trailing,
 }: {
   formats?: "basic" | "all";
+  /** Tools after the text formats: link and comment. */
   children?: React.ReactNode;
+  /** The last tool, after More formatting: Ask Brain. */
+  trailing?: React.ReactNode;
 }) {
   const [editor] = useLexicalComposerContext();
   const isEditable = useLexicalEditable();
@@ -470,15 +475,33 @@ export function FloatingToolbarPlugin({
         }
       }}
     >
-      <TextFormatToolbarPlugin formats="basic" />
-      <span role="separator" aria-orientation="vertical" className="mx-0.5 h-6 w-px shrink-0 bg-border" />
-      {children}
-      {formats === "all" ? <AlignmentMenu onOpenChange={setIsAlignOpen} /> : null}
       {formats === "all" ? (
-        <MoreTextFormatMenu
-          onOpenChange={setIsMoreOpen}
-          onDismiss={dismissToolbar}
-        />
+        <>
+          <BlockTypeMenu onOpenChange={setIsAlignOpen} />
+          <ToolbarSeparator />
+        </>
+      ) : null}
+      <TextFormatToolbarPlugin formats="basic" />
+      {children ? (
+        <>
+          <ToolbarSeparator />
+          {children}
+        </>
+      ) : null}
+      {formats === "all" ? (
+        <>
+          <ToolbarSeparator />
+          <MoreTextFormatMenu
+            onOpenChange={setIsMoreOpen}
+            onDismiss={dismissToolbar}
+          />
+        </>
+      ) : null}
+      {trailing ? (
+        <>
+          <ToolbarSeparator />
+          {trailing}
+        </>
       ) : null}
     </FloatingToolbar>
   );

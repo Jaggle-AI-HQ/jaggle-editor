@@ -69,7 +69,7 @@ export function MediaInsertPlaceholder({
         <button
           type="button"
           contentEditable={false}
-          className="flex w-full items-center gap-3 rounded-lg bg-muted/70 px-4 py-3 text-left text-muted-foreground hover:bg-muted"
+          className="flex w-full items-center gap-3 rounded-[8px] bg-(--ed-fill) px-4 py-3 text-left text-(--ed-ink-2) hover:bg-(--ed-fill)"
         >
           <span className="shrink-0">{icon}</span>
           <span>{label}</span>
@@ -96,7 +96,7 @@ export function MediaInsertPlaceholder({
                 {busy ? t.mediaUploading : t.mediaChooseFile}
               </Button>
               {hint ? (
-                <p className="mt-2 text-xs text-muted-foreground">{hint}</p>
+                <p className="mt-2 text-[12px] text-(--ed-ink-2)">{hint}</p>
               ) : null}
             </TabsContent>
             <TabsContent value="link" className="space-y-2 p-3">
@@ -118,7 +118,7 @@ export function MediaInsertPlaceholder({
                 }}
               />
               {error ? (
-                <p role="alert" className="text-xs text-destructive">
+                <p role="alert" className="text-[12px] text-(--ed-danger)">
                   {error}
                 </p>
               ) : null}

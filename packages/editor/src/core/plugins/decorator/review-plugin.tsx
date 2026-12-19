@@ -98,7 +98,7 @@ function ReviewStars({
               "size-4 transition-colors",
               value <= shown
                 ? "fill-amber-400 text-amber-400"
-                : "text-muted-foreground/40",
+                : "text-(--ed-ink-3)",
             )}
           />
         </button>
@@ -128,7 +128,7 @@ function ReviewChrome({
         className="leading-relaxed italic outline-none [&_.lexical-review-children]:outline-none **:data-lexical-slot:outline-none"
         ref={childrenRef}
       />
-      <div className="lexical-review-author flex items-baseline gap-1.5 text-muted-foreground">
+      <div className="lexical-review-author flex items-baseline gap-1.5 text-(--ed-ink-2)">
         <span className="select-none">-</span>
         <div
           ref={authorRef}

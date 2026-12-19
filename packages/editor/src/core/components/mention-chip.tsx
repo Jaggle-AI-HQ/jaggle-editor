@@ -75,23 +75,23 @@ function PersonDetails({ userId, title }: { userId: string; title: string }) {
       {/* Same avatar as people elsewhere in the editor (board assignees). */}
       <Avatar className="size-9 shrink-0">
         {user?.avatarUrl ? <AvatarImage src={user.avatarUrl} alt="" /> : null}
-        <AvatarFallback seed={userId} className="text-xs font-semibold">
+        <AvatarFallback seed={userId} className="text-[12px] font-semibold">
           {initials(name)}
         </AvatarFallback>
       </Avatar>
       <div className="min-w-0 flex-1">
         <p
-          className="line-clamp-2 font-medium leading-snug wrap-break-word text-foreground"
+          className="line-clamp-2 font-medium leading-snug wrap-break-word text-(--ed-ink)"
           title={name}
         >
           {name}
         </p>
         {user?.email ? (
-          <p className="mt-0.5 truncate text-sm text-muted-foreground" title={user.email}>
+          <p className="mt-0.5 truncate text-[13px] text-(--ed-ink-2)" title={user.email}>
             {user.email}
           </p>
         ) : (
-          <p className="mt-0.5 text-sm text-muted-foreground">{TYPE_LABELS.user}</p>
+          <p className="mt-0.5 text-[13px] text-(--ed-ink-2)">{TYPE_LABELS.user}</p>
         )}
       </div>
     </div>
@@ -116,17 +116,17 @@ export function MentionChip({
   const prefixIcon = TYPE_ICONS[entityType] ?? File01Icon;
   // One neutral chip for every type; "@" or the type icon tells them apart.
   const className =
-    "mx-0.5 inline-flex max-w-full items-center rounded-md bg-muted px-1 align-middle font-medium text-foreground/85 transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
+    "mx-0.5 inline-flex max-w-full items-center rounded-[6px] bg-(--ed-fill) px-1 align-middle font-medium text-(--ed-ink)/85 transition-colors hover:bg-(--ed-fill-strong) hover:text-(--ed-ink) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--ed-primary)/40";
 
   const content = (
     <span className="flex min-w-0 max-w-full items-center gap-x-1">
       {isPerson ? (
-        <span className="-me-0.5 shrink-0 text-muted-foreground">@</span>
+        <span className="-me-0.5 shrink-0 text-(--ed-ink-2)">@</span>
       ) : (
         <HugeiconsIcon
           icon={prefixIcon}
           size={14}
-          className="shrink-0 text-muted-foreground"
+          className="shrink-0 text-(--ed-ink-2)"
           aria-hidden="true"
         />
       )}
@@ -171,19 +171,19 @@ export function MentionChip({
         ) : (
           <div className="flex min-w-0 items-start gap-3 p-3">
             {/* Same icon as the chip, so the card reads as the thing it previews. */}
-            <span className="flex size-9 shrink-0 items-center justify-center rounded-lg border bg-muted/60 text-muted-foreground">
+            <span className="flex size-9 shrink-0 items-center justify-center rounded-[8px] border bg-(--ed-fill) text-(--ed-ink-2)">
               <HugeiconsIcon icon={prefixIcon} size={18} aria-hidden="true" />
             </span>
             <div className="min-w-0 flex-1">
               <p
-                className="line-clamp-2 font-medium leading-snug wrap-break-word text-foreground"
+                className="line-clamp-2 font-medium leading-snug wrap-break-word text-(--ed-ink)"
                 title={title}
               >
                 {title}
               </p>
-              <p className="mt-0.5 text-sm text-muted-foreground">{typeLabel}</p>
+              <p className="mt-0.5 text-[13px] text-(--ed-ink-2)">{typeLabel}</p>
               {description ? (
-                <p className="mt-2 line-clamp-3 wrap-break-word text-sm text-muted-foreground">
+                <p className="mt-2 line-clamp-3 wrap-break-word text-[13px] text-(--ed-ink-2)">
                   {description}
                 </p>
               ) : null}
@@ -194,7 +194,7 @@ export function MentionChip({
           <div className="border-t p-1">
             <a
               href={href}
-              className="flex items-center justify-between gap-2 rounded-md px-2 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="flex items-center justify-between gap-2 rounded-[6px] px-2 py-1.5 text-[13px] text-(--ed-ink-2) transition-colors hover:bg-(--ed-fill-strong) hover:text-(--ed-ink) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--ed-primary)/40"
             >
               Open {typeLabel.toLowerCase()}
               <HugeiconsIcon icon={ArrowUpRight01Icon} size={16} aria-hidden="true" />

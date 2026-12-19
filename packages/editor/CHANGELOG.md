@@ -2,6 +2,28 @@
 
 ## Unreleased
 
+- The editor takes the Jaggle redesign's look (Doop canvas 8iAH2uzZ3N, page QydVqr_RrM): ink on white, with violet
+  only for focus, the selection and Brain.
+  - Colours come from `--ed-*` roles in `styles.css`. Each takes the app's Jaggle colour first (`--color-jg-*` in
+    Jaggle AI V2, `--jg-*` in Office), then the shadcn variable, so apps need no change. See docs/styling.md.
+  - Sizes are fixed: documents read at 15 px on a 24 px line, comments and menus at 13 px; headings are 26, 17 and
+    15 px. The page column is up to 54rem (a text measure of about 670 px), and the comments and versions panels
+    sit flush with the page's right edge.
+  - The selection toolbar: Turn into (text, headings, lists, quote, code), bold, italic, underline, strikethrough,
+    code, link, comment, a ⋯ menu (text colour, highlight, alignment and indent, subscript, superscript, change case,
+    clear formatting) and Ask Brain. The font size controls are gone.
+  - The "/" menu opens with 16 blocks, each with a description and its Markdown shortcut; typing searches every
+    block. Key hints sit at the bottom.
+  - Ask Brain: a prompt with a send button, the actions under "Edit the selection", a quiet writing state with
+    Stop, and a review with Replace selection (ink, ⌘↵), Insert below, Try again and Discard.
+  - Comment marks and find matches are a neutral wash; the thread in focus and its words take the selection tint.
+    Quotes are grey (they were amber). Version history, find and replace, tables, code blocks, checklists, the block
+    handle, menus, tooltips and buttons follow the same look, in light and dark.
+- The theme's classes changed. HTML saved before keeps its classes, and `styles.css` keeps them generated
+  (`@source inline`), so read-only views still style it. jaggle-ai-be's `editor_theme.json` must ship with this
+  release (branch `feat/editor-redesign-theme`); `migration-corpus.json` is regenerated from it.
+- Fixed: comment-mark text was black in dark mode, and the highlight on words being commented hid them.
+
 - A saved document stays read-only until it has loaded and saving has started (about half a second, longer when a
   collaboration relay is set but cannot be reached), then becomes editable. Text typed in that moment used to show
   but was never saved (jaggle-ai-e2e#78). Someone who clicked into it while it loaded gets the cursor there once it

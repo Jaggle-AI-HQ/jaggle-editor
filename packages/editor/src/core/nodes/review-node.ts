@@ -105,7 +105,7 @@ export class ReviewNode extends ElementNode {
     }
     const wrapper = doc.createElement("div");
     wrapper.setAttribute("data-lexical-slot", "author");
-    wrapper.className = "mt-1 text-sm text-muted-foreground";
+    wrapper.className = "mt-1 text-[13px] text-(--ed-ink-2)";
     $appendNodeToHTML(editor, author, wrapper);
     // The body children are appended after exportDOM; the author line goes last,
     // as in the editor.

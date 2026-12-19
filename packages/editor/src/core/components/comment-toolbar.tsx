@@ -322,7 +322,7 @@ export function CommentToolbar({
 
   return (
     <div className="flex flex-wrap items-center gap-x-3 gap-y-2 px-3 pb-3 pt-1">
-      <div className="flex min-w-0 flex-wrap items-center gap-0.5 text-muted-foreground">
+      <div className="flex min-w-0 flex-wrap items-center gap-0.5 text-(--ed-ink-2)">
         <ToolbarToggle
           label="Bold (⌘B)"
           pressed={formats.bold}

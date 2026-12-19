@@ -24,7 +24,7 @@ export type SerializedToggleNode = Spread<
 >;
 
 const TITLE_CLASS =
-  "relative min-h-6 py-0.5 pl-6 outline-none before:absolute before:top-1/2 before:left-0 before:-translate-y-1/2 before:cursor-pointer before:text-muted-foreground before:content-['▸'] group-data-[open=true]:before:content-['▾']";
+  "relative min-h-6 py-0.5 pl-6 outline-none before:absolute before:top-1/2 before:left-0 before:-translate-y-1/2 before:cursor-pointer before:text-(--ed-ink-2) before:content-['▸'] group-data-[open=true]:before:content-['▾']";
 
 function titleClass(variant: ToggleVariant, level: ToggleLevel) {
   if (variant === "heading" && level === 1) {
@@ -36,7 +36,7 @@ function titleClass(variant: ToggleVariant, level: ToggleLevel) {
   if (variant === "heading" && level === 3) {
     return `${TITLE_CLASS} text-xl font-semibold`;
   }
-  return `${TITLE_CLASS} text-sm`;
+  return `${TITLE_CLASS} text-[13px]`;
 }
 
 function parseVariant(value: string | undefined): ToggleVariant {

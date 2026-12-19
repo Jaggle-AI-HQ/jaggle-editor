@@ -20,7 +20,7 @@ export function AiPickerPlugin() {
       {
         value: "ask-ai",
         label: t.askAi,
-        icon: <Sparkles className="text-muted-foreground" />,
+        icon: <Sparkles className="text-(--ed-ink-2)" />,
         keywords: ["ai", "ask", "assistant", "generate", "write"],
         onSelect: () => {
           queueMicrotask(() => openAi(selectionAnchor()));

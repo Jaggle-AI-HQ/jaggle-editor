@@ -51,7 +51,7 @@ export function ColumnsPickerPlugin() {
       COLUMN_ITEMS.map(({ value, labelKey, icon: Icon, templateColumns }) => ({
         value,
         label: t[labelKey],
-        icon: <Icon className="text-muted-foreground" />,
+        icon: <Icon className="text-(--ed-ink-2)" />,
         keywords: ["columns", "layout", "grid"],
         onSelect: () => insertColumns(editor, templateColumns),
       })),

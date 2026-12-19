@@ -23,7 +23,7 @@ export function VideoPickerPlugin() {
       {
         value: "video",
         label: t.insertVideo,
-        icon: <Film className="text-muted-foreground" />,
+        icon: <Film className="text-(--ed-ink-2)" />,
         keywords: ["video", "mp4", "movie", "film", "media"],
         onSelect: () =>
           editor.dispatchCommand(INSERT_VIDEO_COMMAND, { src: "", name: "" }),
@@ -43,7 +43,7 @@ export function AudioPickerPlugin() {
       {
         value: "audio",
         label: t.insertAudio,
-        icon: <AudioLines className="text-muted-foreground" />,
+        icon: <AudioLines className="text-(--ed-ink-2)" />,
         keywords: ["audio", "mp3", "sound", "music", "media"],
         onSelect: () =>
           editor.dispatchCommand(INSERT_AUDIO_COMMAND, { src: "", name: "" }),
@@ -63,7 +63,7 @@ export function FilePickerPlugin() {
       {
         value: "file",
         label: t.insertFile,
-        icon: <FileUp className="text-muted-foreground" />,
+        icon: <FileUp className="text-(--ed-ink-2)" />,
         keywords: ["file", "attachment", "pdf", "document", "download"],
         onSelect: () =>
           editor.dispatchCommand(INSERT_FILE_COMMAND, { src: "", name: "" }),

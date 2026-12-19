@@ -34,7 +34,7 @@ export function HeadingPickerPlugin() {
       HEADINGS.map(({ tag, labelKey, icon: Icon }) => ({
         value: tag,
         label: t[labelKey],
-        icon: <Icon className="text-muted-foreground" />,
+        icon: <Icon className="text-(--ed-ink-2)" />,
         keywords: ["heading", "header", tag],
         onSelect: () =>
           editor.update(() => {

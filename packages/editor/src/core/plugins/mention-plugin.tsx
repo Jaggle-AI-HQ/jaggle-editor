@@ -414,7 +414,7 @@ function PeopleMentionPlugin({ constrainToEditor = false, scope: scopeProp }: Me
                 key={index}
                 aria-hidden="true"
                 data-mention-query=""
-                className="pointer-events-none absolute rounded-[5px] bg-primary/12"
+                className="pointer-events-none absolute rounded-[5px] bg-(--ed-primary-tint)"
                 style={box}
               />
             )),

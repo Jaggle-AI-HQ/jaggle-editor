@@ -63,7 +63,7 @@ export function BoardCardContent({
   return (
     <>
       {card.title || (
-        <span className="pointer-events-none text-muted-foreground">
+        <span className="pointer-events-none text-(--ed-ink-2)">
           {untitled}
         </span>
       )}
@@ -75,7 +75,7 @@ export function BoardCardContent({
               disabled={!onOpenPanel}
               title={overdue ? overdueLabel : undefined}
               className={cn(
-                "inline-flex items-center gap-1 rounded px-1 -mx-1 enabled:cursor-pointer enabled:hover:bg-accent",
+                "inline-flex items-center gap-1 rounded px-1 -mx-1 enabled:cursor-pointer enabled:hover:bg-(--ed-fill-strong)",
                 overdue && "text-red-600 dark:text-red-400",
               )}
               onClick={() => onOpenPanel?.("dueDate")}
@@ -143,7 +143,7 @@ export function BoardCardView({
           aria-label={t.boardCardTitlePlaceholder}
           className={cn(
             BOARD_CLASSES.card,
-            "field-sizing-content block w-full resize-none select-text border-ring/50 outline-none",
+            "field-sizing-content block w-full resize-none select-text border-(--ed-primary)/50 outline-none",
           )}
           onFocus={(event) => {
             const length = event.currentTarget.value.length;
@@ -178,10 +178,10 @@ export function BoardCardView({
       tabIndex={isEditable ? 0 : undefined}
       className={cn(
         BOARD_CLASSES.card,
-        "group/board-card relative outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring",
-        isEditable && "cursor-pointer pe-8 hover:bg-accent/40",
+        "group/board-card relative outline-none transition-colors focus-visible:ring-2 focus-visible:ring-(--ed-primary)/40",
+        isEditable && "cursor-pointer pe-8 hover:bg-(--ed-fill-strong)",
         isDragging &&
-          "border-dashed border-border bg-transparent hover:bg-transparent *:invisible",
+          "border-dashed border-(--ed-line) bg-transparent hover:bg-transparent *:invisible",
       )}
       onClick={(event) => {
         if (isEditable && event.target === event.currentTarget) {
@@ -213,7 +213,7 @@ export function BoardCardView({
                 variant="ghost"
                 size="icon"
                 aria-label={t.boardCardActions}
-                className="absolute end-1 top-1 size-6 text-muted-foreground opacity-0 group-hover/board-card:opacity-100 focus-visible:opacity-100 data-[state=open]:opacity-100"
+                className="absolute end-1 top-1 size-6 text-(--ed-ink-2) opacity-0 group-hover/board-card:opacity-100 focus-visible:opacity-100 data-[state=open]:opacity-100"
               >
                 <HugeiconsIcon icon={MoreHorizontalIcon} size={16} aria-hidden="true" />
               </Button>

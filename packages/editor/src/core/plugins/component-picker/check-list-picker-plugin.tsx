@@ -22,7 +22,7 @@ export function CheckListPickerPlugin() {
       {
         value: "check-list",
         label: t.checkListBlock,
-        icon: <ListTodo className="text-muted-foreground" />,
+        icon: <ListTodo className="text-(--ed-ink-2)" />,
         keywords: ["check list", "todo list", "checkbox"],
         onSelect: () => {
           editor.update(() => {

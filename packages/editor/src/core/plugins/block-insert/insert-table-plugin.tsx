@@ -90,13 +90,13 @@ function TableGridPicker({
               onClick={() => onSelect(row, column)}
               className={cn(
                 "size-[1.125rem] rounded-xs border",
-                active ? "border-primary bg-primary/20" : "border-border",
+                active ? "border-(--ed-primary) bg-(--ed-primary-tint)" : "border-(--ed-line)",
               )}
             />
           );
         })}
       </div>
-      <p className="text-muted-foreground">
+      <p className="text-(--ed-ink-2)">
         {hovered.columns} x {hovered.rows}
       </p>
     </div>

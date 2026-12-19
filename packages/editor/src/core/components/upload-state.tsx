@@ -25,7 +25,7 @@ function UploadPreview({ upload }: { upload: NodeUpload }) {
         width={1200}
         height={800}
         draggable={false}
-        className="block h-auto w-full max-w-full rounded-md select-none"
+        className="block h-auto w-full max-w-full rounded-[6px] select-none"
       />
     );
   }
@@ -37,16 +37,16 @@ function UploadPreview({ upload }: { upload: NodeUpload }) {
         playsInline
         preload="metadata"
         aria-hidden="true"
-        className="block aspect-video w-full rounded-md bg-black object-contain"
+        className="block aspect-video w-full rounded-[6px] bg-black object-contain"
       />
     );
   }
   return (
-    <span className="flex min-w-0 items-center gap-3 rounded-md border bg-card px-3 py-2.5 pe-28">
+    <span className="flex min-w-0 items-center gap-3 rounded-[6px] border bg-(--ed-ground) px-3 py-2.5 pe-28">
       <HugeiconsIcon
         icon={upload.kind === "audio" ? MusicNote01Icon : File01Icon}
         size={20}
-        className="shrink-0 text-muted-foreground"
+        className="shrink-0 text-(--ed-ink-2)"
         aria-hidden="true"
       />
       <span className="min-w-0 truncate">{upload.fileName}</span>
@@ -98,7 +98,7 @@ export function UploadingMedia({
       aria-label={t.mediaCancelUpload}
       title={t.mediaCancelUpload}
       onClick={remove}
-      className="size-7 shrink-0 rounded-full bg-background/90 shadow-sm hover:bg-background"
+      className="size-7 shrink-0 rounded-full bg-(--ed-ground)/90 shadow-sm hover:bg-(--ed-ground)"
     >
       <HugeiconsIcon icon={Cancel01Icon} size={14} aria-hidden="true" />
     </Button>
@@ -126,7 +126,7 @@ export function UploadingMedia({
         <>
           {compact ? (
             <span className="absolute inset-y-0 end-2 flex items-center gap-2">
-              <span role="status" className="text-sm text-muted-foreground tabular-nums">
+              <span role="status" className="text-[13px] text-(--ed-ink-2) tabular-nums">
                 {progressLabel}
               </span>
               {cancelButton}
@@ -136,7 +136,7 @@ export function UploadingMedia({
               <span className="pointer-events-none absolute inset-0 flex items-center justify-center">
                 <span
                   role="status"
-                  className="rounded-full bg-background/90 px-3 py-1 text-sm font-medium shadow-sm tabular-nums"
+                  className="rounded-full bg-(--ed-ground)/90 px-3 py-1 text-[13px] font-medium shadow-sm tabular-nums"
                 >
                   {progressLabel}
                 </span>
@@ -149,12 +149,12 @@ export function UploadingMedia({
           <span
             aria-hidden="true"
             className={cn(
-              "absolute inset-x-0 h-1 overflow-hidden rounded-full bg-foreground/10",
+              "absolute inset-x-0 h-1 overflow-hidden rounded-full bg-(--ed-ink)/10",
               inline ? "bottom-2.5" : "bottom-0",
             )}
           >
             <span
-              className="block h-full bg-primary transition-[width] duration-200"
+              className="block h-full bg-(--ed-primary) transition-[width] duration-200"
               style={{ width: `${percent}%` }}
             />
           </span>
@@ -175,14 +175,14 @@ export function UploadingMedia({
             className={cn(
               "flex items-center gap-2",
               !compact &&
-                "flex-col rounded-lg border bg-background/95 px-4 py-3 shadow-sm",
+                "flex-col rounded-[8px] border bg-(--ed-ground)/95 px-4 py-3 shadow-sm",
             )}
           >
-            <span className="text-sm font-medium text-destructive">
+            <span className="text-[13px] font-medium text-(--ed-danger)">
               {t.mediaUploadFailed}
             </span>
             {!compact && upload.error ? (
-              <span className="max-w-64 text-sm text-muted-foreground">{upload.error}</span>
+              <span className="max-w-64 text-[13px] text-(--ed-ink-2)">{upload.error}</span>
             ) : null}
             <span className="flex items-center gap-1.5">
               <Button type="button" size="sm" variant="outline" onClick={() => registry?.retry(nodeKey)}>

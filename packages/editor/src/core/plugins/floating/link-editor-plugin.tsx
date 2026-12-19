@@ -331,7 +331,7 @@ export function LinkEditorPlugin() {
               target="_blank"
               rel="noopener noreferrer"
               title={t.openLink}
-              className="max-w-56 truncate ps-2 text-primary underline underline-offset-2"
+              className="max-w-56 truncate ps-2 text-(--ed-ink) underline underline-offset-2"
             >
               {linkUrl}
             </a>

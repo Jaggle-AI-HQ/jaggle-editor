@@ -196,7 +196,7 @@ export function TableCellActionMenuPlugin() {
             type="button"
             aria-label={t.tableCellActions}
             title={t.tableCellActions}
-            className="flex size-5 cursor-pointer items-center justify-center rounded-sm border bg-background text-muted-foreground shadow-sm hover:bg-accent hover:text-accent-foreground"
+            className="flex size-5 cursor-pointer items-center justify-center rounded-[4px] border bg-(--ed-ground) text-(--ed-ink-2) shadow-sm hover:bg-(--ed-fill-strong) hover:text-(--ed-ink)"
             onMouseDown={(event) => event.preventDefault()}
           >
             <ChevronDown className="size-3.5" />
@@ -268,7 +268,7 @@ export function TableCellActionMenuPlugin() {
                   >
                     <span
                       aria-hidden
-                      className="size-3.5 rounded-sm border"
+                      className="size-3.5 rounded-[4px] border"
                       style={{ backgroundColor: color.value ?? undefined }}
                     />
                     {color.label}

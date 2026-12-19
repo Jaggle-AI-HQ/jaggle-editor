@@ -13,7 +13,7 @@ import { cn } from "../../lib/utils";
 
 export function toolbarPressedClass(pressed: boolean | undefined) {
   return pressed
-    ? "bg-accent text-accent-foreground hover:bg-accent hover:text-accent-foreground"
+    ? "bg-(--ed-fill-strong) text-(--ed-ink) hover:bg-(--ed-fill-strong) hover:text-(--ed-ink)"
     : undefined;
 }
 
@@ -37,7 +37,7 @@ export function ToolbarToggle({
           size="sm"
           pressed={pressed}
           aria-label={label}
-          className={cn("size-8", toolbarPressedClass(pressed), className)}
+          className={cn("size-7", toolbarPressedClass(pressed), className)}
           onMouseDown={(event) => event.preventDefault()}
           onPressedChange={onPressed}
         >
@@ -69,7 +69,7 @@ export function ToolbarIconButton({
           variant="ghost"
           aria-label={label}
           aria-pressed={pressed}
-          className={toolbarPressedClass(pressed)}
+          className={cn("size-7 text-(--ed-ink-2) hover:text-(--ed-ink)", toolbarPressedClass(pressed))}
           onMouseDown={(event) => event.preventDefault()}
           onClick={onClick}
         >
@@ -78,5 +78,16 @@ export function ToolbarIconButton({
       </TooltipTrigger>
       <TooltipContent>{label}</TooltipContent>
     </Tooltip>
+  );
+}
+
+/** The hairline between groups in a toolbar. */
+export function ToolbarSeparator() {
+  return (
+    <span
+      role="separator"
+      aria-orientation="vertical"
+      className="mx-1 h-5 w-px shrink-0 bg-(--ed-line)"
+    />
   );
 }

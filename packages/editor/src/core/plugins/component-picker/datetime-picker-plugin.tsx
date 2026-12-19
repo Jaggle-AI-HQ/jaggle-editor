@@ -77,7 +77,7 @@ export function DateTimePickerPlugin() {
         ({ value, labelKey, icon: Icon, offsetDays, keywords }) => ({
           value,
           label: t[labelKey],
-          icon: <Icon className="text-muted-foreground" />,
+          icon: <Icon className="text-(--ed-ink-2)" />,
           keywords,
           onSelect: () => insertDateTime(editor, offsetDays),
         }),

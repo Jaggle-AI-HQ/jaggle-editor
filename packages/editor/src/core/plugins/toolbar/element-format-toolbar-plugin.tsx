@@ -220,7 +220,7 @@ export function AlignmentMenu({
               }}
             >
               <CurrentIcon className="size-4.5" />
-              <HugeiconsIcon icon={ArrowDown01Icon} size={14} className="text-muted-foreground" />
+              <HugeiconsIcon icon={ArrowDown01Icon} size={14} className="text-(--ed-ink-2)" />
             </Button>
           </DropdownMenuTrigger>
         </TooltipTrigger>

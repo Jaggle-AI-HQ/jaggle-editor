@@ -352,7 +352,7 @@ function TableCellResizer({ editor }: { editor: LexicalEditor }) {
             className={cn(
               "fixed z-20 touch-none",
               draggingDirection === "right"
-                ? "bg-primary"
+                ? "bg-(--ed-primary)"
                 : "cursor-col-resize bg-transparent",
             )}
             style={resizerStyles.right ?? undefined}
@@ -365,7 +365,7 @@ function TableCellResizer({ editor }: { editor: LexicalEditor }) {
             className={cn(
               "fixed z-20 touch-none",
               draggingDirection === "bottom"
-                ? "bg-primary"
+                ? "bg-(--ed-primary)"
                 : "cursor-row-resize bg-transparent",
             )}
             style={resizerStyles.bottom ?? undefined}

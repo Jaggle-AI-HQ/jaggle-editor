@@ -9,6 +9,8 @@ import type {
 } from "@jaggle-ai/editor";
 import { toast } from "sonner";
 
+import { SAMPLE_HTML } from "./sample";
+
 /**
  * Stand-ins for an app's backend. Documents, versions and uploads persist in
  * this browser (localStorage), so reloading shows what was saved. Calls are
@@ -108,7 +110,7 @@ export function createAdapters({
       load: async (identity) => {
         log("documents.load", keyOf(identity));
         await wait(150);
-        return readStore<StoredDocument>(`doc:${keyOf(identity)}`, { yjsState: null, html: "" });
+        return readStore<StoredDocument>(`doc:${keyOf(identity)}`, { yjsState: null, html: SAMPLE_HTML });
       },
       save: async (identity, document) => {
         log("documents.save", keyOf(identity), `${document.html.length} chars of HTML`);

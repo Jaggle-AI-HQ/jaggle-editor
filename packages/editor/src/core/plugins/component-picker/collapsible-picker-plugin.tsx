@@ -21,7 +21,7 @@ export function CollapsiblePickerPlugin() {
       {
         value: "collapsible",
         label: t.insertCollapsible,
-        icon: <ListCollapse className="text-muted-foreground" />,
+        icon: <ListCollapse className="text-(--ed-ink-2)" />,
         keywords: ["collapse", "collapsible", "toggle", "details", "accordion"],
         onSelect: () => {
           editor.update(() => {

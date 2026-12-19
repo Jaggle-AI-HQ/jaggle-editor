@@ -184,7 +184,7 @@ export class PollNode extends DecoratorNode<JSX.Element> {
     // A static copy of the card for read-only views. It stays phrasing content
     // (spans) because the poll sits inside a paragraph.
     element.className =
-      "my-1 inline-flex max-w-full min-w-[min(280px,100%)] flex-col gap-2 rounded-lg border bg-card p-4 text-start align-top text-card-foreground";
+      "my-1 inline-flex max-w-full min-w-[min(280px,100%)] flex-col gap-2 rounded-[8px] border bg-(--ed-ground) p-4 text-start align-top text-(--ed-ink)";
     const title = doc.createElement("span");
     title.className = "font-medium";
     title.textContent = question || locale.pollQuestionPlaceholder;
@@ -194,16 +194,16 @@ export class PollNode extends DecoratorNode<JSX.Element> {
       const votes = option.votes.length;
       const row = doc.createElement("span");
       row.className =
-        "relative flex items-center justify-between gap-2 overflow-hidden rounded-md border px-2.5 py-1.5";
+        "relative flex items-center justify-between gap-2 overflow-hidden rounded-[6px] border px-2.5 py-1.5";
       const fill = doc.createElement("span");
-      fill.className = "pointer-events-none absolute inset-y-0 start-0 bg-primary/10";
+      fill.className = "pointer-events-none absolute inset-y-0 start-0 bg-(--ed-primary-tint)";
       fill.style.width = `${totalVotes === 0 ? 0 : (votes / totalVotes) * 100}%`;
       const label = doc.createElement("span");
       label.className = "relative min-w-0 truncate";
       label.textContent =
         option.text || `${locale.pollOptionPlaceholder} ${index + 1}`;
       const count = doc.createElement("span");
-      count.className = "relative shrink-0 text-xs text-muted-foreground";
+      count.className = "relative shrink-0 text-[12px] text-(--ed-ink-2)";
       count.textContent = `${votes} ${votes === 1 ? locale.pollVote : locale.pollVotes}`;
       row.append(fill, label, count);
       element.append(row);
@@ -288,12 +288,12 @@ function PollOptionComponent({
       />
       <div className="relative min-w-0 flex-1">
         <div
-          className="pointer-events-none absolute inset-y-0 start-0 rounded-md bg-primary/10 transition-all"
+          className="pointer-events-none absolute inset-y-0 start-0 rounded-[6px] bg-(--ed-primary-tint) transition-all"
           style={{
             width: `${votes === 0 ? 0 : (votes / totalVotes) * 100}%`,
           }}
         />
-        <span className="pointer-events-none absolute end-2.5 top-1/2 -translate-y-1/2 text-xs text-muted-foreground">
+        <span className="pointer-events-none absolute end-2.5 top-1/2 -translate-y-1/2 text-[12px] text-(--ed-ink-2)">
           {votes > 0 && `${votes} ${votes === 1 ? t.pollVote : t.pollVotes}`}
         </span>
         <Input
@@ -320,7 +320,7 @@ function PollOptionComponent({
       <Button
         variant="ghost"
         size="icon"
-        className="text-muted-foreground"
+        className="text-(--ed-ink-2)"
         disabled={!isEditable || options.length < 3}
         aria-label={t.pollRemoveOption}
         onClick={() => {
@@ -398,8 +398,8 @@ function PollComponent({
       className={cn(
         // Fills the inline-block wrapper (see createDOM), which the
         // paragraph's alignment places.
-        "my-1 flex flex-col gap-2 rounded-lg border bg-card p-4 text-start text-card-foreground",
-        isSelected && "ring-2 ring-ring",
+        "my-1 flex flex-col gap-2 rounded-[8px] border bg-(--ed-ground) p-4 text-start text-(--ed-ink)",
+        isSelected && "ring-2 ring-(--ed-primary)/40",
       )}
       onKeyDown={(event) => event.stopPropagation()}
     >

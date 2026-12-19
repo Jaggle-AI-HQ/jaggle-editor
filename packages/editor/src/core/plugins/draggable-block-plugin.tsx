@@ -241,7 +241,7 @@ export function DraggableBlockPlugin() {
           data-visible={draggableElement !== null}
           className={cn(
             DRAGGABLE_BLOCK_MENU_CLASSNAME,
-            "absolute top-0 flex cursor-grab items-center rounded-md p-px text-muted-foreground/75 will-change-transform active:cursor-grabbing",
+            "absolute top-0 flex cursor-grab items-center text-(--ed-ink-2) will-change-transform active:cursor-grabbing",
             dir === "rtl" ? "right-2" : "-left-4",
             handleHidden && "invisible",
           )}
@@ -250,11 +250,11 @@ export function DraggableBlockPlugin() {
             type="button"
             title={`${t.addBlockBelow}\n${IS_APPLE ? "Option" : "Alt"}-${t.addBlockAbove}`}
             aria-label={t.blockHandleInsert}
-            className="flex size-6 items-center justify-center rounded-sm hover:bg-accent hover:text-accent-foreground"
+            className="flex size-7 items-center justify-center rounded-[7px] hover:bg-(--ed-fill) hover:text-(--ed-ink)"
             onMouseDown={(event) => event.preventDefault()}
             onClick={insertSlashBlock}
           >
-            <Plus className="size-5" />
+            <Plus className="size-4" />
           </button>
           <div
             role="button"
@@ -262,7 +262,7 @@ export function DraggableBlockPlugin() {
             aria-haspopup="menu"
             aria-label={`${t.blockHandleDrag}, ${t.blockOptions}`}
             title={`${t.blockHandleDrag}\n${t.blockOptions}`}
-            className="flex size-6 items-center justify-center rounded-sm hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-primary/30 focus-visible:outline-none"
+            className="flex h-7 w-[22px] items-center justify-center rounded-[7px] hover:bg-(--ed-fill) hover:text-(--ed-ink) active:bg-(--ed-fill-strong) aria-expanded:bg-(--ed-fill-strong) focus-visible:outline-2 focus-visible:outline-(--ed-primary)"
             onClick={openHandleMenu}
             onKeyDown={(event) => {
               if (event.key === "Enter" || event.key === " ") {
@@ -271,14 +271,14 @@ export function DraggableBlockPlugin() {
               }
             }}
           >
-            <GripVertical className="size-5" />
+            <GripVertical className="size-4" />
           </div>
         </div>
       }
       targetLineComponent={
         <div
           ref={targetLineRef}
-          className="pointer-events-none absolute top-0 left-0 h-1 rounded-full bg-foreground/75 opacity-0 will-change-transform"
+          className="pointer-events-none absolute top-0 left-0 h-0.5 rounded-full bg-(--ed-ink) opacity-0 will-change-transform"
         />
       }
       isOnMenu={isOnMenu}

@@ -51,11 +51,11 @@ export function CommentAttachmentPreview({
     <div className="px-4 pb-2">
       <div
         aria-busy={uploading}
-        className="relative flex max-w-sm min-w-0 items-center gap-3 overflow-hidden rounded-xl border border-border bg-muted/40 p-2"
+        className="relative flex max-w-sm min-w-0 items-center gap-3 overflow-hidden rounded-[12px] border border-(--ed-line) bg-(--ed-fill) p-2"
       >
         <div
           className={cn(
-            "flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-muted text-muted-foreground",
+            "flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-[8px] bg-(--ed-fill) text-(--ed-ink-2)",
             uploading && "opacity-50",
           )}
         >
@@ -91,11 +91,11 @@ export function CommentAttachmentPreview({
             {attachment.name}
           </p>
           {uploading ? (
-            <p role="status" className="text-xs text-muted-foreground tabular-nums">
+            <p role="status" className="text-[12px] text-(--ed-ink-2) tabular-nums">
               Uploading… {percent}%
             </p>
           ) : (
-            <p className="text-xs capitalize text-muted-foreground">
+            <p className="text-[12px] capitalize text-(--ed-ink-2)">
               {attachment.kind}
               {sizeLabel ? ` · ${sizeLabel}` : ""}
             </p>
@@ -116,9 +116,9 @@ export function CommentAttachmentPreview({
           </Button>
         ) : null}
         {uploading ? (
-          <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-0.5 bg-foreground/10">
+          <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-0.5 bg-(--ed-ink)/10">
             <span
-              className="block h-full bg-primary transition-[width] duration-200"
+              className="block h-full bg-(--ed-primary) transition-[width] duration-200"
               style={{ width: `${percent}%` }}
             />
           </span>

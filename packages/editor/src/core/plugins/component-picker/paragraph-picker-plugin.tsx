@@ -22,7 +22,7 @@ export function ParagraphPickerPlugin() {
       {
         value: "paragraph",
         label: t.paragraph,
-        icon: <Pilcrow className="text-muted-foreground" />,
+        icon: <Pilcrow className="text-(--ed-ink-2)" />,
         keywords: ["normal", "paragraph", "p", "text"],
         onSelect: () =>
           editor.update(() => {

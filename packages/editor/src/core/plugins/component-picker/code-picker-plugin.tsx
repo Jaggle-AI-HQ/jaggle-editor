@@ -20,7 +20,7 @@ export function CodePickerPlugin() {
       {
         value: "code-block",
         label: t.insertCodeBlock,
-        icon: <CodeXml className="text-muted-foreground" />,
+        icon: <CodeXml className="text-(--ed-ink-2)" />,
         keywords: ["code", "codeblock", "javascript", "python", "js"],
         onSelect: () => insertCodeBlock(editor),
       },

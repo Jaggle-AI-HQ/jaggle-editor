@@ -29,7 +29,7 @@ const contentEditableVariants = cva(
 );
 
 const placeholderVariants = cva(
-  "pointer-events-none absolute inset-0 text-muted-foreground/60 select-none",
+  "pointer-events-none absolute inset-0 text-(--ed-ink-3) select-none",
   {
     variants: {
       variant: {

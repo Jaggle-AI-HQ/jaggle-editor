@@ -368,10 +368,10 @@ function VideoComponent({
             <MediaFailed label={t.mediaLoadError} />
           ) : !url || isLoading ? (
             <span
-              className="flex w-full animate-pulse items-center justify-center rounded-md bg-muted"
+              className="flex w-full animate-pulse items-center justify-center rounded-[6px] bg-(--ed-fill)"
               style={{ aspectRatio }}
             >
-              <Loader2 className="size-5 animate-spin text-muted-foreground" />
+              <Loader2 className="size-5 animate-spin text-(--ed-ink-2)" />
             </span>
           ) : (
             <video
@@ -380,7 +380,7 @@ function VideoComponent({
               title={name}
               onError={() => setIsLoadError(true)}
               style={{ aspectRatio }}
-              className="block h-auto w-full max-w-full rounded-md bg-black"
+              className="block h-auto w-full max-w-full rounded-[6px] bg-black"
             />
           )}
         </BlockFrame>
@@ -431,8 +431,8 @@ function AudioComponent({
           {failed ? (
             <MediaFailed label={t.mediaLoadError} />
           ) : !url || isLoading ? (
-            <span className="flex h-12 w-full animate-pulse items-center rounded-md bg-muted px-3">
-              <Loader2 className="size-4 animate-spin text-muted-foreground" />
+            <span className="flex h-12 w-full animate-pulse items-center rounded-[6px] bg-(--ed-fill) px-3">
+              <Loader2 className="size-4 animate-spin text-(--ed-ink-2)" />
             </span>
           ) : (
             <AudioCard url={url} name={name} onError={() => setIsLoadError(true)} />
@@ -510,8 +510,8 @@ function FileComponent({
     body = <MediaFailed label={t.mediaLoadError} />;
   } else if (!url || isLoading) {
     body = (
-      <span className="flex h-12 w-full animate-pulse items-center gap-3 rounded-md bg-muted px-3">
-        <Loader2 className="size-4 animate-spin text-muted-foreground" />
+      <span className="flex h-12 w-full animate-pulse items-center gap-3 rounded-[6px] bg-(--ed-fill) px-3">
+        <Loader2 className="size-4 animate-spin text-(--ed-ink-2)" />
       </span>
     );
   } else {
@@ -520,7 +520,7 @@ function FileComponent({
           autoFocus
           value={draftName}
           aria-label={t.renameFile}
-          className="min-w-0 flex-1 bg-transparent text-sm outline-none"
+          className="min-w-0 flex-1 bg-transparent text-[13px] outline-none"
           onBlur={commitName}
           onChange={(event) => setDraftName(event.target.value)}
           onKeyDown={(event) => {

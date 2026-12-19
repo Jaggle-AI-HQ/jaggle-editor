@@ -1,7 +1,7 @@
-import { useRef, useState } from "react";
+"use client";
 
-import { MoreHorizontalIcon } from "@hugeicons/core-free-icons";
-import { HugeiconsIcon } from "@hugeicons/react";
+import { useRef } from "react";
+
 import { useLexicalComposerContext } from "@lexical/react/LexicalComposerContext";
 import { useLexicalEditable } from "@lexical/react/useLexicalEditable";
 import { $patchStyleText } from "@lexical/selection";
@@ -9,24 +9,32 @@ import {
   $getSelection,
   $isRangeSelection,
   $setSelection,
+  type ElementFormatType,
+  FORMAT_ELEMENT_COMMAND,
   FORMAT_TEXT_COMMAND,
+  INDENT_CONTENT_COMMAND,
+  type LexicalCommand,
+  OUTDENT_CONTENT_COMMAND,
   type RangeSelection,
   type TextFormatType,
 } from "lexical";
 import {
-  Baseline,
+  AlignCenter,
+  AlignJustify,
+  AlignLeft,
+  AlignRight,
   Bold,
   CaseLower,
   CaseSensitive,
   CaseUpper,
   Code,
-  Highlighter,
+  IndentDecrease,
+  IndentIncrease,
   Italic,
   type LucideIcon,
-  Minus,
-  PaintBucket,
-  Plus,
+  MoreHorizontal,
   RemoveFormatting,
+  Slash,
   Strikethrough,
   Subscript,
   Superscript,
@@ -41,9 +49,12 @@ import {
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuSeparator,
+  DropdownMenuShortcut,
+  DropdownMenuSub,
+  DropdownMenuSubContent,
+  DropdownMenuSubTrigger,
   DropdownMenuTrigger,
 } from "../../../ui/dropdown-menu";
-import { Input } from "../../../ui/input";
 import { ToggleGroup, ToggleGroupItem } from "../../../ui/toggle-group";
 import {
   Tooltip,
@@ -54,9 +65,11 @@ import { cn } from "../../../lib/utils";
 
 import { toolbarPressedClass } from "../../components/toolbar-button";
 import { clearFormatting, useFormatStateValue } from "../../extensions/format-state";
+import { formatShortcut } from "../../extensions/shortcuts";
 import { type Locale, useTranslation } from "../../lib/locale";
 import { useFloatingCollisionBoundary } from "../floating/floating-utils";
 
+/** The bar's own tools come first; the rest live in More formatting. */
 const FORMAT_GROUPS: {
   format: TextFormatType;
   labelKey: keyof Locale;
@@ -67,25 +80,47 @@ const FORMAT_GROUPS: {
     { format: "italic", labelKey: "italic", icon: Italic },
     { format: "underline", labelKey: "underline", icon: Underline },
     { format: "strikethrough", labelKey: "strikethrough", icon: Strikethrough },
-  ],
-  [
-    { format: "highlight", labelKey: "highlight", icon: Highlighter },
     { format: "code", labelKey: "inlineCode", icon: Code },
-  ],
-  [
-    { format: "subscript", labelKey: "subscript", icon: Subscript },
-    { format: "superscript", labelKey: "superscript", icon: Superscript },
-  ],
-  [
-    { format: "uppercase", labelKey: "uppercase", icon: CaseUpper },
-    { format: "lowercase", labelKey: "lowercase", icon: CaseLower },
-    { format: "capitalize", labelKey: "titleCase", icon: CaseSensitive },
   ],
 ];
 
-const MIN_FONT_SIZE = 8;
-const MAX_FONT_SIZE = 72;
-const DEFAULT_FONT_SIZE = 16;
+const SCRIPTS: { format: TextFormatType; labelKey: keyof Locale; icon: LucideIcon; shortcut: "SUBSCRIPT" | "SUPERSCRIPT" }[] = [
+  { format: "subscript", labelKey: "subscript", icon: Subscript, shortcut: "SUBSCRIPT" },
+  { format: "superscript", labelKey: "superscript", icon: Superscript, shortcut: "SUPERSCRIPT" },
+];
+
+const CASES: { format: TextFormatType; labelKey: keyof Locale; icon: LucideIcon }[] = [
+  { format: "uppercase", labelKey: "uppercase", icon: CaseUpper },
+  { format: "lowercase", labelKey: "lowercase", icon: CaseLower },
+  { format: "capitalize", labelKey: "titleCase", icon: CaseSensitive },
+];
+
+/**
+ * The eight identity hues. Text takes the hue; a highlight is a 22% wash of it.
+ * Written into the text as colours, so a document looks the same wherever it opens.
+ */
+const HUES: { color: string; labelKey: keyof Locale }[] = [
+  { color: "#7f7f86", labelKey: "hueGray" },
+  { color: "#bd615b", labelKey: "hueRed" },
+  { color: "#b26d3a", labelKey: "hueOrange" },
+  { color: "#9f8237", labelKey: "hueYellow" },
+  { color: "#519160", labelKey: "hueGreen" },
+  { color: "#349090", labelKey: "hueTeal" },
+  { color: "#4c83c0", labelKey: "hueBlue" },
+  { color: "#b16389", labelKey: "huePink" },
+];
+const washOf = (color: string) => `${color}38`;
+
+const ALIGNMENTS: { value: Exclude<ElementFormatType, "">; labelKey: keyof Locale; icon: LucideIcon }[] = [
+  { value: "left", labelKey: "alignLeft", icon: AlignLeft },
+  { value: "center", labelKey: "alignCenter", icon: AlignCenter },
+  { value: "right", labelKey: "alignRight", icon: AlignRight },
+  { value: "justify", labelKey: "alignJustify", icon: AlignJustify },
+];
+
+/** A small square item in a row of the More menu: a colour, or an alignment. */
+const TILE =
+  "size-[26px] min-h-[26px] shrink-0 justify-center rounded-[6px] p-0 text-[12px] font-semibold";
 
 function FormatToggleGroup({
   items,
@@ -141,23 +176,15 @@ export function MoreTextFormatMenu({
   onDismiss?: () => void;
 }) {
   const [editor] = useLexicalComposerContext();
-  const { t } = useTranslation();
+  const { t, dir } = useTranslation();
   const formats = useFormatStateValue("formats");
-  const fontSize = useFormatStateValue("fontSize");
-  const textColor = useFormatStateValue("color");
-  const backgroundColor = useFormatStateValue("backgroundColor");
+  const textColor = useFormatStateValue("color").toLowerCase();
+  const backgroundColor = useFormatStateValue("backgroundColor").toLowerCase();
+  const elementFormat = useFormatStateValue("elementFormat");
   const isEditable = useLexicalEditable();
   const collisionBoundary = useFloatingCollisionBoundary(editor);
   const selectedRangeRef = useRef<RangeSelection | null>(null);
-  const currentFontSize = Number.parseInt(fontSize, 10) || DEFAULT_FONT_SIZE;
-  const [fontSizeInput, setFontSizeInput] = useState(String(currentFontSize));
-  const inputSize = Number(fontSizeInput);
-  const stepFontSize =
-    Number.isInteger(inputSize) &&
-    inputSize >= MIN_FONT_SIZE &&
-    inputSize <= MAX_FONT_SIZE
-      ? inputSize
-      : currentFontSize;
+  const alignment = elementFormat || (dir === "rtl" ? "right" : "left");
 
   const rememberSelection = () => {
     editor.getEditorState().read(() => {
@@ -169,28 +196,13 @@ export function MoreTextFormatMenu({
     });
   };
 
-  const applyStyle = (
-    property: "font-size" | "color" | "background-color",
-    value: string,
-  ) => {
+  // The menu takes focus: every action runs on the selection it opened from.
+  const onSelection = (action: () => void) => {
     const selectedRange = selectedRangeRef.current;
     if (!selectedRange) return;
     editor.update(() => {
       $setSelection(selectedRange.clone());
-      const selection = $getSelection();
-      if ($isRangeSelection(selection) && !selection.isCollapsed()) {
-        $patchStyleText(selection, { [property]: value });
-        selectedRangeRef.current = selection.clone();
-      }
-    });
-  };
-
-  const applyTextFormat = (format: TextFormatType) => {
-    const selectedRange = selectedRangeRef.current;
-    if (!selectedRange) return;
-    editor.update(() => {
-      $setSelection(selectedRange.clone());
-      editor.dispatchCommand(FORMAT_TEXT_COMMAND, format);
+      action();
       const selection = $getSelection();
       if ($isRangeSelection(selection)) {
         selectedRangeRef.current = selection.clone();
@@ -198,29 +210,21 @@ export function MoreTextFormatMenu({
     });
   };
 
-  const applyFontSize = (size: number) => {
-    if (!Number.isInteger(size) || size < MIN_FONT_SIZE || size > MAX_FONT_SIZE) {
-      return;
-    }
-    setFontSizeInput(String(size));
-    applyStyle("font-size", `${size}px`);
-  };
-
-  const keepFontSizeInputFocused = (input: HTMLInputElement, force = false) => {
-    requestAnimationFrame(() => {
-      if (!input.isConnected || document.activeElement === input) return;
-      const activeElement = document.activeElement;
-      const root = editor.getRootElement();
-      const menu = input.closest('[data-slot="dropdown-menu-content"]');
-      if (
-        force ||
-        activeElement === document.body ||
-        activeElement === menu ||
-        (root && activeElement && root.contains(activeElement))
-      ) {
-        input.focus({ preventScroll: true });
+  const applyStyle = (property: "color" | "background-color", value: string | null) => {
+    onSelection(() => {
+      const selection = $getSelection();
+      if ($isRangeSelection(selection) && !selection.isCollapsed()) {
+        $patchStyleText(selection, { [property]: value });
       }
     });
+    onDismiss?.();
+  };
+
+  const run = <P,>(command: LexicalCommand<P>, payload: P) => {
+    onSelection(() => {
+      editor.dispatchCommand(command, payload);
+    });
+    requestAnimationFrame(() => editor.focus());
   };
 
   return (
@@ -228,35 +232,37 @@ export function MoreTextFormatMenu({
       modal={false}
       onOpenChange={(open) => {
         onOpenChange?.(open);
-        if (open) {
-          rememberSelection();
-          setFontSizeInput(String(currentFontSize));
-        }
+        if (open) rememberSelection();
       }}
     >
-      <DropdownMenuTrigger asChild>
-        <Button
-          type="button"
-          variant="ghost"
-          size="sm"
-          disabled={!isEditable}
-          aria-label={t.moreFormatting}
-          onMouseDown={(event) => {
-            rememberSelection();
-            event.preventDefault();
-          }}
-        >
-          <HugeiconsIcon icon={MoreHorizontalIcon} size={18} />
-          <span>{t.more}</span>
-        </Button>
-      </DropdownMenuTrigger>
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <DropdownMenuTrigger asChild>
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon"
+              disabled={!isEditable}
+              aria-label={t.moreFormatting}
+              className="size-7 text-(--ed-ink-2) hover:text-(--ed-ink) data-[state=open]:bg-(--ed-fill-strong) data-[state=open]:text-(--ed-ink)"
+              onMouseDown={(event) => {
+                rememberSelection();
+                event.preventDefault();
+              }}
+            >
+              <MoreHorizontal className="size-4" />
+            </Button>
+          </DropdownMenuTrigger>
+        </TooltipTrigger>
+        <TooltipContent>{t.moreFormatting}</TooltipContent>
+      </Tooltip>
       <DropdownMenuContent
         data-floating-format-menu=""
-        align="end"
-        sideOffset={8}
+        align="start"
+        sideOffset={6}
         collisionPadding={8}
         collisionBoundary={collisionBoundary ?? undefined}
-        className="max-h-[min(32rem,var(--radix-dropdown-menu-content-available-height))] w-60 overflow-y-auto overscroll-contain"
+        className="max-h-[min(32rem,var(--radix-dropdown-menu-content-available-height))] w-[18.75rem] overflow-y-auto overscroll-contain"
         onCloseAutoFocus={(event) => event.preventDefault()}
         onFocusOutside={(event) => {
           const root = editor.getRootElement();
@@ -265,147 +271,114 @@ export function MoreTextFormatMenu({
           }
         }}
       >
-        <DropdownMenuLabel>{t.moreFormatting}</DropdownMenuLabel>
-        {FORMAT_GROUPS.slice(1).map((group, index) => (
-          <div key={index}>
-            {index > 0 ? <DropdownMenuSeparator /> : null}
-            {group.map(({ format, labelKey, icon: Icon }) => (
+        <DropdownMenuLabel>{t.textColor}</DropdownMenuLabel>
+        <div role="group" aria-label={t.textColor} className="flex gap-1 px-2 pb-1">
+          <DropdownMenuItem
+            aria-label={t.colorDefault}
+            title={t.colorDefault}
+            className={cn(TILE, "border border-(--ed-line-strong) text-(--ed-ink)", !textColor && "ring-2 ring-(--ed-ink)")}
+            onSelect={() => applyStyle("color", null)}
+          >
+            A
+          </DropdownMenuItem>
+          {HUES.map(({ color, labelKey }) => (
+            <DropdownMenuItem
+              key={color}
+              aria-label={t[labelKey]}
+              title={t[labelKey]}
+              className={cn(TILE, "border border-(--ed-line-strong)", textColor === color && "ring-2 ring-(--ed-ink)")}
+              style={{ color }}
+              onSelect={() => applyStyle("color", color)}
+            >
+              A
+            </DropdownMenuItem>
+          ))}
+        </div>
+        <DropdownMenuLabel>{t.highlightColor}</DropdownMenuLabel>
+        <div role="group" aria-label={t.highlightColor} className="flex gap-1 px-2 pb-1">
+          <DropdownMenuItem
+            aria-label={t.colorNone}
+            title={t.colorNone}
+            className={cn(TILE, "border border-(--ed-line-strong)", !backgroundColor && "ring-2 ring-(--ed-ink)")}
+            onSelect={() => applyStyle("background-color", null)}
+          >
+            <Slash className="size-3.5 text-(--ed-ink-2)" />
+          </DropdownMenuItem>
+          {HUES.map(({ color, labelKey }) => (
+            <DropdownMenuItem
+              key={color}
+              aria-label={t[labelKey]}
+              title={t[labelKey]}
+              className={cn(TILE, "border border-(--ed-line-strong)", backgroundColor === washOf(color) && "ring-2 ring-(--ed-ink)")}
+              style={{ backgroundColor: washOf(color) }}
+              onSelect={() => applyStyle("background-color", washOf(color))}
+            />
+          ))}
+        </div>
+        <DropdownMenuSeparator />
+        <DropdownMenuLabel>{t.textAlignment}</DropdownMenuLabel>
+        <div role="group" aria-label={t.textAlignment} className="flex items-center gap-1 px-2 pb-1">
+          {ALIGNMENTS.map(({ value, labelKey, icon: Icon }) => (
+            <DropdownMenuItem
+              key={value}
+              aria-label={t[labelKey]}
+              title={t[labelKey]}
+              className={cn(TILE, alignment === value && "bg-(--ed-fill-strong) text-(--ed-ink)")}
+              onSelect={() => run(FORMAT_ELEMENT_COMMAND, value)}
+            >
+              <Icon className="size-4" />
+            </DropdownMenuItem>
+          ))}
+          <span aria-hidden className="mx-1 h-4 w-px bg-(--ed-line)" />
+          <DropdownMenuItem
+            aria-label={t.indent}
+            title={t.indent}
+            className={TILE}
+            onSelect={() => run(INDENT_CONTENT_COMMAND, undefined)}
+          >
+            <IndentIncrease className="size-4" />
+          </DropdownMenuItem>
+          <DropdownMenuItem
+            aria-label={t.outdent}
+            title={t.outdent}
+            className={TILE}
+            onSelect={() => run(OUTDENT_CONTENT_COMMAND, undefined)}
+          >
+            <IndentDecrease className="size-4" />
+          </DropdownMenuItem>
+        </div>
+        <DropdownMenuSeparator />
+        {SCRIPTS.map(({ format, labelKey, shortcut }) => (
+          <DropdownMenuCheckboxItem
+            key={format}
+            checked={formats.includes(format)}
+            onCheckedChange={() => {
+              onSelection(() => editor.dispatchCommand(FORMAT_TEXT_COMMAND, format));
+              onDismiss?.();
+            }}
+          >
+            {t[labelKey]}
+            <DropdownMenuShortcut>{formatShortcut(shortcut).join("")}</DropdownMenuShortcut>
+          </DropdownMenuCheckboxItem>
+        ))}
+        <DropdownMenuSub>
+          <DropdownMenuSubTrigger className="pl-8">{t.changeCase}</DropdownMenuSubTrigger>
+          <DropdownMenuSubContent className="w-48">
+            {CASES.map(({ format, labelKey, icon: Icon }) => (
               <DropdownMenuCheckboxItem
                 key={format}
                 checked={formats.includes(format)}
                 onCheckedChange={() => {
-                  applyTextFormat(format);
+                  onSelection(() => editor.dispatchCommand(FORMAT_TEXT_COMMAND, format));
                   onDismiss?.();
                 }}
               >
-                <Icon />
+                <Icon className="size-4" />
                 {t[labelKey]}
               </DropdownMenuCheckboxItem>
             ))}
-          </div>
-        ))}
-        <DropdownMenuSeparator />
-        <DropdownMenuLabel>{t.fontSizeTitle}</DropdownMenuLabel>
-        <div className="flex items-center gap-1 px-2 py-1">
-          <Button
-            type="button"
-            variant="ghost"
-            size="icon"
-            className="size-8 shrink-0"
-            aria-label={t.decreaseFontSize}
-            disabled={stepFontSize <= MIN_FONT_SIZE}
-            onPointerDown={(event) => event.preventDefault()}
-            onClick={() => applyFontSize(Math.max(MIN_FONT_SIZE, stepFontSize - 2))}
-          >
-            <Minus className="size-4" />
-          </Button>
-          <Input
-            type="number"
-            min={MIN_FONT_SIZE}
-            max={MAX_FONT_SIZE}
-            step={1}
-            value={fontSizeInput}
-            aria-label={t.fontSizeTitle}
-            className="h-8 min-w-0 flex-1 px-2 text-center"
-            onChange={(event) => {
-              const value = event.target.value;
-              setFontSizeInput(value);
-              const size = Number(value);
-              if (
-                value !== "" &&
-                Number.isInteger(size) &&
-                size >= MIN_FONT_SIZE &&
-                size <= MAX_FONT_SIZE
-              ) {
-                applyStyle("font-size", `${size}px`);
-                keepFontSizeInputFocused(event.currentTarget);
-              }
-            }}
-            onBlur={(event) => {
-              const size = Number(event.target.value);
-              if (
-                !Number.isInteger(size) ||
-                size < MIN_FONT_SIZE ||
-                size > MAX_FONT_SIZE
-              ) {
-                setFontSizeInput(String(currentFontSize));
-              }
-            }}
-            onKeyDown={(event) => {
-              if (event.key === "ArrowUp" || event.key === "ArrowDown") {
-                event.preventDefault();
-                event.stopPropagation();
-                const input = event.currentTarget;
-                const size = Number(input.value);
-                const startingSize =
-                  Number.isInteger(size) &&
-                  size >= MIN_FONT_SIZE &&
-                  size <= MAX_FONT_SIZE
-                    ? size
-                    : currentFontSize;
-                const nextSize = Math.min(
-                  MAX_FONT_SIZE,
-                  Math.max(
-                    MIN_FONT_SIZE,
-                    startingSize + (event.key === "ArrowUp" ? 1 : -1),
-                  ),
-                );
-                applyFontSize(nextSize);
-                keepFontSizeInputFocused(input, true);
-                return;
-              }
-              if (event.key !== "Escape") event.stopPropagation();
-            }}
-          />
-          <Button
-            type="button"
-            variant="ghost"
-            size="icon"
-            className="size-8 shrink-0"
-            aria-label={t.increaseFontSize}
-            disabled={stepFontSize >= MAX_FONT_SIZE}
-            onPointerDown={(event) => event.preventDefault()}
-            onClick={() => applyFontSize(Math.min(MAX_FONT_SIZE, stepFontSize + 2))}
-          >
-            <Plus className="size-4" />
-          </Button>
-        </div>
-        <div className="flex items-center justify-between gap-2 px-2 py-1.5">
-          <label className="flex min-w-0 flex-1 items-center gap-2">
-            <Baseline className="size-4 shrink-0" />
-            <span>{t.textColor}</span>
-            <input
-              type="color"
-              aria-label={t.textColor}
-              className="ml-auto size-7 cursor-pointer rounded border border-border bg-transparent p-0.5"
-              value={/^#[0-9a-f]{6}$/i.test(textColor) ? textColor : "#000000"}
-              onChange={(event) => {
-                applyStyle("color", event.target.value);
-                onDismiss?.();
-              }}
-            />
-          </label>
-        </div>
-        <div className="flex items-center justify-between gap-2 px-2 py-1.5">
-          <label className="flex min-w-0 flex-1 items-center gap-2">
-            <PaintBucket className="size-4 shrink-0" />
-            <span>{t.backgroundColor}</span>
-            <input
-              type="color"
-              aria-label={t.backgroundColor}
-              className="ml-auto size-7 cursor-pointer rounded border border-border bg-transparent p-0.5"
-              value={
-                /^#[0-9a-f]{6}$/i.test(backgroundColor)
-                  ? backgroundColor
-                  : "#ffff00"
-              }
-              onChange={(event) => {
-                applyStyle("background-color", event.target.value);
-                onDismiss?.();
-              }}
-            />
-          </label>
-        </div>
+          </DropdownMenuSubContent>
+        </DropdownMenuSub>
         <DropdownMenuSeparator />
         <DropdownMenuItem
           onSelect={() => {
@@ -417,6 +390,7 @@ export function MoreTextFormatMenu({
         >
           <RemoveFormatting className="size-4" />
           {t.clearFormatting}
+          <DropdownMenuShortcut>{formatShortcut("CLEAR_FORMATTING").join("")}</DropdownMenuShortcut>
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

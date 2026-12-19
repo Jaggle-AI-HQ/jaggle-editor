@@ -77,15 +77,15 @@ function FileRow({ file, busy = false }: { file: File; busy?: boolean }) {
   const type = detectImportType(file) ?? "html";
   const details = TYPE_DETAILS[type];
   return (
-    <div className="flex min-w-0 items-center gap-3 rounded-lg border bg-card px-3 py-2.5">
-      <span className="flex size-9 shrink-0 items-center justify-center rounded-md bg-muted text-muted-foreground">
+    <div className="flex min-w-0 items-center gap-3 rounded-[8px] border bg-(--ed-ground) px-3 py-2.5">
+      <span className="flex size-9 shrink-0 items-center justify-center rounded-[6px] bg-(--ed-fill) text-(--ed-ink-2)">
         <HugeiconsIcon icon={details.icon} size={18} aria-hidden="true" />
       </span>
       <span className="min-w-0 flex-1">
         <span className="block truncate font-medium" title={file.name}>
           {file.name}
         </span>
-        <span className="block truncate text-xs text-muted-foreground">
+        <span className="block truncate text-[12px] text-(--ed-ink-2)">
           {t[details.label]} · {formatSize(file.size)}
         </span>
       </span>
@@ -256,29 +256,29 @@ export function ImportDialog({
               type="button"
               onClick={chooseFile}
               className={cn(
-                "flex w-full flex-col items-center gap-3 rounded-xl border border-dashed px-6 py-8 text-center transition-colors outline-none focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/20",
-                dragging ? "border-primary bg-primary/5" : "bg-muted/30 hover:bg-muted/50",
+                "flex w-full flex-col items-center gap-3 rounded-[12px] border border-dashed px-6 py-8 text-center transition-colors outline-none focus-visible:border-(--ed-primary) focus-visible:ring-2 focus-visible:ring-(--ed-primary)/20",
+                dragging ? "border-(--ed-primary) bg-(--ed-primary-tint)" : "bg-(--ed-fill) hover:bg-(--ed-fill)",
               )}
             >
-              <span className="flex size-10 items-center justify-center rounded-lg border bg-background text-muted-foreground shadow-xs">
+              <span className="flex size-10 items-center justify-center rounded-[8px] border bg-(--ed-ground) text-(--ed-ink-2) shadow-xs">
                 <HugeiconsIcon icon={FileImportIcon} size={20} aria-hidden="true" />
               </span>
               <span>
                 {dragging ? t.importDropNow : t.importDropHere}{" "}
                 {dragging ? null : (
-                  <span className="font-medium text-primary underline-offset-4 hover:underline">
+                  <span className="font-medium text-(--ed-ink) underline-offset-4 hover:underline">
                     {t.importChooseFile}
                   </span>
                 )}
               </span>
-              <span className="text-xs text-muted-foreground">
+              <span className="text-[12px] text-(--ed-ink-2)">
                 {transfer.canImportPdf
                   ? `${t.importFormats} · ${t.importPdfLimit.replace("{size}", String(MAX_PDF_SIZE_MB)).replace("{pages}", String(MAX_PDF_PAGES))}`
                   : t.importFormatsNoPdf}
               </span>
             </button>
             {phase.error ? (
-              <p role="alert" className="flex items-start gap-2 text-destructive">
+              <p role="alert" className="flex items-start gap-2 text-(--ed-danger)">
                 <HugeiconsIcon icon={AlertCircleIcon} size={16} className="mt-1 shrink-0" aria-hidden="true" />
                 <span>{phase.error}</span>
               </p>
@@ -288,18 +288,18 @@ export function ImportDialog({
           <div className="grid gap-3">
             <FileRow file={phase.file} busy={phase.kind === "working"} />
             {phase.kind === "confirm" ? (
-              <p className="flex items-start gap-2 text-muted-foreground">
+              <p className="flex items-start gap-2 text-(--ed-ink-2)">
                 <HugeiconsIcon icon={AlertCircleIcon} size={16} className="mt-1 shrink-0" aria-hidden="true" />
                 <span>{t.importReplaceWarning}</span>
               </p>
             ) : null}
             {phase.kind === "working" ? (
-              <p aria-live="polite" className="text-muted-foreground">
+              <p aria-live="polite" className="text-(--ed-ink-2)">
                 {t[STEP_LABELS[phase.step]]}
               </p>
             ) : null}
             {phase.kind === "error" ? (
-              <p role="alert" className="flex items-start gap-2 text-destructive">
+              <p role="alert" className="flex items-start gap-2 text-(--ed-danger)">
                 <HugeiconsIcon icon={AlertCircleIcon} size={16} className="mt-1 shrink-0" aria-hidden="true" />
                 <span>{phase.message}</span>
               </p>

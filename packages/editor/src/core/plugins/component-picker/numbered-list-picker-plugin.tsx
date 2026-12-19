@@ -22,7 +22,7 @@ export function NumberedListPickerPlugin() {
       {
         value: "numbered-list",
         label: t.numberedListBlock,
-        icon: <ListOrdered className="text-muted-foreground" />,
+        icon: <ListOrdered className="text-(--ed-ink-2)" />,
         keywords: ["numbered list", "ordered list", "ol"],
         onSelect: () => {
           editor.update(() => {

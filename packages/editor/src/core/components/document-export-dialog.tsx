@@ -82,9 +82,9 @@ export function DocumentExportDialog({
               type="button"
               disabled={unavailable}
               onClick={() => exportAs(format, t[label])}
-              className="flex items-center gap-2.5 rounded-lg border bg-card px-3 py-2.5 text-start transition-colors enabled:hover:bg-muted disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="flex items-center gap-2.5 rounded-[8px] border bg-(--ed-ground) px-3 py-2.5 text-start transition-colors enabled:hover:bg-(--ed-fill) disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--ed-primary)/40"
             >
-              <HugeiconsIcon icon={icon} size={18} aria-hidden="true" className="text-muted-foreground" />
+              <HugeiconsIcon icon={icon} size={18} aria-hidden="true" className="text-(--ed-ink-2)" />
               {t[label]}
             </button>
           ))}
