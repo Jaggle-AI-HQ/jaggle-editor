@@ -131,11 +131,11 @@ export function DateTimePicker({
       <PopoverTrigger asChild>
         <span
           className={cn(
-            "cursor-pointer rounded-md bg-secondary px-1.5 py-0.5 text-secondary-foreground transition-colors hover:bg-secondary/80",
+            "cursor-pointer rounded-[6px] bg-(--ed-fill-strong) px-1.5 py-0.5 text-(--ed-ink) transition-colors hover:bg-(--ed-fill-strong)",
             FORMAT_CLASSES.filter(([flag]) => format & flag).map(
               ([, className]) => className,
             ),
-            selected && "outline-2 outline-offset-1 outline-primary",
+            selected && "outline-2 outline-offset-1 outline-(--ed-primary)",
             disabled && "cursor-default",
           )}
         >

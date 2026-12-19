@@ -190,12 +190,12 @@ export function VersionPreviewBar({
   onRestore: () => void;
 }) {
   return (
-    <div className="flex min-h-11 items-center gap-3 border-b bg-muted/60 px-4 py-1.5">
-      <History className="size-4 shrink-0 text-muted-foreground" />
+    <div className="flex min-h-11 items-center gap-3 border-b border-(--ed-line) bg-(--ed-fill) px-4 py-1.5">
+      <History className="size-4 shrink-0 text-(--ed-ink-2)" />
       <p className="min-w-0 flex-1 truncate">
-        <span className="text-muted-foreground">Viewing </span>
+        <span className="text-(--ed-ink-2)">Viewing </span>
         <span className="font-medium">{version.name}</span>
-        <span className="text-muted-foreground"> · {versionWhen(version)}</span>
+        <span className="text-(--ed-ink-2)"> · {versionWhen(version)}</span>
       </p>
       <Button type="button" size="sm" variant="ghost" onClick={onBack}>
         Back to current
@@ -245,7 +245,7 @@ export function VersionPreviewContent({
     body = <Loader />;
   } else {
     body = (
-      <p className="py-8 text-center text-muted-foreground">This version couldn&apos;t be loaded.</p>
+      <p className="py-8 text-center text-(--ed-ink-2)">This version couldn&apos;t be loaded.</p>
     );
   }
   return (
@@ -260,10 +260,10 @@ function TimelineDot({ variant }: { variant: "current" | "manual" | "auto" }) {
     <span
       aria-hidden="true"
       className={cn(
-        "absolute start-[5px] top-[15px] z-10 size-2.5 rounded-full border-2 bg-background",
-        variant === "current" && "border-primary bg-primary ring-4 ring-primary/15",
-        variant === "manual" && "border-primary",
-        variant === "auto" && "start-[6px] top-[16px] size-2 border-muted-foreground/40",
+        "absolute start-[5px] top-[15px] z-10 size-2.5 rounded-full border-2 bg-(--ed-ground)",
+        variant === "current" && "border-(--ed-ink) bg-(--ed-ink)",
+        variant === "manual" && "border-(--ed-ink-2)",
+        variant === "auto" && "start-[6px] top-[16px] size-2 border-(--ed-line-strong)",
       )}
     />
   );
@@ -292,7 +292,7 @@ function VersionActions({
           type="button"
           size="icon"
           variant="ghost"
-          className="size-7 shrink-0 text-muted-foreground opacity-0 group-hover/version:opacity-100 focus-visible:opacity-100 data-[state=open]:opacity-100"
+          className="size-7 shrink-0 text-(--ed-ink-2) opacity-0 group-hover/version:opacity-100 focus-visible:opacity-100 data-[state=open]:opacity-100"
           aria-label={`Actions for ${version.name}`}
         >
           <MoreHorizontal />
@@ -334,41 +334,41 @@ function VersionRow({
       {nested ? null : <TimelineDot variant={version.auto ? "auto" : "manual"} />}
       <div
         className={cn(
-          "ms-5 flex items-center gap-1 rounded-lg pe-1 transition-colors hover:bg-muted/70",
+          "ms-5 flex items-center gap-1 rounded-[8px] pe-1 transition-colors hover:bg-(--ed-fill)",
           nested && "ms-8",
-          selected && "bg-muted hover:bg-muted",
+          selected && "bg-(--ed-primary-tint) hover:bg-(--ed-primary-tint)",
         )}
       >
         <button
           type="button"
           aria-current={selected ? "true" : undefined}
           className={cn(
-            "min-w-0 flex-1 rounded-lg px-2 text-start outline-none focus-visible:ring-2 focus-visible:ring-primary/20",
+            "min-w-0 flex-1 rounded-[8px] px-2 text-start outline-none focus-visible:ring-2 focus-visible:ring-(--ed-primary)/20",
             nested ? "py-1" : "py-1.5",
           )}
           onClick={onSelect}
         >
           {nested ? (
             <span className="flex min-w-0 items-baseline gap-2">
-              <span className={cn("shrink-0 text-sm tabular-nums", selected && "font-medium")}>
+              <span className={cn("shrink-0 text-[13px] tabular-nums", selected && "font-medium")}>
                 {when}
               </span>
               {version.author ? (
-                <span className="truncate text-xs text-muted-foreground">{version.author}</span>
+                <span className="truncate text-[12px] text-(--ed-ink-2)">{version.author}</span>
               ) : null}
             </span>
           ) : (
             <>
               <span
                 className={cn(
-                  "block truncate text-sm",
-                  version.auto ? "text-muted-foreground" : "font-medium",
-                  selected && "text-foreground",
+                  "block truncate text-[13px]",
+                  version.auto ? "text-(--ed-ink-2)" : "font-medium",
+                  selected && "text-(--ed-ink)",
                 )}
               >
                 {version.name}
               </span>
-              <span className="block truncate text-xs text-muted-foreground">
+              <span className="block truncate text-[12px] text-(--ed-ink-2)">
                 {version.author ? `${when} · ${version.author}` : when}
               </span>
             </>
@@ -411,21 +411,21 @@ function AutosaveGroup({
       <button
         type="button"
         aria-expanded={expanded}
-        className="ms-5 flex w-[calc(100%-1.25rem)] items-center gap-2 rounded-lg px-2 py-1.5 text-start transition-colors outline-none hover:bg-muted/70 focus-visible:ring-2 focus-visible:ring-primary/20"
+        className="ms-5 flex w-[calc(100%-1.25rem)] items-center gap-2 rounded-[8px] px-2 py-1.5 text-start transition-colors outline-none hover:bg-(--ed-fill) focus-visible:ring-2 focus-visible:ring-(--ed-primary)/20"
         onClick={() => setOpen(!expanded)}
       >
         <span className="min-w-0 flex-1">
-          <span className="block text-sm text-muted-foreground">
+          <span className="block text-[13px] text-(--ed-ink-2)">
             {versions.length} autosaves
           </span>
-          <span className="block truncate text-xs text-muted-foreground">
+          <span className="block truncate text-[12px] text-(--ed-ink-2)">
             {authors ? `${span} · ${authors}` : span}
           </span>
         </span>
         <ChevronRight
           aria-hidden="true"
           className={cn(
-            "size-4 shrink-0 text-muted-foreground transition-transform rtl:rotate-180",
+            "size-4 shrink-0 text-(--ed-ink-2) transition-transform rtl:rotate-180",
             expanded && "rotate-90 rtl:rotate-90",
           )}
         />
@@ -541,7 +541,7 @@ export function VersionsSidebar({
           type="button"
           size="sm"
           variant="outline"
-          className="me-1 h-7 gap-1 px-2 text-xs"
+          className="me-1 h-7 gap-1 px-2 text-[12px]"
           onClick={() => setNaming({ mode: "create", name: `Version #${nextNumber}` })}
         >
           <Plus className="size-3.5" />
@@ -551,7 +551,7 @@ export function VersionsSidebar({
           type="button"
           size="icon"
           variant="ghost"
-          className="size-7 text-muted-foreground"
+          className="size-7 text-(--ed-ink-2)"
           aria-label="Close version history"
           onClick={onClose}
         >
@@ -576,7 +576,7 @@ export function VersionsSidebar({
 
       <div className="min-h-0 flex-1 overflow-y-auto px-2 pb-3">
         {/* The timeline line runs behind the dots. */}
-        <div className="relative pt-2 before:absolute before:start-[9px] before:top-5 before:bottom-4 before:w-px before:bg-border">
+        <div className="relative pt-2 before:absolute before:start-[9px] before:top-5 before:bottom-4 before:w-px before:bg-(--ed-line)">
           <ul>
             <li className="relative">
               <TimelineDot variant="current" />
@@ -584,21 +584,21 @@ export function VersionsSidebar({
                 type="button"
                 aria-current={previewId === null ? "true" : undefined}
                 className={cn(
-                  "ms-5 block w-[calc(100%-1.25rem)] rounded-lg px-2 py-1.5 text-start transition-colors outline-none hover:bg-muted/70 focus-visible:ring-2 focus-visible:ring-primary/20",
-                  previewId === null && "bg-muted hover:bg-muted",
+                  "ms-5 block w-[calc(100%-1.25rem)] rounded-[8px] px-2 py-1.5 text-start transition-colors outline-none hover:bg-(--ed-fill) focus-visible:ring-2 focus-visible:ring-(--ed-primary)/20",
+                  previewId === null && "bg-(--ed-primary-tint) hover:bg-(--ed-primary-tint)",
                 )}
                 onClick={() => onPreview(null)}
               >
-                <span className="block text-sm font-medium">
+                <span className="block text-[13px] font-medium">
                   Current version
                 </span>
-                <span className="block text-xs text-muted-foreground">Live document</span>
+                <span className="block text-[12px] text-(--ed-ink-2)">Live document</span>
               </button>
             </li>
           </ul>
           {groups.map((group) => (
             <section key={group.label} aria-label={group.label}>
-              <p className="sticky top-0 z-20 ms-7 mt-2 bg-background/95 py-1.5 text-xs font-medium tracking-wide text-muted-foreground uppercase backdrop-blur-sm">
+              <p className="sticky top-0 z-20 ms-7 mt-2 bg-(--ed-ground)/95 py-1.5 text-[12px] font-medium tracking-wide text-(--ed-ink-2) uppercase backdrop-blur-sm">
                 {group.label}
               </p>
               <ul className="space-y-0.5">

@@ -99,7 +99,7 @@ export function TweetEmbed({ tweetID }: { tweetID: string }) {
   return (
     <>
       {isTweetLoading ? (
-        <div className="flex h-40 items-center justify-center text-muted-foreground">
+        <div className="flex h-40 items-center justify-center text-(--ed-ink-2)">
           <Loader2 className="size-5 animate-spin" />
         </div>
       ) : null}
@@ -108,7 +108,7 @@ export function TweetEmbed({ tweetID }: { tweetID: string }) {
           href={`https://x.com/i/web/status/${tweetID}`}
           target="_blank"
           rel="noreferrer"
-          className="text-primary underline underline-offset-2"
+          className="text-(--ed-ink) underline underline-offset-2"
         >
           {`https://x.com/i/web/status/${tweetID}`}
         </a>

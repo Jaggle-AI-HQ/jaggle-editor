@@ -95,7 +95,7 @@ function MentionGlyph({ item }: { item: MentionResult }) {
   }
   const Icon = TYPE_ICON[item.entityType];
   return (
-    <span className="flex size-5 shrink-0 items-center justify-center rounded-md bg-muted text-muted-foreground">
+    <span className="flex size-5 shrink-0 items-center justify-center rounded-[6px] bg-(--ed-fill) text-(--ed-ink-2)">
       <Icon className="size-3.5" />
     </span>
   );
@@ -176,7 +176,7 @@ export function MentionMenu({
         >
           <CommandList className="min-h-0 flex-1 overflow-y-auto overscroll-contain py-1">
             {groups.length === 0 ? (
-              <p className="px-4 py-6 text-center text-sm text-muted-foreground">
+              <p className="px-4 py-6 text-center text-[13px] text-(--ed-ink-2)">
                 {isLoading ? t.mentionSearching : t.noMatches}
               </p>
             ) : (
@@ -195,7 +195,7 @@ export function MentionMenu({
                       <MentionGlyph item={item} />
                       <span className="min-w-0 flex-1 truncate">{item.title}</span>
                       {item.entityType === "user" ? null : (
-                        <span className="max-w-20 shrink-0 truncate text-xs text-muted-foreground">
+                        <span className="max-w-20 shrink-0 truncate text-[12px] text-(--ed-ink-2)">
                           {TYPE_LABEL[item.entityType]}
                         </span>
                       )}
@@ -209,12 +209,12 @@ export function MentionMenu({
         <div className="border-t p-1.5">
           <button
             type="button"
-            className="flex w-full items-center justify-between rounded-md px-2.5 py-1.5 text-left hover:bg-accent focus-visible:bg-accent focus-visible:outline-none"
+            className="flex w-full items-center justify-between rounded-[6px] px-2.5 py-1.5 text-left hover:bg-(--ed-fill-strong) focus-visible:bg-(--ed-fill-strong) focus-visible:outline-none"
             onMouseDown={(event) => event.preventDefault()}
             onClick={onClose}
           >
             <span>{t.slashCloseMenu}</span>
-            <kbd className="text-xs text-muted-foreground">Esc</kbd>
+            <kbd className="text-[12px] text-(--ed-ink-2)">Esc</kbd>
           </button>
         </div>
       </PopoverContent>

@@ -287,8 +287,8 @@ function EquationEditor({
   };
 
   return inline ? (
-    <span className="inline-flex items-center gap-0.5 rounded-md bg-muted px-1.5 py-0.5 font-mono text-sm">
-      <span className="text-muted-foreground select-none">$</span>
+    <span className="inline-flex items-center gap-0.5 rounded-[6px] bg-(--ed-fill) px-1.5 py-0.5 font-mono text-[13px]">
+      <span className="text-(--ed-ink-2) select-none">$</span>
       <input
         className="bg-transparent outline-none"
         size={Math.max(equation.length, 4)}
@@ -298,11 +298,11 @@ function EquationEditor({
         autoFocus
         ref={ref as React.Ref<HTMLInputElement>}
       />
-      <span className="text-muted-foreground select-none">$</span>
+      <span className="text-(--ed-ink-2) select-none">$</span>
     </span>
   ) : (
-    <div className="my-1 flex flex-col rounded-md bg-muted px-3 py-2 text-start font-mono text-sm">
-      <span className="text-muted-foreground select-none">{"$$"}</span>
+    <div className="my-1 flex flex-col rounded-[6px] bg-(--ed-fill) px-3 py-2 text-start font-mono text-[13px]">
+      <span className="text-(--ed-ink-2) select-none">{"$$"}</span>
       <textarea
         className="resize-none bg-transparent outline-none"
         rows={Math.max(equation.split("\n").length, 1)}
@@ -312,7 +312,7 @@ function EquationEditor({
         autoFocus
         ref={ref as React.Ref<HTMLTextAreaElement>}
       />
-      <span className="text-muted-foreground select-none">{"$$"}</span>
+      <span className="text-(--ed-ink-2) select-none">{"$$"}</span>
     </div>
   );
 }

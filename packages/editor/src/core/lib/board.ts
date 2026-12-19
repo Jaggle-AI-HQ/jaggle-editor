@@ -38,12 +38,12 @@ export const BOARD_CLASSES = {
   root: "my-3",
   title: "mb-2 px-1 text-base font-semibold",
   row: "flex items-start gap-2 overflow-x-auto pb-2",
-  column: "flex w-64 shrink-0 flex-col gap-1 rounded-lg p-1.5",
+  column: "flex w-64 shrink-0 flex-col gap-1 rounded-[8px] p-1.5",
   header: "flex min-h-8 items-center gap-1.5 px-1",
-  pill: "min-w-0 truncate rounded-md px-1.5 py-px font-medium",
-  count: "text-muted-foreground/70",
-  card: "rounded-md border border-border/60 bg-background px-2.5 py-2 whitespace-pre-wrap break-words",
-  meta: "mt-1.5 flex flex-wrap items-center gap-1.5 text-muted-foreground",
+  pill: "min-w-0 truncate rounded-[6px] px-1.5 py-px font-medium",
+  count: "text-(--ed-ink-3)",
+  card: "rounded-[6px] border border-(--ed-line) bg-(--ed-ground) px-2.5 py-2 whitespace-pre-wrap break-words",
+  meta: "mt-1.5 flex flex-wrap items-center gap-1.5 text-(--ed-ink-2)",
 } as const;
 
 /** Column surface and title pill classes. Shared by the editor view and HTML export. */
@@ -52,8 +52,8 @@ export const BOARD_COLOR_CLASSES: Record<
   { column: string; pill: string }
 > = {
   default: {
-    column: "bg-muted/40",
-    pill: "bg-muted text-foreground",
+    column: "bg-(--ed-fill)",
+    pill: "bg-(--ed-fill) text-(--ed-ink)",
   },
   gray: {
     column: "bg-gray-50 dark:bg-gray-500/5",

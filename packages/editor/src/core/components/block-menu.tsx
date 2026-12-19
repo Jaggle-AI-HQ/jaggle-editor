@@ -539,7 +539,7 @@ function DropdownMenuGroupFor({
   return (
     <>
       {first ? null : <DropdownMenuSeparator />}
-      <DropdownMenuLabel className="text-muted-foreground">{label}</DropdownMenuLabel>
+      <DropdownMenuLabel className="text-(--ed-ink-2)">{label}</DropdownMenuLabel>
       {children}
     </>
   );

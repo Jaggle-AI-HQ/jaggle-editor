@@ -22,7 +22,7 @@ export function DividerPickerPlugin() {
       {
         value: "divider",
         label: t.insertHorizontalRule,
-        icon: <Minus className="text-muted-foreground" />,
+        icon: <Minus className="text-(--ed-ink-2)" />,
         keywords: ["horizontal rule", "divider", "hr", "separator"],
         onSelect: () => {
           editor.update(() => {

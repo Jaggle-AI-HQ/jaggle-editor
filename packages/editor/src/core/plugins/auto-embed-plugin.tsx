@@ -332,14 +332,14 @@ export function AutoEmbedPlugin() {
               value="dismiss"
               onSelect={dismiss}
             >
-              <X className="text-muted-foreground" />
+              <X className="text-(--ed-ink-2)" />
               <span className="truncate">{t.autoEmbedDismiss}</span>
             </CommandItem>
             <CommandItem
               value="embed"
               onSelect={embed}
             >
-              <EmbedIcon className="text-muted-foreground" />
+              <EmbedIcon className="text-(--ed-ink-2)" />
               <span className="truncate">{embedLabel}</span>
             </CommandItem>
           </CommandList>

@@ -23,7 +23,7 @@ export function QuotePickerPlugin() {
       {
         value: "quote",
         label: t.quote,
-        icon: <TextQuote className="text-muted-foreground" />,
+        icon: <TextQuote className="text-(--ed-ink-2)" />,
         keywords: ["quote", "block quote", "blockquote"],
         onSelect: () =>
           editor.update(() => {

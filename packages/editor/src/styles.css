@@ -11,6 +11,84 @@
  */
 @import "katex/dist/katex.min.css";
 
+/*
+ * HTML saved before the redesign, and HTML the backend still writes with the
+ * earlier theme (jaggle-ai-be internal/app/lexicalcontent/editor_theme.json),
+ * carries the earlier theme's classes. Read-only views show that HTML as it
+ * is, so the app's Tailwind build keeps making those classes.
+ */
+@source inline("relative m-0 mb-2 last:mb-0 mt-6 mb-4 scroll-m-20 text-4xl font-extrabold tracking-tight text-balance first:mt-0 mb-3 border-b pb-2 text-3xl font-semibold mt-4 text-2xl text-xl mt-3 text-lg text-base my-4 border-s-2 ps-6 text-muted-foreground italic !ps-1 list-none ps-[24px] outline-none before:absolute before:start-0 before:top-[3px] before:size-[16px] before:cursor-pointer before:rounded-[4px] before:border before:border-foreground before:bg-foreground before:shadow-xs after:absolute after:start-[5px] after:top-[6px] after:h-[9px] after:w-[5px] after:rotate-45 after:cursor-pointer after:border-r-2 after:border-b-2 after:border-background focus:before:ring-2 focus:before:ring-ring/50 before:border-input dark:before:bg-input/30 list-decimal list-[upper-alpha] list-[lower-alpha] list-[upper-roman] list-[lower-roman] list-disc list-[circle] list-[square] cursor-pointer text-primary underline underline-offset-2 hover:text-primary/80 font-bold line-through rounded bg-muted px-1.5 py-0.5 font-mono text-sm align-sub text-xs align-super bg-yellow-200/70 dark:bg-yellow-500/30 block overflow-x-auto rounded-lg border bg-card py-3 pe-4 ps-0 text-[13px] leading-relaxed [tab-size:2] [white-space:pre] w-max min-w-full table-fixed caption-bottom transition-colors hover:bg-muted/50 p-2 text-start align-middle bg-muted/50 font-medium");
+
+/*
+ * The editor's roles in the Jaggle redesign (Doop canvas "Jaggle Redesign",
+ * page Editor) that shadcn has no name for. A host that has the Jaggle
+ * palette is read as it is (Jaggle AI's --color-jg-*, Office's --jg-*); any
+ * other host gets them mixed from its shadcn colours. They are declared again
+ * wherever a host switches theme, so they follow it.
+ *
+ * Ink on white: violet (--ed-primary) only for focus, selection and Brain's
+ * mark. Marks, find matches and pressed tools are neutral.
+ */
+:root,
+.dark,
+[data-theme] {
+  --ed-ground: var(--color-jg-ground, var(--jg-ground, var(--background)));
+  --ed-float: var(--color-jg-float, var(--jg-float, var(--popover)));
+  --ed-ink: var(--color-jg-ink, var(--jg-ink, var(--foreground)));
+  --ed-ink-2: var(--color-jg-ink-2, var(--jg-ink-2, var(--muted-foreground)));
+  --ed-ink-3: var(
+    --color-jg-ink-3,
+    var(--jg-ink-3, color-mix(in oklab, var(--muted-foreground) 70%, var(--background)))
+  );
+  --ed-line: var(--color-jg-line, var(--jg-line, var(--border)));
+  --ed-line-strong: var(
+    --color-jg-line-strong,
+    var(--jg-line-strong, color-mix(in oklab, var(--foreground) 17%, var(--background)))
+  );
+  --ed-fill: var(
+    --color-jg-fill,
+    var(--jg-fill, color-mix(in oklab, var(--foreground) 4.5%, transparent))
+  );
+  --ed-fill-strong: var(
+    --color-jg-fill-strong,
+    var(--jg-fill-strong, color-mix(in oklab, var(--foreground) 8%, transparent))
+  );
+  --ed-primary: var(--color-jg-primary, var(--jg-primary, var(--primary)));
+  --ed-on-primary: var(--color-jg-on-primary, var(--jg-on-primary, var(--primary-foreground)));
+  --ed-primary-tint: var(
+    --color-jg-primary-tint,
+    var(--jg-primary-tint, color-mix(in oklab, var(--primary) 12%, var(--background)))
+  );
+  --ed-primary-tint-strong: var(
+    --color-jg-primary-tint-strong,
+    var(--jg-primary-tint-strong, color-mix(in oklab, var(--primary) 26%, var(--background)))
+  );
+  --ed-danger: var(--color-jg-danger, var(--jg-danger, var(--destructive)));
+  --ed-shadow: var(--color-jg-shadow, var(--jg-shadow, rgb(0 0 0 / 0.08)));
+  --ed-shadow-strong: var(--color-jg-shadow-strong, var(--jg-shadow-strong, rgb(0 0 0 / 0.16)));
+  --ed-tooltip: var(--color-jg-tooltip, var(--jg-tooltip, var(--foreground)));
+  --ed-on-tooltip: var(--color-jg-on-tooltip, var(--jg-on-tooltip, var(--background)));
+  /* The selection tint as a see-through wash, for overlays drawn over text. */
+  --ed-selection-wash: color-mix(in oklab, var(--ed-primary) 16%, transparent);
+  /* Menus, popovers and the selection toolbar float on this; the pinned bar sits lower. */
+  --ed-float-shadow: 0 12px 32px var(--ed-shadow-strong), 0 0 0 1px var(--ed-line);
+  --ed-pinned-shadow: 0 2px 8px var(--ed-shadow), 0 0 0 1px var(--ed-line);
+  /* The eight hues text colour, highlight and cell colour pick from. */
+  --ed-hue-gray: var(--color-jg-task-gray, var(--jg-task-gray, #7f7f86));
+  --ed-hue-red: var(--color-jg-task-red, var(--jg-task-red, #bd615b));
+  --ed-hue-orange: var(--color-jg-task-orange, var(--jg-task-orange, #b26d3a));
+  --ed-hue-yellow: var(--color-jg-task-yellow, var(--jg-task-yellow, #9f8237));
+  --ed-hue-green: var(--color-jg-task-green, var(--jg-task-green, #519160));
+  --ed-hue-teal: var(--color-jg-task-teal, var(--jg-task-teal, #349090));
+  --ed-hue-blue: var(--color-jg-task-blue, var(--jg-task-blue, #4c83c0));
+  --ed-hue-pink: var(--color-jg-task-pink, var(--jg-task-pink, #b16389));
+}
+
+/* The page's own selection takes the selection tint, as everywhere in Jaggle. */
+[data-lexical-editor] ::selection {
+  background-color: var(--ed-primary-tint-strong);
+}
+
 .lexical-indent {
   --lexical-indent-base-value: 32px;
 }
@@ -40,7 +118,7 @@ p[data-lexical-active-placeholder]::before {
   inset-inline: 0;
   padding-inline: inherit;
   overflow: hidden;
-  color: color-mix(in oklab, var(--muted-foreground) 60%, transparent);
+  color: var(--ed-ink-3);
   content: attr(data-lexical-active-placeholder);
   pointer-events: none;
   text-align: inherit;
@@ -49,14 +127,17 @@ p[data-lexical-active-placeholder]::before {
   user-select: none;
 }
 
+/* Find matches are a neutral wash; the current one adds an ink outline. */
 ::highlight(lexical-find-match) {
-  background-color: rgb(250 204 21 / 0.4);
+  background-color: var(--ed-fill-strong);
   color: inherit;
 }
 
 ::highlight(lexical-find-match-current) {
-  background-color: rgb(249 115 22 / 0.6);
+  background-color: var(--ed-fill-strong);
   color: inherit;
+  text-decoration: underline 2px var(--ed-ink);
+  text-underline-offset: 3px;
 }
 
 @media (forced-colors: active) {
@@ -76,50 +157,52 @@ p[data-lexical-active-placeholder]::before {
 .lexical-find-match-overlay {
   position: absolute;
   pointer-events: none;
-  background-color: rgb(250 204 21 / 0.4);
+  border-radius: 2px;
+  background-color: var(--ed-fill-strong);
 }
 
 .lexical-find-match-overlay-current {
-  background-color: rgb(249 115 22 / 0.6);
+  box-shadow: 0 0 0 1.5px var(--ed-ink);
 }
 
+/*
+ * Comment marks: a neutral wash with a hairline under it. The thread that is
+ * open (or hovered in the panel) takes the selection tint and an ink-2 line.
+ */
 .lexical-mark {
-  background-color: rgb(251 191 36 / 0.2);
-  border-bottom: 2px solid rgb(251 191 36 / 0.45);
-  padding-bottom: 1px;
+  /* <mark> is black text by default, which is unreadable in dark mode. */
+  color: inherit;
+  background-color: var(--ed-fill-strong);
+  border-bottom: 1px solid var(--ed-line-strong);
+  border-radius: 2px;
   cursor: pointer;
 }
 
-.lexical-mark.selected {
-  background-color: rgb(251 191 36 / 0.45);
-  border-bottom-color: rgb(245 158 11);
-}
-
-/* Its thread's card is hovered in the comments panel. */
+.lexical-mark.selected,
 .lexical-mark.hovered {
-  background-color: rgb(251 191 36 / 0.4);
-  border-bottom-color: rgb(245 158 11);
+  background-color: var(--ed-primary-tint);
+  border-bottom-color: var(--ed-ink-2);
 }
 
 .lexical-mark-overlap {
-  background-color: rgb(251 191 36 / 0.35);
+  background-color: color-mix(in oklab, var(--ed-ink) 13%, transparent);
 }
 
 .lexical-mark-overlap.selected {
-  background-color: rgb(251 191 36 / 0.6);
+  background-color: var(--ed-primary-tint-strong);
 }
 
 .lexical-comment-highlight {
   position: absolute;
   pointer-events: none;
   z-index: 5;
-  background-color: rgb(251 191 36 / 0.35);
+  background-color: var(--ed-selection-wash);
 }
 
 .lexical-code {
   direction: ltr;
   unicode-bidi: isolate;
-  background-color: var(--card) !important;
+  background-color: var(--ed-fill) !important;
 }
 
 /* Code colours follow the viewer's mode, whichever theme highlighted the block (extensions/code.ts). */
@@ -143,11 +226,11 @@ p[data-lexical-active-placeholder]::before {
   min-width: 1.75rem;
   margin-inline-end: 1rem;
   padding-inline: 0.5rem;
-  color: var(--muted-foreground);
+  color: var(--ed-ink-3);
   text-align: right;
   white-space: pre-wrap;
   user-select: none;
-  background-color: var(--card);
+  background-color: transparent;
 }
 
 .lexical-card [data-lexical-slot="title"] {
@@ -354,7 +437,7 @@ details.lexical-collapsible:not([open])::details-content {
 }
 
 .lexical-table-scrollable-wrapper::-webkit-scrollbar-thumb {
-  background-color: color-mix(in oklab, var(--muted-foreground) 35%, transparent);
+  background-color: var(--ed-line-strong);
   border-radius: 999px;
 }
 
@@ -363,7 +446,7 @@ details.lexical-collapsible:not([open])::details-content {
 }
 
 [contenteditable]:focus-within .lexical-table-selected {
-  outline: 2px solid var(--primary);
+  outline: 2px solid var(--ed-primary);
   outline-offset: -2px;
 }
 
@@ -374,8 +457,7 @@ details.lexical-collapsible:not([open])::details-content {
 [contenteditable]:focus-within .lexical-table-cell-selected::after {
   position: absolute;
   inset: 0;
-  background-color: var(--primary);
-  opacity: 0.2;
+  background-color: var(--ed-selection-wash);
   content: "";
   pointer-events: none;
 }
@@ -446,5 +528,5 @@ div.lexical-equation {
    The rounded tint behind it is a separate overlay, since highlights cannot
    have padding or a radius. */
 ::highlight(jaggle-mention-query) {
-  color: var(--primary);
+  color: var(--ed-ink);
 }

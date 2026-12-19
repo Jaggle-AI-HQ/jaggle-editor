@@ -160,10 +160,9 @@ function DocumentChrome({
         <TableCellResizerPlugin />
         <TableCellActionMenuPlugin />
       </div>
-      <FloatingToolbarPlugin>
+      <FloatingToolbarPlugin trailing={ai ? <AiToolbarPlugin /> : null}>
         <LinkToolbarPlugin />
         <CommentToolbarPlugin />
-        {ai ? <AiToolbarPlugin /> : null}
       </FloatingToolbarPlugin>
       <CommentPlugin />
       <FindReplacePanelPlugin />

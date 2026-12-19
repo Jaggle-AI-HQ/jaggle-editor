@@ -25,7 +25,7 @@ export class EditorErrorBoundary extends Component<Props, State> {
   render() {
     if (this.state.error) {
       return (
-        <p className="px-3 py-2 text-sm text-destructive">
+        <p className="px-3 py-2 text-[13px] text-(--ed-danger)">
           The editor hit an error. Reload the page to keep writing.
         </p>
       );

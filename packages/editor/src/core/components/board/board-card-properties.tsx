@@ -133,7 +133,7 @@ export function BoardAssigneePicker({
         icon={Tick02Icon}
         size={16}
         aria-hidden="true"
-        className={cn("text-foreground", !checked && "invisible")}
+        className={cn("text-(--ed-ink)", !checked && "invisible")}
       />
     </CommandItem>
   );
@@ -198,7 +198,7 @@ export function BoardDueDatePicker({
           <Button
             variant="ghost"
             size="sm"
-            className="w-full justify-start text-muted-foreground"
+            className="w-full justify-start text-(--ed-ink-2)"
             onClick={() => onChange(null)}
           >
             {t.boardClearDate}

@@ -116,7 +116,7 @@ export function BoardColumnView({
         aria-label={isEditable ? t.boardDragColumn : undefined}
         className={cn(
           BOARD_CLASSES.header,
-          "group/column-header rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring",
+          "group/column-header rounded-[6px] outline-none focus-visible:ring-2 focus-visible:ring-(--ed-primary)/40",
           isEditable && "cursor-grab",
         )}
       >
@@ -126,7 +126,7 @@ export function BoardColumnView({
             defaultValue={column.title}
             placeholder={t.boardColumnTitlePlaceholder}
             aria-label={t.boardColumnTitlePlaceholder}
-            className="h-7 min-w-0 flex-1 select-text rounded-md border border-ring/50 bg-background px-1.5 font-medium outline-none"
+            className="h-7 min-w-0 flex-1 select-text rounded-[6px] border border-(--ed-primary)/50 bg-(--ed-ground) px-1.5 font-medium outline-none"
             onBlur={(event) => {
               const value = event.currentTarget.value.trim();
               if (value !== column.title) {
@@ -153,7 +153,7 @@ export function BoardColumnView({
                 BOARD_CLASSES.pill,
                 colors.pill,
                 "cursor-pointer disabled:cursor-default",
-                !column.title && "text-muted-foreground",
+                !column.title && "text-(--ed-ink-2)",
               )}
               onClick={() =>
                 actions.startEdit({ kind: "column", id: column.id })
@@ -172,7 +172,7 @@ export function BoardColumnView({
                 size="icon"
                 aria-label={t.boardColumnActions}
                 className={cn(
-                  "ms-auto size-6 text-muted-foreground opacity-0 group-hover/column-header:opacity-100 focus-visible:opacity-100 data-[state=open]:opacity-100",
+                  "ms-auto size-6 text-(--ed-ink-2) opacity-0 group-hover/column-header:opacity-100 focus-visible:opacity-100 data-[state=open]:opacity-100",
                   isRenaming && "hidden",
                 )}
               >
@@ -202,7 +202,7 @@ export function BoardColumnView({
                 <DropdownMenuSubTrigger>
                   <span
                     aria-hidden="true"
-                    className={cn("size-4 rounded-sm border", colors.pill)}
+                    className={cn("size-4 rounded-[4px] border", colors.pill)}
                   />
                   {t.boardColor}
                 </DropdownMenuSubTrigger>
@@ -218,7 +218,7 @@ export function BoardColumnView({
                         <span
                           aria-hidden="true"
                           className={cn(
-                            "size-4 rounded-sm border",
+                            "size-4 rounded-[4px] border",
                             BOARD_COLOR_CLASSES[color].pill,
                           )}
                         />
@@ -254,7 +254,7 @@ export function BoardColumnView({
         <Button
           variant="ghost"
           size="sm"
-          className="h-7 justify-start px-1.5 font-normal text-muted-foreground hover:bg-foreground/5 has-[>svg]:px-1.5 dark:hover:bg-foreground/5"
+          className="h-7 justify-start px-1.5 font-normal text-(--ed-ink-2) hover:bg-(--ed-ink)/5 has-[>svg]:px-1.5 dark:hover:bg-(--ed-ink)/5"
           onClick={() => actions.addCard(column.id)}
         >
           <HugeiconsIcon icon={PlusSignIcon} size={16} aria-hidden="true" />
@@ -273,7 +273,7 @@ export function BoardColumnView({
           <AlertDialogFooter>
             <AlertDialogCancel>{t.cancel}</AlertDialogCancel>
             <AlertDialogAction
-              className="bg-destructive bg-none text-white hover:bg-destructive/90"
+              className="bg-(--ed-danger) bg-none text-white hover:bg-(--ed-danger)/90"
               onClick={() => actions.deleteColumn(column.id)}
             >
               {t.boardDeleteColumn}

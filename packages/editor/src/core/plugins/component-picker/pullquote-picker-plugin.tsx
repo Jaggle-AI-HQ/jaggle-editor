@@ -21,7 +21,7 @@ export function PullQuotePickerPlugin() {
       {
         value: "pullquote",
         label: t.insertPullQuote,
-        icon: <Quote className="text-muted-foreground" />,
+        icon: <Quote className="text-(--ed-ink-2)" />,
         keywords: ["pullquote", "pull", "quote", "citation", "blockquote"],
         onSelect: () => {
           editor.update(() => {

@@ -8,26 +8,28 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center cursor-pointer justify-center gap-2 whitespace-nowrap rounded-lg font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive",
+  "inline-flex items-center cursor-pointer justify-center gap-2 whitespace-nowrap rounded-[8px] text-[13px] font-medium transition-colors disabled:pointer-events-none disabled:opacity-45 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--ed-primary) aria-invalid:ring-(--ed-danger)/20 dark:aria-invalid:ring-(--ed-danger)/40 aria-invalid:border-(--ed-danger)",
   {
     variants: {
       variant: {
         default:
-          "bg-primary text-primary-foreground shadow-none hover:bg-primary/90",
+          "bg-(--ed-primary) text-(--ed-on-primary) shadow-none hover:bg-(--ed-primary)/90",
         destructive:
-          "bg-destructive text-white shadow-none hover:bg-destructive/90 focus-visible:ring-destructive dark:bg-destructive/60",
+          "bg-(--ed-danger) text-white shadow-none hover:bg-(--ed-danger)/90",
         outline:
-          "border border-muted-foreground/20 bg-white/50 shadow-none hover:border-muted-foreground/30 hover:bg-white/80 dark:bg-background/5 dark:hover:bg-white/5",
+          "border border-(--ed-line-strong) bg-(--ed-ground) text-(--ed-ink) shadow-none hover:bg-(--ed-fill)",
         secondary:
-          "bg-secondary text-secondary-foreground shadow-none hover:bg-secondary/80",
+          "bg-(--ed-fill-strong) text-(--ed-ink) shadow-none hover:bg-[color-mix(in_oklab,var(--ed-ink)_12%,transparent)]",
         ghost:
-          "hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50",
-        link: "text-primary underline-offset-4 hover:underline",
+          "text-(--ed-ink) hover:bg-(--ed-fill-strong)",
+        link: "text-(--ed-ink) underline decoration-(--ed-ink-2) underline-offset-[3px] hover:decoration-(--ed-ink)",
+        /** A confirm inside a popover or card: ink, because the page keeps its one violet for its main action. */
+        ink: "bg-(--ed-ink) text-(--ed-ground) shadow-none hover:bg-(--ed-ink)/90",
       },
       size: {
-        default: "h-9 px-4 py-2 has-[>svg]:px-4",
-        sm: "h-8 gap-1.5 px-3 text-base has-[>svg]:px-2.5",
-        lg: "h-10 px-6 has-[>svg]:px-4",
+        default: "h-8 px-3 has-[>svg]:px-2.5",
+        sm: "h-7 gap-1.5 px-2.5 has-[>svg]:px-2",
+        lg: "h-9 px-4 has-[>svg]:px-3",
         icon: "size-8",
       },
     },

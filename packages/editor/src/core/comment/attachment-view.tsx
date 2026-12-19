@@ -88,7 +88,7 @@ function AttachmentViewer({
 /** Stands in for an image or video while its URL loads. */
 function MediaPlaceholder() {
   return (
-    <span className="flex h-40 w-60 max-w-full items-center justify-center rounded-lg border border-border bg-muted/40">
+    <span className="flex h-40 w-60 max-w-full items-center justify-center rounded-[8px] border border-(--ed-line) bg-(--ed-fill)">
       <Loader className="[&_svg]:w-5" />
     </span>
   );
@@ -108,16 +108,16 @@ function AttachmentCard({
 }) {
   const sizeLabel = formatSize(attachment.size);
   return (
-    <div className="flex w-full max-w-sm min-w-0 flex-col gap-2 rounded-xl border border-border bg-muted/40 p-2">
+    <div className="flex w-full max-w-sm min-w-0 flex-col gap-2 rounded-[12px] border border-(--ed-line) bg-(--ed-fill) p-2">
       <div className="flex min-w-0 items-center gap-3">
-        <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-muted text-muted-foreground">
+        <span className="flex size-10 shrink-0 items-center justify-center rounded-[8px] bg-(--ed-fill) text-(--ed-ink-2)">
           <HugeiconsIcon icon={icon} size={20} aria-hidden="true" />
         </span>
         <span className="min-w-0 flex-1 text-start">
           <span className="block truncate font-medium" title={attachment.name}>
             {attachment.name}
           </span>
-          <span className="block text-sm text-muted-foreground">
+          <span className="block text-[13px] text-(--ed-ink-2)">
             {detail ?? <span className="capitalize">{attachment.kind}</span>}
             {sizeLabel ? ` · ${sizeLabel}` : ""}
           </span>
@@ -163,7 +163,7 @@ export function CommentAttachmentView({ attachment }: { attachment: CommentAttac
           aria-label={`Open ${attachment.name}`}
           disabled={!url}
           onClick={() => setViewerOpen(true)}
-          className="block max-w-full overflow-hidden rounded-lg border border-border bg-muted/40 outline-none transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-ring"
+          className="block max-w-full overflow-hidden rounded-[8px] border border-(--ed-line) bg-(--ed-fill) outline-none transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-(--ed-primary)/40"
         >
           {url ? (
             // Sized by the image itself, within 320×240.
@@ -194,7 +194,7 @@ export function CommentAttachmentView({ attachment }: { attachment: CommentAttac
             playsInline
             preload="metadata"
             aria-label={attachment.name}
-            className="block max-h-60 max-w-80 rounded-lg border border-border bg-black"
+            className="block max-h-60 max-w-80 rounded-[8px] border border-(--ed-line) bg-black"
           />
         ) : (
           <MediaPlaceholder />
@@ -204,7 +204,7 @@ export function CommentAttachmentView({ attachment }: { attachment: CommentAttac
             type="button"
             aria-label={`Expand ${attachment.name}`}
             onClick={() => setViewerOpen(true)}
-            className="absolute end-2 top-2 flex size-7 items-center justify-center rounded-md bg-black/60 text-white opacity-0 outline-none transition-opacity group-hover/video:opacity-100 hover:bg-black/75 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-ring"
+            className="absolute end-2 top-2 flex size-7 items-center justify-center rounded-[6px] bg-black/60 text-white opacity-0 outline-none transition-opacity group-hover/video:opacity-100 hover:bg-black/75 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-(--ed-primary)/40"
           >
             <HugeiconsIcon icon={Maximize01Icon} size={16} aria-hidden="true" />
           </button>
@@ -241,7 +241,7 @@ export function CommentAttachmentView({ attachment }: { attachment: CommentAttac
         aria-label={`Open ${attachment.name}`}
         disabled={!url}
         onClick={() => setViewerOpen(true)}
-        className="block w-full max-w-sm rounded-xl text-start outline-none transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-ring"
+        className="block w-full max-w-sm rounded-[12px] text-start outline-none transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-(--ed-primary)/40"
       >
         <AttachmentCard attachment={attachment} icon={File01Icon} />
       </button>

@@ -141,7 +141,7 @@ export default function CommentComposer({
       >
         <div
           className={cn(
-            "rounded-2xl m-2 border border-border bg-background transition-[border-color,box-shadow] focus-within:ring-2 focus-within:ring-border/40",
+            "rounded-[16px] m-2 border border-(--ed-line) bg-(--ed-ground) transition-[border-color,box-shadow] focus-within:ring-2 focus-within:ring-(--ed-line)",
             containerClassName,
           )}
         >
@@ -149,11 +149,11 @@ export default function CommentComposer({
             <ContentEditable
               aria-placeholder={placeholder}
               placeholder={
-                <div className="pointer-events-none absolute top-3 left-4 text-muted-foreground">
+                <div className="pointer-events-none absolute top-3 left-4 text-(--ed-ink-2)">
                   {placeholder}
                 </div>
               }
-              className="relative min-h-20 max-h-80 overflow-y-auto overscroll-contain leading-6 text-foreground outline-none"
+              className="relative min-h-20 max-h-80 overflow-y-auto overscroll-contain leading-6 text-(--ed-ink) outline-none"
             />
           </div>
           <CommentAttachmentArea />

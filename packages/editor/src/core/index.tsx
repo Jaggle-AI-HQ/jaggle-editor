@@ -15,7 +15,7 @@ const DocumentSurface = lazy(() => import("./document/surface"));
 const LazyCommentComposer = lazy(() => import("./comment/composer"));
 
 const composerLoading = (
-  <div className="h-36 animate-pulse rounded-xl border border-border bg-muted/40" />
+  <div className="h-36 animate-pulse rounded-[12px] border border-(--ed-line) bg-(--ed-fill)" />
 );
 
 /** The comment composer, client-only. */
@@ -59,7 +59,7 @@ function DeferredCommentComposer(props: LexicalEditorProps) {
   return (
     <div
       className={cn(
-        "m-2 rounded-2xl border border-border bg-background",
+        "m-2 rounded-[16px] border border-(--ed-line) bg-(--ed-ground)",
         props.containerClassName,
       )}
     >
@@ -68,7 +68,7 @@ function DeferredCommentComposer(props: LexicalEditorProps) {
         tabIndex={0}
         aria-label={placeholder}
         onFocus={() => setActive(true)}
-        className="min-h-20 cursor-text px-4 pt-3 leading-6 text-muted-foreground outline-none"
+        className="min-h-20 cursor-text px-4 pt-3 leading-6 text-(--ed-ink-2) outline-none"
       >
         {placeholder}
       </div>

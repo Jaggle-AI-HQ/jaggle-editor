@@ -25,7 +25,7 @@ export function TablePickerPlugin() {
       {
         value: "table",
         label: t.insertTable,
-        icon: <Table className="text-muted-foreground" />,
+        icon: <Table className="text-(--ed-ink-2)" />,
         keywords: ["table", "grid", "spreadsheet", "rows", "columns"],
         onSelect: () => insertTable(editor, 3, 3),
       },
@@ -48,7 +48,7 @@ export function TablePickerPlugin() {
       items.push({
         value: `table-${rows}x${columns}`,
         label: `${rows}x${columns} ${t.insertTable}`,
-        icon: <Table className="text-muted-foreground" />,
+        icon: <Table className="text-(--ed-ink-2)" />,
         keywords: ["table", `${rows}x${columns}`],
         onSelect: () => insertTable(editor, rows, columns),
       });

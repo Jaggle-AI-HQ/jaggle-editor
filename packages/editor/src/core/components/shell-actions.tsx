@@ -123,8 +123,8 @@ function ShellButton({
             // Narrow screens reach it from the ⋯ menu.
             "relative size-7 max-md:hidden",
             pressed
-              ? "bg-accent text-accent-foreground"
-              : "text-muted-foreground",
+              ? "bg-(--ed-fill-strong) text-(--ed-ink)"
+              : "text-(--ed-ink-2)",
           )}
           onClick={onClick}
         >
@@ -132,7 +132,7 @@ function ShellButton({
           {unseen && !pressed ? (
             <span
               aria-hidden="true"
-              className="absolute top-1 right-1 size-1.5 rounded-full bg-primary ring-2 ring-background"
+              className="absolute top-1 right-1 size-1.5 rounded-full bg-(--ed-primary) ring-2 ring-(--ed-ground)"
             />
           ) : null}
         </Button>
@@ -195,7 +195,7 @@ export function ShellActions({
     <div
       className={cn(
         "flex shrink-0 items-center gap-0.5",
-        floating && "rounded-lg bg-background/80 p-0.5 backdrop-blur-sm",
+        floating && "rounded-[8px] bg-(--ed-ground)/80 p-0.5 backdrop-blur-sm",
       )}
     >
       {showVersionHistory ? (
@@ -231,7 +231,7 @@ export function ShellActions({
                   variant="ghost"
                   aria-label={t.moreActions}
                   className={cn(
-                    "relative size-7 text-muted-foreground data-[state=open]:bg-accent data-[state=open]:text-accent-foreground",
+                    "relative size-7 text-(--ed-ink-2) data-[state=open]:bg-(--ed-fill-strong) data-[state=open]:text-(--ed-ink)",
                     // Only the panels inside: wide screens have their buttons.
                     !transfer && "md:hidden",
                   )}
@@ -240,7 +240,7 @@ export function ShellActions({
                   {commentsUnseen || versionsUnseen ? (
                     <span
                       aria-hidden="true"
-                      className="absolute top-1 right-1 size-1.5 rounded-full bg-primary ring-2 ring-background md:hidden"
+                      className="absolute top-1 right-1 size-1.5 rounded-full bg-(--ed-primary) ring-2 ring-(--ed-ground) md:hidden"
                     />
                   ) : null}
                 </Button>
@@ -253,14 +253,14 @@ export function ShellActions({
               <DropdownMenuItem className="md:hidden" onSelect={onToggleVersions}>
                 <History />
                 {t.versionHistory}
-                <span className="ms-auto text-xs text-muted-foreground">{shortcutText(PANEL_SHORTCUTS.versions)}</span>
+                <span className="ms-auto text-[12px] text-(--ed-ink-2)">{shortcutText(PANEL_SHORTCUTS.versions)}</span>
               </DropdownMenuItem>
             ) : null}
             {showComments ? (
               <DropdownMenuItem className="md:hidden" onSelect={onToggleComments}>
                 <MessageSquare />
                 {t.comments}
-                <span className="ms-auto text-xs text-muted-foreground">{shortcutText(PANEL_SHORTCUTS.comments)}</span>
+                <span className="ms-auto text-[12px] text-(--ed-ink-2)">{shortcutText(PANEL_SHORTCUTS.comments)}</span>
               </DropdownMenuItem>
             ) : null}
             {panels && transfer ? <DropdownMenuSeparator className="md:hidden" /> : null}

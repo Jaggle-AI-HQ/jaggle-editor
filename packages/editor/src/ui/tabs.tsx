@@ -23,7 +23,7 @@ function Tabs({
 const tabsListClassName = (hasActions: boolean) =>
   cn(
     "inline-flex h-10 min-w-0 items-center gap-1 overflow-x-auto overflow-y-hidden",
-    hasActions ? "flex-1" : "w-fit border-b border-border",
+    hasActions ? "flex-1" : "w-fit border-b border-(--ed-line)",
   );
 
 function TabsListBar({
@@ -36,7 +36,7 @@ function TabsListBar({
   return (
     <div
       data-slot="tabs-list-bar"
-      className="flex w-full min-w-0 items-center border-b border-border"
+      className="flex w-full min-w-0 items-center border-b border-(--ed-line)"
     >
       {children}
       {actions != null ? (
@@ -76,16 +76,16 @@ function TabsList({
 const tabsTriggerClassName = cn(
   // Base styles
   "relative inline-flex items-center justify-center gap-1.5 px-4 py-2 font-medium whitespace-nowrap",
-  "text-muted-foreground transition-all duration-200",
+  "text-(--ed-ink-2) transition-all duration-200",
   // Hover state
-  "hover:text-foreground",
+  "hover:text-(--ed-ink)",
   // Focus styles
-  "focus-visible:outline-none focus-visible:text-foreground",
+  "focus-visible:outline-none focus-visible:text-(--ed-ink)",
   // Active state
-  "data-[state=active]:text-primary",
+  "data-[state=active]:text-(--ed-ink)",
   // Bottom border indicator
   "after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-transparent after:transition-colors after:duration-200",
-  "data-[state=active]:after:bg-primary",
+  "data-[state=active]:after:bg-(--ed-primary)",
   // Disabled state
   "disabled:pointer-events-none disabled:opacity-50",
   // SVG icon styles
@@ -115,7 +115,7 @@ function TabsContent({
   return (
     <TabsPrimitive.Content
       data-slot="tabs-content"
-      className={cn("flex-1 outline-none focus-visible:ring-2 focus-visible:ring-ring", className)}
+      className={cn("flex-1 outline-none focus-visible:ring-2 focus-visible:ring-(--ed-primary)/40", className)}
       {...props}
     />
   );

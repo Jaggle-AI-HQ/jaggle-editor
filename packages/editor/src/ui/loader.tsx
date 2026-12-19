@@ -19,7 +19,7 @@ export function Loader({ className }: LoaderProps) {
         icon={Loading03Icon}
         size={20}
         aria-hidden="true"
-        className="animate-spin text-muted-foreground"
+        className="animate-spin text-(--ed-ink-2)"
       />
       <span className="sr-only">Loading</span>
     </div>

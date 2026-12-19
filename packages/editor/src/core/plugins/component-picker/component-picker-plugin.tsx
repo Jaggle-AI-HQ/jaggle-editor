@@ -66,14 +66,61 @@ const GROUP_LABEL_KEYS: Record<ComponentPickerGroup, keyof Locale> = {
   tools: "slashTools",
 };
 
-const SUGGESTED_VALUES = [
+/**
+ * What "/" shows before anything is typed: about fifteen everyday blocks in
+ * their groups. Typing searches every block.
+ */
+const FIRST_OPEN_VALUES = new Set([
   "ask-ai",
   "paragraph",
   "h1",
+  "h2",
+  "h3",
+  "bulleted-list",
+  "numbered-list",
   "check-list",
-  "image",
+  "toggle-list",
+  "quote",
+  "card",
+  "code-block",
+  "divider",
   "table",
-] as const;
+  "image",
+  "file",
+]);
+
+/** A line under the name, for the blocks the first open shows. */
+const DESCRIPTION_KEYS: Record<string, keyof Locale> = {
+  "ask-ai": "slashDescAskAi",
+  paragraph: "slashDescText",
+  h1: "slashDescH1",
+  h2: "slashDescH2",
+  h3: "slashDescH3",
+  "bulleted-list": "slashDescBullets",
+  "numbered-list": "slashDescNumbers",
+  "check-list": "slashDescChecklist",
+  "toggle-list": "slashDescToggle",
+  quote: "slashDescQuote",
+  card: "slashDescCallout",
+  "code-block": "slashDescCode",
+  divider: "slashDescDivider",
+  table: "slashDescTable",
+  image: "slashDescImage",
+  file: "slashDescFile",
+};
+
+/** The Markdown that makes the same block as you type. */
+const MARKDOWN_HINTS: Record<string, string> = {
+  h1: "#",
+  h2: "##",
+  h3: "###",
+  "bulleted-list": "-",
+  "numbered-list": "1.",
+  "check-list": "[]",
+  quote: ">",
+  "code-block": "```",
+  divider: "---",
+};
 
 const ITEM_GROUPS: Record<string, ComponentPickerGroup> = {
   "ask-ai": "suggested",
@@ -159,6 +206,58 @@ class ComponentPickerOption extends MenuOption {
     super(item.value);
     this.item = item;
   }
+}
+
+function Key({ children }: { children: React.ReactNode }) {
+  return (
+    <kbd className="inline-grid h-[18px] min-w-[18px] place-items-center rounded-[4px] border border-(--ed-line-strong) px-1 font-sans text-[11px] text-(--ed-ink-2)">
+      {children}
+    </kbd>
+  );
+}
+
+function SlashRow({
+  item,
+  setRef,
+  onSelect,
+}: {
+  item: ComponentPickerItem;
+  /** The typeahead menu's own ref callback, so it can scroll the row into view. */
+  setRef: (element: HTMLElement | null) => void;
+  onSelect: () => void;
+}) {
+  const { t } = useTranslation();
+  const descriptionKey = DESCRIPTION_KEYS[item.value];
+  const hint = MARKDOWN_HINTS[item.value];
+  const isBrain = item.value === "ask-ai";
+  return (
+    <CommandItem
+      ref={setRef}
+      value={item.value}
+      className="min-h-10 gap-2.5 px-2 py-1.5"
+      onSelect={onSelect}
+    >
+      <span
+        aria-hidden
+        className={
+          isBrain
+            ? "grid size-7 shrink-0 place-items-center [&_svg]:size-4 [&_svg]:text-(--ed-primary)"
+            : "grid size-7 shrink-0 place-items-center rounded-[6px] border border-(--ed-line) bg-(--ed-ground) [&_svg]:size-4 [&_svg]:text-(--ed-ink-2)"
+        }
+      >
+        {item.icon}
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="block truncate text-[13px] leading-[18px] text-(--ed-ink)">{item.label}</span>
+        {descriptionKey ? (
+          <span className="block truncate text-[12px] leading-4 text-(--ed-ink-2)">
+            {t[descriptionKey]}
+          </span>
+        ) : null}
+      </span>
+      {hint ? <span className="shrink-0 font-mono text-[11px] text-(--ed-ink-3)">{hint}</span> : null}
+    </CommandItem>
+  );
 }
 
 export function ComponentPicker({ children }: { children: React.ReactNode }) {
@@ -249,15 +348,7 @@ export function ComponentPicker({ children }: { children: React.ReactNode }) {
     const query = (queryString ?? "").trim().toLowerCase();
     const matches =
       query === ""
-        ? [
-            ...SUGGESTED_VALUES.flatMap((value) => {
-              const item = allItems.find((candidate) => candidate.value === value);
-              return item
-                ? [{ ...item, value: `suggested-${value}`, group: "suggested" as const }]
-                : [];
-            }),
-            ...allItems.filter((item) => item.value !== "ask-ai"),
-          ]
+        ? allItems.filter((item) => FIRST_OPEN_VALUES.has(item.value))
         : allItems.filter(
             (item) =>
               item.label.toLowerCase().includes(query) ||
@@ -324,7 +415,7 @@ export function ComponentPicker({ children }: { children: React.ReactNode }) {
                 sticky="partial"
                 onOpenAutoFocus={(event) => event.preventDefault()}
                 onCloseAutoFocus={(event) => event.preventDefault()}
-                className="flex max-h-[min(28rem,var(--radix-popover-content-available-height))] w-[min(22rem,calc(100vw-1rem))] max-w-(--radix-popover-content-available-width) min-h-0 flex-col overflow-hidden p-0"
+                className="flex max-h-[min(30rem,var(--radix-popover-content-available-height))] w-[min(21.25rem,calc(100vw-1rem))] max-w-(--radix-popover-content-available-width) min-h-0 flex-col overflow-hidden p-0"
               >
                 <Command
                   value={
@@ -343,9 +434,9 @@ export function ComponentPicker({ children }: { children: React.ReactNode }) {
                   shouldFilter={false}
                   className="min-h-0 flex-1"
                 >
-                  <CommandList className="min-h-0 flex-1 overflow-y-auto overscroll-contain py-1">
+                  <CommandList className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-0.5">
                     {options.length === 0 ? (
-                      <p className="px-4 py-6 text-center text-sm text-muted-foreground">
+                      <p className="px-4 py-6 text-center text-[13px] text-(--ed-ink-2)">
                         {t.noMatches}
                       </p>
                     ) : null}
@@ -356,31 +447,35 @@ export function ComponentPicker({ children }: { children: React.ReactNode }) {
                       return groupOptions.length > 0 ? (
                         <CommandGroup
                           key={group}
-                          heading={t[GROUP_LABEL_KEYS[group]]}
+                          // Ask Brain leads the menu on its own, without a heading.
+                          heading={group === "suggested" ? undefined : t[GROUP_LABEL_KEYS[group]]}
                         >
                           {groupOptions.map((option) => (
-                            <CommandItem
+                            <SlashRow
                               key={option.key}
-                              ref={option.setRefElement}
-                              value={option.item.value}
-                              className="min-h-9 gap-3 px-3 py-2"
+                              item={option.item}
+                              setRef={option.setRefElement}
                               onSelect={() => selectOptionAndCleanUp(option)}
-                            >
-                              {option.item.icon}
-                              <span className="min-w-0 flex-1 truncate">
-                                {option.item.label}
-                              </span>
-                            </CommandItem>
+                            />
                           ))}
                         </CommandGroup>
                       ) : null;
                     })}
                   </CommandList>
                 </Command>
-                <div className="p-1.5 border-t">
+                <div className="flex shrink-0 items-center gap-3 border-t border-(--ed-line) px-3 py-2 text-[12px] leading-4 text-(--ed-ink-2)">
+                  <span className="flex items-center gap-1">
+                    <Key>↑</Key>
+                    <Key>↓</Key>
+                    {t.slashMove}
+                  </span>
+                  <span className="flex items-center gap-1">
+                    <Key>↵</Key>
+                    {t.slashInsert}
+                  </span>
                   <button
                     type="button"
-                    className="flex rounded-md w-full shrink-0 items-center justify-between px-2.5 py-1.5 text-left hover:bg-accent focus-visible:bg-accent focus-visible:outline-none"
+                    className="ms-auto flex items-center gap-1 rounded-[4px] outline-none hover:text-(--ed-ink) focus-visible:outline-2 focus-visible:outline-(--ed-primary)"
                     onMouseDown={(event) => event.preventDefault()}
                     onClick={() => {
                       editor.dispatchCommand(
@@ -393,8 +488,8 @@ export function ComponentPicker({ children }: { children: React.ReactNode }) {
                       );
                     }}
                   >
-                    <span>{t.slashCloseMenu}</span>
-                    <kbd className="text-xs text-muted-foreground">Esc</kbd>
+                    {t.slashCloseMenu}
+                    <Key>Esc</Key>
                   </button>
                 </div>
               </PopoverContent>

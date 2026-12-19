@@ -48,7 +48,24 @@ export const TEXT_FORMATS = [
   "capitalize",
 ] as const satisfies readonly TextFormatType[];
 
+/** The kind of block the selection starts in, as Turn into names it. */
+export type BlockType =
+  | "paragraph"
+  | "h1"
+  | "h2"
+  | "h3"
+  | "h4"
+  | "h5"
+  | "h6"
+  | "bullet"
+  | "number"
+  | "check"
+  | "quote"
+  | "code"
+  | "other";
+
 export interface FormatState {
+  blockType: BlockType;
   formats: TextFormatType[];
   elementFormat: Exclude<ElementFormatType, "">;
   fontFamily: string;
@@ -60,6 +77,7 @@ export interface FormatState {
 }
 
 export const DEFAULT_FORMAT_STATE: FormatState = {
+  blockType: "paragraph",
   formats: [],
   elementFormat: "left",
   fontFamily: "",
@@ -204,6 +222,28 @@ export function $getActiveTextFormats(
   return TEXT_FORMATS.filter((format) => active.has(format));
 }
 
+/** Reads node types by name, so this module does not load the list, heading or code nodes. */
+function $getBlockType(node: LexicalNode): BlockType {
+  const list = $findMatchingParent(node, (parent) => parent.getType() === "list");
+  if (list) {
+    const listType = (list as unknown as { getListType(): string }).getListType();
+    return listType === "number" || listType === "check" ? listType : "bullet";
+  }
+  const block = node.getTopLevelElement() ?? node;
+  switch (block.getType()) {
+    case "paragraph":
+      return "paragraph";
+    case "heading":
+      return (block as unknown as { getTag(): BlockType }).getTag();
+    case "quote":
+      return "quote";
+    case "code":
+      return "code";
+    default:
+      return "other";
+  }
+}
+
 function shallowEqual(a: FormatState, b: FormatState): boolean {
   for (const key in b) {
     if (a[key as keyof FormatState] !== b[key as keyof FormatState]) {
@@ -226,6 +266,7 @@ function $getFormatState(prev: FormatState): FormatState {
       $isElementNode(parent) && !parent.isInline(),
   );
   const next: FormatState = {
+    blockType: $getBlockType(selection.anchor.getNode()),
     formats: formatsEqual(prev.formats, formats) ? prev.formats : formats,
     elementFormat: (element && element.getFormatType()) || "left",
     fontFamily: $getSelectionStyleValueForProperty(

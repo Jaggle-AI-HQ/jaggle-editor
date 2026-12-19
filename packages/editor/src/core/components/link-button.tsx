@@ -98,7 +98,7 @@ export function LinkButton({ active }: { active: boolean }) {
               variant="ghost"
               aria-label="Link"
               className={cn(
-                (active || open) && "bg-accent text-accent-foreground",
+                (active || open) && "bg-(--ed-fill-strong) text-(--ed-ink)",
               )}
               onMouseDown={(event) => {
                 event.preventDefault();

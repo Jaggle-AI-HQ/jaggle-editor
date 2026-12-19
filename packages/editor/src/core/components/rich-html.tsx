@@ -142,7 +142,7 @@ function collectIslands(root: HTMLElement): Island[] {
           src={`https://www.youtube-nocookie.com/embed/${element.dataset.lexicalYoutube ?? ""}`}
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
           allowFullScreen
-          className="block aspect-video h-auto w-full max-w-full rounded-md border-0"
+          className="block aspect-video h-auto w-full max-w-full rounded-[6px] border-0"
         />
       </ReadonlyBlock>
     </div>
@@ -222,7 +222,7 @@ const EXPORT_HEADER_FILL = "rgb(242, 243, 245)";
  * Lexical's table cell export writes light-mode inline styles: a black border,
  * a `#f2f3f5` header fill, and top alignment. They keep borders visible when the
  * HTML is pasted elsewhere, so the export keeps them; here they are dropped so
- * the cell's theme classes (themed border, `bg-muted/50` header, centered
+ * the cell's theme classes (themed border, `bg-(--ed-fill)` header, centered
  * content) apply as in the editor, in light and dark mode. Column widths and
  * chosen cell colors stay.
  */
@@ -315,7 +315,7 @@ export function RichHtml({ html, className }: { html: string; className?: string
         key={html}
         ref={attach}
         className={cn(
-          "leading-6 text-foreground [&_a:not([data-lexical-island]_a)]:text-[rgb(102,102,250)] [&_a:not([data-lexical-island]_a)]:underline",
+          "leading-6 text-(--ed-ink) [&_a:not([data-lexical-island]_a)]:text-(--ed-ink) [&_a:not([data-lexical-island]_a)]:underline [&_a:not([data-lexical-island]_a)]:decoration-(--ed-ink-2) [&_a:not([data-lexical-island]_a)]:underline-offset-[3px]",
           className,
         )}
         dangerouslySetInnerHTML={{ __html: html }}

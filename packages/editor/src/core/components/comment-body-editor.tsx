@@ -202,7 +202,7 @@ export function CommentBodyEditor({
           aria-label={placeholder}
           aria-placeholder={placeholder}
           placeholder={
-            <div className="pointer-events-none absolute inset-0 truncate px-2.5 py-1.5 text-muted-foreground/70 select-none">
+            <div className="pointer-events-none absolute inset-0 truncate px-2.5 py-1.5 text-(--ed-ink-3) select-none">
               {placeholder}
             </div>
           }

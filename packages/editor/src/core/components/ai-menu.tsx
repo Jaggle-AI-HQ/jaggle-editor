@@ -11,13 +11,13 @@ import {
 import {
   AlertCircleIcon,
   RefreshIcon,
-  StopCircleIcon,
 } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { useLexicalComposerContext } from "@lexical/react/LexicalComposerContext";
 import { IS_APPLE, markSelection } from "@lexical/utils";
 import { HISTORY_PUSH_TAG, UNDO_COMMAND } from "lexical";
 import {
+  ArrowUp,
   FileText,
   Languages,
   Lightbulb,
@@ -30,13 +30,14 @@ import {
   Smile,
   Sparkles,
   SpellCheck,
+  Square,
   Table,
   Type,
+  X,
   type LucideIcon,
 } from "lucide-react";
 
 import { useEditorAdapters, useNotify } from "../../adapters/context";
-import { Loader } from "../../ui/loader";
 import { Button } from "../../ui/button";
 import {
   Popover,
@@ -102,7 +103,15 @@ const PLACEMENT_LABELS: Record<AiPlacement, { action: LocaleKey; hint: LocaleKey
 const MAX_PROMPT_HEIGHT = 100;
 /** How often the preview re-renders while the result streams in. */
 const STREAM_RENDER_MS = 120;
-const SELECTION_TINT = "color-mix(in oklab, var(--primary) 22%, transparent)";
+const SELECTION_TINT = "var(--ed-selection-wash)";
+
+function Kbd({ children }: { children: React.ReactNode }) {
+  return (
+    <kbd className="inline-grid h-[18px] min-w-[18px] place-items-center rounded-[4px] border border-(--ed-line-strong) px-1 font-sans text-[11px] text-(--ed-ink-2)">
+      {children}
+    </kbd>
+  );
+}
 
 type AiRun = {
   actionKey: string;
@@ -487,7 +496,7 @@ export function AiMenu({
             apply(primary);
           }
         }}
-        className="flex max-w-(--radix-popper-available-width) w-[min(92vw,40rem)] flex-col overflow-hidden bg-card p-0 text-card-foreground"
+        className="flex max-w-(--radix-popper-available-width) w-[min(92vw,34rem)] flex-col overflow-hidden p-0 text-[13px] text-(--ed-ink)"
         onMouseDown={(event) => {
           if (
             phase.kind === "input" &&
@@ -500,8 +509,8 @@ export function AiMenu({
       >
         {phase.kind === "input" ? (
           <>
-            <div className="flex shrink-0 items-start gap-3 px-4 py-2">
-              <span className="flex w-8 h-10 shrink-0 items-center justify-center text-muted-foreground">
+            <div className="flex shrink-0 items-start gap-2 px-3 py-2.5">
+              <span className="flex h-8 w-6 shrink-0 items-center justify-center text-(--ed-primary)">
                 <Sparkles className="size-4" />
               </span>
               <Textarea
@@ -525,15 +534,25 @@ export function AiMenu({
                   fieldSizing: "fixed",
                   maxHeight: MAX_PROMPT_HEIGHT,
                 }}
-                className="min-h-10 min-w-0 w-auto flex-1 resize-none overflow-y-auto border-0 bg-transparent px-0 py-1.5 leading-7 outline-none placeholder:text-muted-foreground focus-visible:ring-0"
+                className="min-h-8 min-w-0 w-auto flex-1 resize-none overflow-y-auto border-0 bg-transparent px-0 py-1 text-[15px] leading-6 shadow-none outline-none placeholder:text-(--ed-ink-3) focus-visible:ring-0"
               />
+              <button
+                type="button"
+                aria-label={t.aiRun}
+                title={t.aiRunHint}
+                className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-full bg-(--ed-ink) text-(--ed-ground) transition-colors focus-visible:ring-2 focus-visible:ring-(--ed-primary)/40 focus-visible:outline-none disabled:bg-(--ed-fill-strong) disabled:text-(--ed-ink-3)"
+                disabled={!prompt.trim() || shortfall !== null}
+                onClick={submitPrompt}
+              >
+                <ArrowUp className="size-4" />
+              </button>
             </div>
 
-            <div className="mx-2 h-px shrink-0 bg-border" />
+            <div className="h-px shrink-0 bg-(--ed-line)" />
 
             <div
               ref={listRef}
-              className="max-h-64 shrink-0 overflow-y-auto overscroll-contain p-2"
+              className="max-h-72 shrink-0 overflow-y-auto overscroll-contain p-1.5"
               onKeyDown={(event) => {
                 if (event.key === "ArrowDown" || event.key === "ArrowUp") {
                   event.preventDefault();
@@ -548,7 +567,7 @@ export function AiMenu({
                   aria-label={t[GROUP_LABELS[group]]}
                   className="grid gap-0 not-first:mt-1"
                 >
-                  <p className="px-2 py-1.5 font-medium text-muted-foreground">
+                  <p className="px-2 pt-2 pb-1 text-[12px] font-semibold text-(--ed-ink-2)">
                     {t[GROUP_LABELS[group]]}
                   </p>
                   {items.map((item) => {
@@ -559,12 +578,10 @@ export function AiMenu({
                         type="button"
                         disabled={shortfall !== null}
                         aria-pressed={prefillKey === item.key}
-                        className="flex w-full items-center gap-4 rounded-lg px-2 py-2 text-left transition-colors hover:bg-muted focus-visible:bg-muted focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50 aria-pressed:bg-muted"
+                        className="flex min-h-8 w-full items-center gap-2.5 rounded-[8px] px-2 py-1.5 text-left transition-colors hover:bg-(--ed-fill-strong) focus-visible:bg-(--ed-fill-strong) focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50 aria-pressed:bg-(--ed-fill-strong)"
                         onClick={() => runItem(item)}
                       >
-                        <span className="flex size-6 shrink-0 items-center justify-center text-foreground">
-                          <Icon className="size-4" />
-                        </span>
+                        <Icon className="size-4 shrink-0 text-(--ed-ink-2)" />
                         <span className="min-w-0 flex-1 truncate">{t[item.label]}</span>
                       </button>
                     );
@@ -573,9 +590,9 @@ export function AiMenu({
               ))}
             </div>
 
-            <div className="flex shrink-0 items-center gap-2 border-t px-4 py-2">
+            <div className="flex shrink-0 items-center gap-3 border-t border-(--ed-line) px-3 py-2 text-[12px] text-(--ed-ink-2)">
               {shortfall ? (
-                <p className="flex min-w-0 flex-1 items-center gap-1.5 text-xs text-destructive">
+                <p className="flex min-w-0 flex-1 items-center gap-1.5 text-[12px] text-(--ed-danger)">
                   <HugeiconsIcon icon={AlertCircleIcon} className="size-3.5 shrink-0" />
                   <span className="truncate">
                     {t.aiNoCredits} ({shortfall.available}/{shortfall.required})
@@ -590,47 +607,43 @@ export function AiMenu({
                   ) : null}
                 </p>
               ) : (
-                <p className="min-w-0 flex-1 truncate text-xs text-muted-foreground">
-                  {t.aiRunHint}
+                <p className="flex min-w-0 flex-1 items-center gap-3" aria-hidden="true">
+                  <span className="flex items-center gap-1">
+                    <Kbd>↑</Kbd>
+                    <Kbd>↓</Kbd>
+                    {t.slashMove}
+                  </span>
+                  <span className="flex items-center gap-1">
+                    <Kbd>↵</Kbd>
+                    {t.aiUse}
+                  </span>
                 </p>
               )}
               {workspaceId && CreditBadge ? (
                 <CreditBadge workspaceId={workspaceId} className="hidden shrink-0 sm:inline-flex" />
               ) : null}
-              <Button
-                type="button"
-                size="sm"
-                className="h-8 shrink-0"
-                disabled={!prompt.trim() || shortfall !== null}
-                onClick={submitPrompt}
-              >
-                {t.aiRun}
-              </Button>
+              <span className="flex shrink-0 items-center gap-1" aria-hidden="true">
+                {t.slashCloseMenu}
+                <Kbd>Esc</Kbd>
+              </span>
             </div>
           </>
         ) : (
           <>
-            <div className="flex shrink-0 items-center gap-3 border-b px-4 py-2">
-              <span className="flex size-8 shrink-0 items-center justify-center text-muted-foreground">
-                <Sparkles className="size-4" />
-              </span>
-              <span className="min-w-0 flex-1 truncate font-medium">
+            <div className="flex shrink-0 items-center gap-2 px-4 pt-3 pb-1">
+              <Sparkles className="size-4 shrink-0 text-(--ed-primary)" />
+              <span className="min-w-0 flex-1 truncate font-semibold">
                 {phase.run.label}
               </span>
-              {phase.kind === "streaming" ? (
-                <Button
+              {phase.kind !== "streaming" ? (
+                <button
                   type="button"
-                  variant="ghost"
-                  size="sm"
-                  className={cn(
-                    "h-8 shrink-0 transition-shadow",
-                    closeBlocked && "ring-2 ring-amber-500/60",
-                  )}
-                  onClick={stop}
+                  aria-label={t.aiDiscard}
+                  className="-me-1.5 grid size-7 shrink-0 place-items-center rounded-[6px] text-(--ed-ink-2) transition-colors hover:bg-(--ed-fill) hover:text-(--ed-ink) focus-visible:ring-2 focus-visible:ring-(--ed-primary)/40 focus-visible:outline-none"
+                  onClick={() => close(true)}
                 >
-                  <HugeiconsIcon icon={StopCircleIcon} className="size-4" />
-                  {t.aiStop}
-                </Button>
+                  <X className="size-4" />
+                </button>
               ) : null}
             </div>
 
@@ -638,85 +651,103 @@ export function AiMenu({
               ref={previewRef}
               aria-live="polite"
               aria-busy={phase.kind === "streaming"}
-              className="max-h-[min(50vh,24rem)] min-h-16 overflow-y-auto overscroll-contain px-4 py-3"
+              className="max-h-[min(50vh,24rem)] min-h-12 overflow-y-auto overscroll-contain px-4 py-2 text-[15px] leading-6"
             >
               {phase.kind === "error" ? (
-                <p className="flex items-start gap-2 text-destructive">
+                <p className="flex items-start gap-2 text-(--ed-danger)">
                   <HugeiconsIcon icon={AlertCircleIcon} className="mt-1 size-4 shrink-0" />
                   <span>{phase.message}</span>
                 </p>
               ) : phase.html ? (
                 <AiPreview html={phase.html} />
               ) : (
-                <div className="flex items-center gap-2 text-muted-foreground">
-                  <Loader className="text-[6px]" />
-                  <span>{t.aiThinking}</span>
+                <div className="grid gap-2.5 py-1.5" aria-label={t.aiThinking}>
+                  <span className="h-2.5 w-full animate-pulse rounded-full bg-(--ed-fill-strong)" />
+                  <span className="h-2.5 w-11/12 animate-pulse rounded-full bg-(--ed-fill-strong)" />
+                  <span className="h-2.5 w-1/2 animate-pulse rounded-full bg-(--ed-fill-strong)" />
                 </div>
               )}
             </div>
 
-            <div className="flex shrink-0 flex-wrap items-center justify-end gap-2 border-t px-4 py-2">
-              <p
-                role={closeBlocked ? "status" : undefined}
-                className={cn(
-                  "min-w-0 flex-1 text-xs",
-                  // The warning gets its own row so it is read in full.
-                  guarded || closeBlocked
-                    ? "basis-full text-amber-700 dark:text-amber-400"
-                    : "basis-40 truncate text-muted-foreground",
-                )}
-              >
-                {closeBlocked ? t.aiStopBeforeClosing : hint}
-              </p>
-              {phase.kind !== "streaming" ? (
-                <>
+            {phase.kind === "streaming" ? (
+              <div className="flex shrink-0 items-center gap-2 px-4 pt-1 pb-3">
+                <span className="size-1.5 shrink-0 animate-pulse rounded-full bg-(--ed-ink)" aria-hidden="true" />
+                <p
+                  role={closeBlocked ? "status" : undefined}
+                  className={cn(
+                    "min-w-0 flex-1 text-[12px]",
+                    closeBlocked ? "text-(--ed-danger)" : "truncate text-(--ed-ink-2)",
+                  )}
+                >
+                  {closeBlocked ? t.aiStopBeforeClosing : t.aiThinking}
+                </p>
+                <button
+                  type="button"
+                  aria-label={t.aiStop}
+                  title={t.aiStop}
+                  className={cn(
+                    "grid size-7 shrink-0 place-items-center rounded-full bg-(--ed-ink) text-(--ed-ground) transition-shadow focus-visible:ring-2 focus-visible:ring-(--ed-primary)/40 focus-visible:outline-none",
+                    closeBlocked && "ring-2 ring-(--ed-danger)/50 ring-offset-2 ring-offset-(--ed-float)",
+                  )}
+                  onClick={stop}
+                >
+                  <Square className="size-2.5 fill-current" />
+                </button>
+              </div>
+            ) : (
+              <div className="flex shrink-0 flex-wrap items-center gap-1.5 px-4 pt-1 pb-3">
+                {guarded ? (
+                  // What Replace would lose, in full, before anyone picks it.
+                  <p className="basis-full pb-1 text-[12px] text-(--ed-danger)">{hint}</p>
+                ) : null}
+                {phase.kind === "review" && primary ? (
+                  <Button
+                    ref={primaryRef}
+                    type="button"
+                    variant="ink"
+                    size="sm"
+                    title={guarded ? undefined : (hint ?? undefined)}
+                    aria-keyshortcuts={IS_APPLE ? "Meta+Enter" : "Control+Enter"}
+                    onClick={() => apply(primary)}
+                  >
+                    {t[PLACEMENT_LABELS[primary].action]}
+                    <kbd className="rounded-[4px] border border-current/30 px-1 font-sans text-[11px] opacity-80">
+                      {shortcut}
+                    </kbd>
+                  </Button>
+                ) : null}
+                {phase.kind === "review" && secondary ? (
                   <Button
                     type="button"
-                    variant="ghost"
+                    variant="secondary"
                     size="sm"
-                    className="h-8"
-                    onClick={() => close(true)}
+                    onClick={() => apply(secondary)}
                   >
-                    {t.aiDiscard}
+                    {t[PLACEMENT_LABELS[secondary].action]}
                   </Button>
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    size="sm"
-                    className="h-8"
-                    disabled={shortfall !== null}
-                    onClick={() => start(phase.run)}
-                  >
-                    <HugeiconsIcon icon={RefreshIcon} className="size-4" />
-                    {t.aiTryAgain}
-                  </Button>
-                </>
-              ) : null}
-              {phase.kind === "review" && secondary ? (
+                ) : null}
                 <Button
                   type="button"
-                  variant="outline"
+                  variant="ghost"
                   size="sm"
-                  className="h-8"
-                  onClick={() => apply(secondary)}
+                  className="text-(--ed-ink-2)"
+                  disabled={shortfall !== null}
+                  onClick={() => start(phase.run)}
                 >
-                  {t[PLACEMENT_LABELS[secondary].action]}
+                  <HugeiconsIcon icon={RefreshIcon} className="size-3.5" />
+                  {t.aiTryAgain}
                 </Button>
-              ) : null}
-              {phase.kind === "review" && primary ? (
                 <Button
-                  ref={primaryRef}
                   type="button"
+                  variant="ghost"
                   size="sm"
-                  className="h-8"
-                  aria-keyshortcuts={IS_APPLE ? "Meta+Enter" : "Control+Enter"}
-                  onClick={() => apply(primary)}
+                  className="ms-auto text-(--ed-ink-2)"
+                  onClick={() => close(true)}
                 >
-                  {t[PLACEMENT_LABELS[primary].action]}
-                  <kbd className="text-xs opacity-70">{shortcut}</kbd>
+                  {t.aiDiscard}
                 </Button>
-              ) : null}
-            </div>
+              </div>
+            )}
           </>
         )}
       </PopoverContent>

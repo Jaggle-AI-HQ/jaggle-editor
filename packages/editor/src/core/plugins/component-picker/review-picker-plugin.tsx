@@ -21,7 +21,7 @@ export function ReviewPickerPlugin() {
       {
         value: "review",
         label: t.insertReview,
-        icon: <Star className="text-muted-foreground" />,
+        icon: <Star className="text-(--ed-ink-2)" />,
         keywords: ["review", "rating", "stars", "star", "feedback"],
         onSelect: () => {
           editor.update(() => {

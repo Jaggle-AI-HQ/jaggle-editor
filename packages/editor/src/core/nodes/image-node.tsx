@@ -555,9 +555,9 @@ function ImageComponent({
         />
       ) : null}
       {failed || !src ? (
-        <span className="flex aspect-video w-full max-w-sm flex-col items-center justify-center gap-2 rounded-md border border-dashed bg-muted text-muted-foreground">
+        <span className="flex aspect-video w-full max-w-sm flex-col items-center justify-center gap-2 rounded-[6px] border border-dashed bg-(--ed-fill) text-(--ed-ink-2)">
           <ImageOffIcon className="size-6" />
-          <span className="text-xs">{altText || "Image failed to load"}</span>
+          <span className="text-[12px]">{altText || "Image failed to load"}</span>
         </span>
       ) : url ? (
         <img
@@ -566,10 +566,10 @@ function ImageComponent({
           alt={altText}
           draggable={false}
           onError={() => setIsLoadError(true)}
-          className="block h-auto w-full max-w-full rounded-md select-none"
+          className="block h-auto w-full max-w-full rounded-[6px] select-none"
         />
       ) : (
-        <span className="block aspect-video w-full max-w-sm animate-pulse rounded-md bg-muted" />
+        <span className="block aspect-video w-full max-w-sm animate-pulse rounded-[6px] bg-(--ed-fill)" />
       )}
     </BlockFrame>
   );

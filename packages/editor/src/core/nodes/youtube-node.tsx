@@ -130,7 +130,7 @@ function YouTubeComponent({
     return (
       <div
         contentEditable={false}
-        className="my-3 flex flex-col gap-2 rounded-md border border-border p-3"
+        className="my-3 flex flex-col gap-2 rounded-[6px] border border-(--ed-line) p-3"
         onKeyDown={(event) => event.stopPropagation()}
       >
         <Input
@@ -192,7 +192,7 @@ function YouTubeComponent({
           src={`https://www.youtube-nocookie.com/embed/${videoID}`}
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
           allowFullScreen
-          className="block aspect-video h-auto w-full max-w-full rounded-md border-0"
+          className="block aspect-video h-auto w-full max-w-full rounded-[6px] border-0"
         />
       </BlockFrame>
     </BlockWithAlignableContents>
@@ -282,7 +282,7 @@ export class YouTubeNode extends DecoratorBlockNode {
     element.setAttribute("allowfullscreen", "true");
     element.setAttribute("title", "YouTube video");
     element.className =
-      "my-3 block aspect-video h-auto w-full max-w-full rounded-md border-0";
+      "my-3 block aspect-video h-auto w-full max-w-full rounded-[6px] border-0";
     const align = alignFromFormat(this.__format);
     if (this.__widthPercent !== undefined) {
       element.setAttribute("data-width-percent", String(this.__widthPercent));

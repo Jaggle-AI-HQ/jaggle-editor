@@ -48,9 +48,9 @@ export function ToggleHeadingPickerPlugin() {
   const entries = useMemo(
     () =>
       ([
-        ["toggle-h1", <Heading1 key="h1" className="text-muted-foreground" />],
-        ["toggle-h2", <Heading2 key="h2" className="text-muted-foreground" />],
-        ["toggle-h3", <Heading3 key="h3" className="text-muted-foreground" />],
+        ["toggle-h1", <Heading1 key="h1" className="text-(--ed-ink-2)" />],
+        ["toggle-h2", <Heading2 key="h2" className="text-(--ed-ink-2)" />],
+        ["toggle-h3", <Heading3 key="h3" className="text-(--ed-ink-2)" />],
       ] as const).map(([id, icon], index) => ({
         id,
         label: `Toggle heading ${index + 1}`,
@@ -72,7 +72,7 @@ export function PollPickerPlugin() {
       {
         value: "poll",
         label: t.insertPoll,
-        icon: <ListTodo className="text-muted-foreground" />,
+        icon: <ListTodo className="text-(--ed-ink-2)" />,
         keywords: ["poll", "vote", "survey", "question"],
         onSelect: () => {
           editor.update(() => {
@@ -102,7 +102,7 @@ export function BoardPickerPlugin() {
           <HugeiconsIcon
             icon={KanbanIcon}
             size={20}
-            className="text-muted-foreground"
+            className="text-(--ed-ink-2)"
             aria-hidden="true"
           />
         ),
@@ -124,7 +124,7 @@ export function EquationPickerPlugin() {
       {
         value: "equation",
         label: t.insertEquation,
-        icon: <Radical className="text-muted-foreground" />,
+        icon: <Radical className="text-(--ed-ink-2)" />,
         keywords: ["equation", "math", "latex", "katex", "tex"],
         onSelect: () => {
           editor.update(() => {
@@ -157,7 +157,7 @@ export function TweetPickerPlugin() {
           <HugeiconsIcon
             icon={NewTwitterIcon}
             size={20}
-            className="text-muted-foreground"
+            className="text-(--ed-ink-2)"
             aria-hidden="true"
           />
         ),
@@ -181,7 +181,7 @@ export function YouTubePickerPlugin() {
           <HugeiconsIcon
             icon={YoutubeIcon}
             size={20}
-            className="text-muted-foreground"
+            className="text-(--ed-ink-2)"
             aria-hidden="true"
           />
         ),

@@ -74,7 +74,7 @@ function DialogContent({
       <DialogPrimitive.Content
         data-slot="dialog-content"
         className={cn(
-          "bg-background fixed top-[50%] left-[50%] z-50 grid max-w-[calc(100%-2rem)] w-full translate-x-[-50%] translate-y-[-50%] gap-4 rounded-xl border p-6 shadow-xl duration-200",
+          "bg-(--ed-ground) fixed top-[50%] left-[50%] z-50 grid max-w-[calc(100%-2rem)] w-full translate-x-[-50%] translate-y-[-50%] gap-4 rounded-[12px] border p-6 shadow-xl duration-200",
           "max-h-[90dvh] overflow-y-auto",
           "data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95",
           className,
@@ -93,7 +93,7 @@ function DialogContent({
           <DialogPrimitive.Close
             ref={dialogCloseRef}
             data-slot="dialog-close"
-            className="absolute top-4 right-4 rounded-lg p-1 opacity-70 outline-none transition-[opacity,background-color,box-shadow] hover:bg-muted hover:opacity-100 focus-visible:ring-2 focus-visible:ring-primary/20 disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4"
+            className="absolute top-4 right-4 rounded-[8px] p-1 opacity-70 outline-none transition-[opacity,background-color,box-shadow] hover:bg-(--ed-fill) hover:opacity-100 focus-visible:ring-2 focus-visible:ring-(--ed-primary)/20 disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4"
           >
             <HugeiconsIcon icon={Cancel01Icon} aria-hidden="true" />
             <span className="sr-only">Close</span>
@@ -147,7 +147,7 @@ function DialogDescription({
   return (
     <DialogPrimitive.Description
       data-slot="dialog-description"
-      className={cn("text-muted-foreground text-base", className)}
+      className={cn("text-(--ed-ink-2) text-base", className)}
       {...props}
     />
   );

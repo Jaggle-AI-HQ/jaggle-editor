@@ -86,7 +86,7 @@ function action(
   return {
     value,
     label,
-    icon: <Icon className="text-muted-foreground" />,
+    icon: <Icon className="text-(--ed-ink-2)" />,
     group,
     keywords,
     onSelect,

@@ -344,7 +344,7 @@ export function BoardSurface({
           aria-label={t.boardTitlePlaceholder}
           className={cn(
             BOARD_CLASSES.title,
-            "w-full select-text bg-transparent outline-none placeholder:text-muted-foreground/60",
+            "w-full select-text bg-transparent outline-none placeholder:text-(--ed-ink-3)",
           )}
           onBlur={(event) => commitTitle(event.currentTarget.value)}
           onKeyDown={(event) => {
@@ -480,7 +480,7 @@ export function BoardSurface({
             <Button
               variant="ghost"
               size="sm"
-              className="h-8 shrink-0 font-normal text-muted-foreground"
+              className="h-8 shrink-0 font-normal text-(--ed-ink-2)"
               onClick={handleAddColumn}
             >
               <HugeiconsIcon icon={PlusSignIcon} size={16} aria-hidden="true" />
@@ -502,7 +502,7 @@ export function BoardSurface({
                   className={cn(
                     BOARD_CLASSES.column,
                     colors.column,
-                    "pointer-events-none bg-background shadow-md ring-1 ring-border/60",
+                    "pointer-events-none bg-(--ed-ground) shadow-md ring-1 ring-(--ed-line)",
                   )}
                 >
                   <div className={BOARD_CLASSES.header}>

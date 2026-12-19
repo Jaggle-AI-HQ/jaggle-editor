@@ -355,6 +355,8 @@ export type Locale = {
   aiExtractActionItems: string;
   aiRun: string;
   aiStop: string;
+  /** The AI menu footer: Enter runs the prompt or the focused action. */
+  aiUse: string;
   aiStopBeforeClosing: string;
   documentIncompleteTitle: string;
   documentIncompleteEdit: string;
@@ -424,6 +426,37 @@ export type Locale = {
   shortcutsFormatting: string;
   shortcutsParagraphs: string;
   shortcutsLists: string;
+  codeBlockShort: string;
+  highlightColor: string;
+  colorDefault: string;
+  colorNone: string;
+  changeCase: string;
+  hueGray: string;
+  hueRed: string;
+  hueOrange: string;
+  hueYellow: string;
+  hueGreen: string;
+  hueTeal: string;
+  hueBlue: string;
+  huePink: string;
+  slashMove: string;
+  slashInsert: string;
+  slashDescAskAi: string;
+  slashDescText: string;
+  slashDescH1: string;
+  slashDescH2: string;
+  slashDescH3: string;
+  slashDescBullets: string;
+  slashDescNumbers: string;
+  slashDescChecklist: string;
+  slashDescToggle: string;
+  slashDescQuote: string;
+  slashDescCallout: string;
+  slashDescCode: string;
+  slashDescDivider: string;
+  slashDescTable: string;
+  slashDescImage: string;
+  slashDescFile: string;
 };
 
 export const locale: Locale = {
@@ -431,13 +464,13 @@ export const locale: Locale = {
     undo: "Undo",
     redo: "Redo",
     blockFormatTrigger: "Format",
-    paragraph: "Paragraph",
+    paragraph: "Text",
     heading1: "Heading 1",
     heading2: "Heading 2",
     heading3: "Heading 3",
-    numberedListBlock: "Numbered List",
-    bulletedListBlock: "Bulleted List",
-    checkListBlock: "Check List",
+    numberedListBlock: "Numbered list",
+    bulletedListBlock: "Bulleted list",
+    checkListBlock: "Checklist",
     quote: "Quote",
     noMatches: "No matches.",
     slashCloseMenu: "Close",
@@ -751,8 +784,8 @@ export const locale: Locale = {
     insertRuby: "Ruby annotation",
     rubyAnnotationPlaceholder: "Annotation",
     removeRuby: "Remove annotation",
-    askAi: "Ask AI",
-    askAiPlaceholder: "Ask AI anything...",
+    askAi: "Ask Brain",
+    askAiPlaceholder: "Ask Brain anything…",
     aiImproveWriting: "Improve writing",
     aiMakeLonger: "Make longer",
     aiMakeShorter: "Make shorter",
@@ -760,14 +793,14 @@ export const locale: Locale = {
     aiContinueWriting: "Continue writing",
     aiSummarize: "Summarize",
     aiBrainstorm: "Brainstorm ideas",
-    aiReplace: "Replace",
+    aiReplace: "Replace selection",
     aiInsertBelow: "Insert below",
     aiTryAgain: "Try again",
     aiDiscard: "Discard",
     aiInsert: "Insert",
-    askAiWritePlaceholder: "Ask AI to write something...",
-    askAiEditPlaceholder: "Ask AI to edit the selection…",
-    aiGroupEdit: "Edit selection",
+    askAiWritePlaceholder: "Ask Brain to write something…",
+    askAiEditPlaceholder: "Ask Brain to edit the selection…",
+    aiGroupEdit: "Edit the selection",
     aiGroupWrite: "Write",
     aiGroupDocument: "Document",
     aiTranslate: "Translate…",
@@ -783,7 +816,8 @@ export const locale: Locale = {
     aiExtractActionItems: "Extract action items",
     aiRun: "Run",
     aiStop: "Stop",
-    aiStopBeforeClosing: "AI is still writing. Stop it first if you want to close.",
+    aiUse: "Use",
+    aiStopBeforeClosing: "Brain is still writing. Stop it first if you want to close.",
     documentIncompleteTitle: "This document didn't load completely",
     documentIncompleteEdit:
       "It can't be opened for editing until it loads in full, so nothing gets saved over it. This is usually temporary.",
@@ -794,7 +828,7 @@ export const locale: Locale = {
     documentFailedTitle: "This document couldn't be loaded",
     documentFailedEdit:
       "It won't open until it loads, so nothing gets saved over it. Check your connection and try again.",
-    aiThinking: "Thinking…",
+    aiThinking: "Brain is writing…",
     aiAddToTop: "Add to top",
     aiAddToEnd: "Add to end",
     aiPlacesReplace: "Replaces the highlighted text",
@@ -802,8 +836,8 @@ export const locale: Locale = {
     aiPlacesTop: "Goes at the top of the document",
     aiPlacesEnd: "Goes at the end of the document",
     aiReplaceRemoves: "Replace would remove the {items} in the selection. Insert below keeps them.",
-    aiApplied: "AI changes applied",
-    aiEmptyResult: "The AI returned nothing. Try again or change the prompt.",
+    aiApplied: "Brain's changes applied",
+    aiEmptyResult: "Brain returned nothing. Try again or change the prompt.",
     aiFailed: "Couldn't generate content. Try again.",
     aiRateLimited: "Too many requests. Please wait a moment before trying again.",
     aiNoCredits: "Not enough AI credits",
@@ -855,6 +889,37 @@ export const locale: Locale = {
     shortcutsFormatting: "Formatting",
     shortcutsParagraphs: "Paragraphs & headings",
     shortcutsLists: "Lists",
+    codeBlockShort: "Code",
+    highlightColor: "Highlight",
+    colorDefault: "Default",
+    colorNone: "None",
+    changeCase: "Change case",
+    hueGray: "Gray",
+    hueRed: "Red",
+    hueOrange: "Orange",
+    hueYellow: "Yellow",
+    hueGreen: "Green",
+    hueTeal: "Teal",
+    hueBlue: "Blue",
+    huePink: "Pink",
+    slashMove: "Move",
+    slashInsert: "Insert",
+    slashDescAskAi: "Draft, summarize or plan from this page",
+    slashDescText: "Plain writing",
+    slashDescH1: "The biggest section title",
+    slashDescH2: "A medium section title",
+    slashDescH3: "A small section title",
+    slashDescBullets: "A simple list",
+    slashDescNumbers: "Steps in order",
+    slashDescChecklist: "Track steps with checkboxes",
+    slashDescToggle: "Hide details under a line",
+    slashDescQuote: "Set a quote apart",
+    slashDescCallout: "A note set apart from the text",
+    slashDescCode: "Code with highlighting",
+    slashDescDivider: "A line between sections",
+    slashDescTable: "Rows and columns",
+    slashDescImage: "Upload or link a picture",
+    slashDescFile: "Attach a file",
 };
 
 export type Direction = "ltr" | "rtl";

@@ -23,10 +23,10 @@ export function SidePanelHeader({
   children?: ReactNode;
 }) {
   return (
-    <div className="flex h-12 shrink-0 items-center gap-2 border-b bg-background ps-4 pe-2">
-      <h2 className="truncate text-[15px] font-semibold">{title}</h2>
+    <div className="flex h-12 shrink-0 items-center gap-2 border-b border-(--ed-line) bg-(--ed-ground) ps-4 pe-2">
+      <h2 className="truncate text-[15px] leading-5 font-semibold">{title}</h2>
       {count ? (
-        <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-primary/10 px-1.5 text-xs font-medium text-primary tabular-nums">
+        <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-(--ed-fill-strong) px-1.5 text-[11px] font-semibold text-(--ed-ink-2) tabular-nums">
           {count}
         </span>
       ) : null}
@@ -54,7 +54,7 @@ export function SidePanelFilter<T extends string>({
   onChange: (value: T) => void;
 }) {
   return (
-    <div className="shrink-0 border-b bg-background px-3 py-2">
+    <div className="shrink-0 border-b border-(--ed-line) bg-(--ed-ground) px-3 py-2">
       <ToggleGroup
         type="single"
         aria-label={label}
@@ -64,21 +64,21 @@ export function SidePanelFilter<T extends string>({
           if (next) onChange(next as T);
         }}
         spacing={0.5}
-        className="w-full rounded-lg bg-muted p-0.5"
+        className="w-full rounded-[8px] bg-(--ed-fill) p-0.5"
       >
         {options.map((option) => (
           <ToggleGroupItem
             key={option.value}
             value={option.value}
             className={cn(
-              "h-7 min-w-0 flex-1 gap-1.5 rounded-md px-2 text-xs font-medium text-muted-foreground shadow-none",
-              "hover:bg-transparent hover:text-foreground",
-              "data-[state=on]:bg-background data-[state=on]:text-foreground",
+              "h-7 min-w-0 flex-1 gap-1.5 rounded-[6px] px-2 text-[12px] font-medium text-(--ed-ink-2) shadow-none",
+              "hover:bg-transparent hover:text-(--ed-ink)",
+              "data-[state=on]:bg-(--ed-ground) data-[state=on]:text-(--ed-ink) data-[state=on]:shadow-(--ed-pinned-shadow)",
             )}
           >
             <span className="truncate">{option.label}</span>
             {option.count ? (
-              <span className="tabular-nums text-muted-foreground">{option.count}</span>
+              <span className="tabular-nums text-(--ed-ink-3)">{option.count}</span>
             ) : null}
           </ToggleGroupItem>
         ))}
@@ -101,13 +101,13 @@ export function SidePanelEmpty({
 }) {
   return (
     <div className="flex flex-col items-center justify-center px-6 py-14 text-center">
-      <div className="mb-3 flex size-10 items-center justify-center rounded-full bg-muted text-muted-foreground [&_svg]:size-5">
+      <div className="mb-3 flex size-10 items-center justify-center rounded-full bg-(--ed-fill) text-(--ed-ink-2) [&_svg]:size-5">
         {icon}
       </div>
-      <p className="mb-1 text-sm font-medium">{title}</p>
-      <p className="max-w-60 text-sm text-muted-foreground">{description}</p>
+      <p className="mb-1 text-[13px] font-semibold">{title}</p>
+      <p className="max-w-60 text-[13px] leading-[19px] text-(--ed-ink-2)">{description}</p>
       {action ? (
-        <Button type="button" size="sm" variant="outline" className="mt-4 h-7 text-xs" onClick={action.onClick}>
+        <Button type="button" size="sm" variant="outline" className="mt-4" onClick={action.onClick}>
           {action.label}
         </Button>
       ) : null}

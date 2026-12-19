@@ -2,12 +2,6 @@ import { useLexicalEditable } from "@lexical/react/useLexicalEditable";
 import { Sparkles } from "lucide-react";
 
 import { Button } from "../../../ui/button";
-import { ButtonGroup } from "../../../ui/button-group";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "../../../ui/tooltip";
 
 import { useDocumentUi } from "../../document/ui-context";
 import { useTranslation } from "../../lib/locale";
@@ -87,30 +81,26 @@ export function selectionAnchor() {
   };
 }
 
+/** Ask Brain, last on the selection toolbar: the one tool with words and Brain's violet mark. */
 export function AiToolbarPlugin() {
   const isEditable = useLexicalEditable();
   const { t } = useTranslation();
   const { openAi } = useDocumentUi();
 
   return (
-    <ButtonGroup>
-      <Tooltip>
-        <TooltipTrigger asChild>
-          <Button
-            variant="ghost"
-            size="icon"
-            aria-label={t.askAi}
-            disabled={!isEditable}
-            onMouseDown={(event) => event.preventDefault()}
-            onClick={() => {
-              openAi(selectionAnchor());
-            }}
-          >
-            <Sparkles className="size-4" />
-          </Button>
-        </TooltipTrigger>
-        <TooltipContent>{t.askAi}</TooltipContent>
-      </Tooltip>
-    </ButtonGroup>
+    <Button
+      type="button"
+      variant="ghost"
+      size="sm"
+      disabled={!isEditable}
+      className="gap-1.5 px-2"
+      onMouseDown={(event) => event.preventDefault()}
+      onClick={() => {
+        openAi(selectionAnchor());
+      }}
+    >
+      <Sparkles className="size-4 text-(--ed-primary)" />
+      {t.askAi}
+    </Button>
   );
 }

@@ -54,7 +54,7 @@ export function HtmlView({
 }: {
   html?: string;
   commentPreview?: boolean;
-  /** Comment previews default to `text-sm`; pass a class to change it. */
+  /** Comment previews default to `text-[13px]`; pass a class to change it. */
   className?: string;
 }) {
   const isClient = useIsClient();
@@ -66,14 +66,14 @@ export function HtmlView({
     return clean ? (
       <RichHtml html={clean} />
     ) : (
-      <p className="text-muted-foreground">Nothing to show.</p>
+      <p className="text-(--ed-ink-2)">Nothing to show.</p>
     );
   }
 
   const bodyHtml = clean;
 
   if (!bodyHtml && !content?.attachment) {
-    return <p className="text-muted-foreground">Nothing to show.</p>;
+    return <p className="text-(--ed-ink-2)">Nothing to show.</p>;
   }
 
   return (

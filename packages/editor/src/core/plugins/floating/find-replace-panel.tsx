@@ -132,10 +132,10 @@ function FindReplacePanel() {
       aria-label={t.findAndReplace}
       dir={dir}
       onKeyDown={handlePanelKeyDown}
-      className="absolute end-2 top-2 z-50 flex w-80 flex-col gap-2 rounded-md border bg-popover p-2 text-popover-foreground shadow-md"
+      className="absolute end-2 top-2 z-50 flex w-80 flex-col gap-1.5 rounded-[12px] bg-(--ed-float) p-1.5 text-[13px] text-(--ed-ink) shadow-(--ed-float-shadow)"
     >
       <div className="flex items-center justify-between gap-2">
-        <span className="ps-1 font-medium">{t.findAndReplace}</span>
+        <span className="ps-1.5 text-[12px] font-semibold text-(--ed-ink-2)">{t.findAndReplace}</span>
         <Tooltip>
           <TooltipTrigger asChild>
             <Button
@@ -181,7 +181,7 @@ function FindReplacePanel() {
                 aria-label={t.matchCase}
                 aria-pressed={caseSensitive}
                 className={cn(
-                  caseSensitive && "bg-accent text-accent-foreground",
+                  caseSensitive && "bg-(--ed-fill-strong) text-(--ed-ink)",
                 )}
                 onClick={() => {
                   editor.dispatchCommand(
@@ -201,7 +201,7 @@ function FindReplacePanel() {
                 size="icon-xs"
                 aria-label={t.useRegex}
                 aria-pressed={isRegex}
-                className={cn(isRegex && "bg-accent text-accent-foreground")}
+                className={cn(isRegex && "bg-(--ed-fill-strong) text-(--ed-ink)")}
                 onClick={() => {
                   editor.dispatchCommand(TOGGLE_REGEX_COMMAND, undefined);
                 }}
@@ -269,8 +269,8 @@ function FindReplacePanel() {
         <span
           aria-live="polite"
           className={cn(
-            "ps-1 whitespace-nowrap tabular-nums text-muted-foreground",
-            regexError && "text-destructive",
+            "ps-1.5 text-[12px] whitespace-nowrap tabular-nums text-(--ed-ink-2)",
+            regexError && "text-(--ed-danger)",
           )}
         >
           {statusLabel}
@@ -279,9 +279,9 @@ function FindReplacePanel() {
           <Tooltip>
             <TooltipTrigger asChild>
               <Button
-                variant="outline"
+                variant="ghost"
                 size="icon"
-                className="size-7"
+                className="size-7 text-(--ed-ink-2) hover:text-(--ed-ink)"
                 aria-label={t.previousMatch}
                 disabled={!canNavigate}
                 onClick={goToPrevious}
@@ -294,9 +294,9 @@ function FindReplacePanel() {
           <Tooltip>
             <TooltipTrigger asChild>
               <Button
-                variant="outline"
+                variant="ghost"
                 size="icon"
-                className="size-7"
+                className="size-7 text-(--ed-ink-2) hover:text-(--ed-ink)"
                 aria-label={t.nextMatch}
                 disabled={!canNavigate}
                 onClick={goToNext}

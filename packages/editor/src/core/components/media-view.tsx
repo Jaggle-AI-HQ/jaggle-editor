@@ -43,8 +43,8 @@ export function useInlineFileUrl(src: string) {
 
 export function MediaFailed({ label }: { label: string }) {
   return (
-    <div className="flex min-h-16 items-center gap-3 rounded-md border border-dashed bg-muted px-3 py-3 text-muted-foreground">
-      <span className="text-sm">{label}</span>
+    <div className="flex min-h-16 items-center gap-3 rounded-[6px] border border-dashed bg-(--ed-fill) px-3 py-3 text-(--ed-ink-2)">
+      <span className="text-[13px]">{label}</span>
     </div>
   );
 }
@@ -65,18 +65,18 @@ export function FileCard({
 }) {
   const row = (
     <>
-      <FileUp className="size-5 shrink-0 text-muted-foreground" />
+      <FileUp className="size-5 shrink-0 text-(--ed-ink-2)" />
       {nameSlot ?? <span className="min-w-0 truncate">{name}</span>}
     </>
   );
   return (
-    <div className="overflow-hidden rounded-md border bg-card text-foreground">
+    <div className="overflow-hidden rounded-[6px] border bg-(--ed-ground) text-(--ed-ink)">
       {href ? (
         <a
           href={href}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center gap-3 px-3 py-2.5 text-foreground no-underline outline-none hover:bg-accent/40 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
+          className="flex items-center gap-3 px-3 py-2.5 text-(--ed-ink) no-underline outline-none hover:bg-(--ed-fill-strong) focus-visible:ring-2 focus-visible:ring-(--ed-primary)/40 focus-visible:ring-inset"
         >
           {row}
         </a>
@@ -98,9 +98,9 @@ export function AudioCard({
   onError: () => void;
 }) {
   return (
-    <div className="overflow-hidden rounded-md border bg-card">
+    <div className="overflow-hidden rounded-[6px] border bg-(--ed-ground)">
       <div className="flex items-center gap-3 px-3 py-2">
-        <AudioLines className="size-5 shrink-0 text-muted-foreground" />
+        <AudioLines className="size-5 shrink-0 text-(--ed-ink-2)" />
         <audio
           controls
           src={url}
@@ -132,7 +132,7 @@ export function MediaCaption({
   if (caption === undefined) return null;
 
   return (
-    <span className="mt-1 block w-full text-start text-sm text-muted-foreground">
+    <span className="mt-1 block w-full text-start text-[13px] text-(--ed-ink-2)">
       {editable ? (
         <input
           key={caption}
@@ -155,7 +155,7 @@ export function MediaCaption({
               event.currentTarget.value = caption;
             }
           }}
-          className="block w-full border-0 bg-transparent p-0 text-start outline-none placeholder:text-muted-foreground/60 focus-visible:ring-0"
+          className="block w-full border-0 bg-transparent p-0 text-start outline-none placeholder:text-(--ed-ink-3) focus-visible:ring-0"
         />
       ) : (
         <span className="block">{caption}</span>
@@ -223,9 +223,9 @@ export function ImageView({
   return (
     <ReadonlyBlock inline size={size} align={align} caption={caption}>
       {isError || isLoadError ? (
-        <span className="flex aspect-video w-full max-w-sm flex-col items-center justify-center gap-2 rounded-md border border-dashed bg-muted text-muted-foreground">
+        <span className="flex aspect-video w-full max-w-sm flex-col items-center justify-center gap-2 rounded-[6px] border border-dashed bg-(--ed-fill) text-(--ed-ink-2)">
           <ImageOffIcon className="size-6" />
-          <span className="text-xs">{altText || "Image failed to load"}</span>
+          <span className="text-[12px]">{altText || "Image failed to load"}</span>
         </span>
       ) : url ? (
         <img
@@ -233,10 +233,10 @@ export function ImageView({
           alt={altText}
           draggable={false}
           onError={() => setIsLoadError(true)}
-          className="block h-auto w-full max-w-full rounded-md select-none"
+          className="block h-auto w-full max-w-full rounded-[6px] select-none"
         />
       ) : (
-        <span className="block aspect-video w-full max-w-sm animate-pulse rounded-md bg-muted" />
+        <span className="block aspect-video w-full max-w-sm animate-pulse rounded-[6px] bg-(--ed-fill)" />
       )}
     </ReadonlyBlock>
   );
@@ -266,10 +266,10 @@ export function VideoView({
         <MediaFailed label={t.mediaLoadError} />
       ) : !url || isLoading ? (
         <span
-          className="flex w-full animate-pulse items-center justify-center rounded-md bg-muted"
+          className="flex w-full animate-pulse items-center justify-center rounded-[6px] bg-(--ed-fill)"
           style={{ aspectRatio }}
         >
-          <Loader2 className="size-5 animate-spin text-muted-foreground" />
+          <Loader2 className="size-5 animate-spin text-(--ed-ink-2)" />
         </span>
       ) : (
         <video
@@ -278,7 +278,7 @@ export function VideoView({
           title={name}
           onError={() => setIsLoadError(true)}
           style={{ aspectRatio }}
-          className="block h-auto w-full max-w-full rounded-md bg-black"
+          className="block h-auto w-full max-w-full rounded-[6px] bg-black"
         />
       )}
     </ReadonlyBlock>
@@ -302,8 +302,8 @@ export function AudioView({
       {isError || isLoadError ? (
         <MediaFailed label={t.mediaLoadError} />
       ) : !url || isLoading ? (
-        <div className="flex h-12 w-full animate-pulse items-center rounded-md bg-muted px-3">
-          <Loader2 className="size-4 animate-spin text-muted-foreground" />
+        <div className="flex h-12 w-full animate-pulse items-center rounded-[6px] bg-(--ed-fill) px-3">
+          <Loader2 className="size-4 animate-spin text-(--ed-ink-2)" />
         </div>
       ) : (
         <AudioCard url={url} name={name} onError={() => setIsLoadError(true)} />
@@ -330,8 +330,8 @@ export function FileView({
       {isError ? (
         <MediaFailed label={t.mediaLoadError} />
       ) : !url || isLoading ? (
-        <div className="flex h-12 w-full animate-pulse items-center gap-3 rounded-md bg-muted px-3">
-          <Loader2 className="size-4 animate-spin text-muted-foreground" />
+        <div className="flex h-12 w-full animate-pulse items-center gap-3 rounded-[6px] bg-(--ed-fill) px-3">
+          <Loader2 className="size-4 animate-spin text-(--ed-ink-2)" />
         </div>
       ) : (
         <FileCard name={name} href={url} />
